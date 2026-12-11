@@ -278,7 +278,7 @@ const LESSONS_DATA = [
                     </div>
                 </div>
                 <div class="narration-body-text">
-                    <p>Over 90% of Illinois armed security officers qualify with and carry a modern 9mm semi-automatic pistol—whether a Glock 17/19, Smith &amp; Wesson M&amp;P, SIG Sauer P320, or Springfield XD. Yet if you ask an untrained shooter what actually happens in the 60 milliseconds after they press the trigger, most have no idea.</p>
+                    <p>Over 90% of Illinois armed security officers qualify with and carry a duty semi-automatic pistol—from the iconic <strong>Government Model 1911</strong> (whose external hammer, thumb safety, beavertail grip safety, and slide stop display every mechanical control in plain view) to modern polymer service pistols like the Glock 17/19, Smith &amp; Wesson M&amp;P, or SIG Sauer P320—while specialized contracts still issue classic Double-Action revolvers. Yet if you ask an untrained shooter what actually happens in the 60 milliseconds after they press the trigger, most have no idea.</p>
                     <p>Understanding how your slide, locking lugs, extractor, ejector, magazine spring, and slide stop work together is not trivia for gunsmiths—it is how you diagnose and fix a stoppage in the middle of a lethal-force fight without looking down in confusion. For example, when your slide locks open to the rear during a string of fire, is your gun jammed, or did the empty magazine follower push up the <strong>slide stop</strong> to tell you it's time for an emergency reload? Conversely, if your high thumb accidentally rides on top of that slide stop lever during recoil, your pistol will fail to lock back on an empty magazine—leaving you pressing a dead trigger when you need a reload most.</p>
                     <p>Study the diagrams in this module until you can point to every lever, port, and lug blindfolded. On range day, when I say "lock your slide to the rear and show me clear," your hands will move with calm, professional certainty.</p>
                 </div>
@@ -302,22 +302,45 @@ const LESSONS_DATA = [
 
             <figure class="armed-scenario-card">
                 <div class="armed-slide-img-wrap photo-wrap">
-                    <img src="assets/armed_les02_semiauto_anatomy_controls.jpg" alt="Armorer studio photograph on dark slate showcasing a black 9mm semi-automatic duty pistol's slide, frame, beavertail, sights, slide stop, takedown lever, trigger guard, magazine release, and detached box magazine" loading="lazy">
+                    <img src="assets/armed_les02_1911_labeled_components.jpg" alt="Labeled dark-slate armorer diagram of a stainless Government Model 1911 semi-automatic pistol and detachable box magazine identifying all 17 major assemblies and external operating controls" loading="lazy">
                 </div>
                 <figcaption class="armed-scenario-body">
                     <div class="armed-scenario-header">
-                        <span class="armed-scenario-badge"><i class="fas fa-sliders-h"></i> ARMORER REFERENCE 2.1</span>
-                        <span class="armed-scenario-title">Semi-Automatic Pistol Major Assemblies &amp; External Operating Controls</span>
+                        <span class="armed-scenario-badge"><i class="fas fa-sliders-h"></i> ARMORER REFERENCE 2.1A</span>
+                        <span class="armed-scenario-title">Semi-Automatic Pistol Components — Labeled 1911 Platform &amp; Controls</span>
                     </div>
-                    <p class="armed-scenario-desc"><strong>Platform Architecture:</strong> Viewed from the left control side on a gunsmith slate mat, this modern 9mm semi-automatic duty pistol displays its reciprocating steel <strong>Slide</strong> (housing firing pin/extractor &amp; iron sights), lower polymer <strong>Frame</strong> with protective rear <strong>Beavertail</strong>, and removable spring-loaded <strong>Box Magazine</strong>.</p>
+                    <p class="armed-scenario-desc"><strong>1911 Semi-Automatic Architecture:</strong> Displayed in left-side armorer profile with precision component callouts, this classic full-size <strong>1911 semi-automatic pistol</strong> exposes every external semi-automatic assembly in high-contrast steel: the reciprocating <strong>Slide &amp; Action</strong>, <strong>Barrel &amp; Muzzle</strong> (inside slide), <strong>Ejection Port</strong>, <strong>Front &amp; Rear Sights</strong>, external <strong>Hammer &amp; Hammer Spur</strong>, <strong>Frame (Receiver)</strong>, and <strong>Detachable Box Magazine</strong>.</p>
                     <div class="armed-scenario-meta-grid">
                         <div class="armed-scenario-meta-item">
-                            <span class="armed-scenario-meta-label"><i class="fas fa-cogs"></i> Key Left-Side Controls to Master</span>
-                            <strong>Takedown Lever</strong> (forward frame latch used only after clearing), <strong>Slide Stop Lever</strong> (locks slide open automatically on an empty magazine or manually during clearing), and thumb-operated <strong>Magazine Release</strong> behind the trigger guard.
+                            <span class="armed-scenario-meta-label"><i class="fas fa-cogs"></i> Operating Levers, Buttons &amp; Safeties</span>
+                            Master every labeled control: the <strong>Slide Stop (Takedown Lever)</strong> above the trigger guard, the round thumb-operated <strong>Magazine Release</strong>, the frame-mounted manual <strong>Thumb Safety</strong>, and the rear <strong>Beavertail (Grip Safety)</strong> protecting the shooting hand's web from slide bite.
                         </div>
                         <div class="armed-scenario-meta-item">
-                            <span class="armed-scenario-meta-label"><i class="fas fa-hand-paper"></i> Protective Beavertail &amp; Grip Frame</span>
-                            The rear frame <strong>Beavertail</strong> shields the web of your shooting hand from rearward slide bite while allowing a high grip across the textured grip panels, front strap, and backstrap.
+                            <span class="armed-scenario-meta-label"><i class="fas fa-hand-paper"></i> Grip Chassis &amp; Fire Control</span>
+                            The lower <strong>Frame</strong> surrounds the <strong>Trigger</strong> with a solid steel <strong>Trigger Guard</strong> and anchors your master grip across four contact surfaces: textured <strong>Grip Panels</strong>, serrated <strong>Front Strap</strong>, and checkered <strong>Backstrap (Mainspring Housing)</strong>.
+                        </div>
+                    </div>
+                </figcaption>
+            </figure>
+
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les02_revolver_labeled_components.jpg" alt="Labeled dark-slate armorer diagram of a stainless 4-inch Double-Action duty revolver identifying all 15 major component groups and external operating controls" loading="lazy">
+                </div>
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-sync-alt"></i> ARMORER REFERENCE 2.1B</span>
+                        <span class="armed-scenario-title">Double-Action Revolver Components — Labeled Handgun Platform Comparison</span>
+                    </div>
+                    <p class="armed-scenario-desc"><strong>Revolver vs. 1911 Comparison:</strong> Contrasting directly against the magazine-fed 1911 above, this labeled 4-inch <strong>Double-Action duty revolver</strong> organizes its anatomy around a fixed <strong>Barrel (Rifled Bore)</strong> and <strong>Muzzle</strong>, a rotating multi-chamber <strong>Cylinder</strong>, and a solid steel <strong>Frame</strong> housing the internal <strong>Action</strong>.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-exchange-alt"></i> Key Mechanical Differences vs. Semi-Auto</span>
+                            Instead of a reciprocating slide, magazine release, or slide stop, a revolver uses a left-side <strong>Cylinder Release Latch</strong> to swing out the <strong>Cylinder</strong> and an under-barrel <strong>Ejector Rod</strong> to extract spent cases simultaneously.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-crosshairs"></i> Shared Sighting &amp; Grip Anatomy</span>
+                            Both platforms share <strong>Front &amp; Rear Sights</strong>, an external <strong>Hammer &amp; Hammer Spur</strong>, a protected <strong>Trigger &amp; Trigger Guard</strong>, and a three-surface grip chassis (<strong>Front Strap</strong>, <strong>Backstrap</strong>, and <strong>Grip Panels</strong>).
                         </div>
                     </div>
                 </figcaption>
@@ -334,7 +357,7 @@ const LESSONS_DATA = [
 
             <figure class="armed-scenario-card">
                 <div class="armed-slide-img-wrap photo-wrap">
-                    <img src="assets/armed_les02_semiauto_barrel_locking_lugs.jpg" alt="Macro armorer photograph on a dark navy mat showing a removed 9mm semi-automatic steel barrel's integral rear chamber hood, rectangular locking lugs, barrel tube, and muzzle crown" loading="lazy">
+                    <img src="assets/armed_les02_barrel_labeled_components.jpg" alt="Labeled macro armorer diagram showing a removed semi-automatic steel barrel's Integral Chamber, Locking Lugs & Chamber Hood, Barrel Bore housing Internal Rifling, and Muzzle Crown" loading="lazy">
                 </div>
                 <figcaption class="armed-scenario-body">
                     <div class="armed-scenario-header">
@@ -541,7 +564,7 @@ const LESSONS_DATA = [
 
             <figure class="armed-scenario-card">
                 <div class="armed-slide-img-wrap photo-wrap">
-                    <img src="assets/armed_les03_revolver_anatomy_controls.jpg" alt="Macro studio photograph of a stainless-steel 6-shot Double-Action duty revolver with its cylinder swung open showing all six empty chambers, ejector rod, cylinder release latch, hammer spur, sights, frame, and grip" loading="lazy">
+                    <img src="assets/armed_les03_revolver_open_labeled.jpg" alt="Labeled macro studio diagram of a stainless-steel 6-shot Double-Action duty revolver with its cylinder swung open calling out all chambers, forcing cone, ejector rod, cylinder release latch, hammer spur, sights, frame, and grip" loading="lazy">
                 </div>
                 <figcaption class="armed-scenario-body">
                     <div class="armed-scenario-header">
