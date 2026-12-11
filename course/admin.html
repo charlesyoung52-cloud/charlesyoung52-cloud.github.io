@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Allison&family=Chakra+Petch:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-dark: #0a0b0d;
@@ -703,18 +703,8 @@
                     <span style="font-size:0.75rem; color:#94a3b8; font-weight:500;">Tap to expand / collapse <i class="fas fa-chevron-down"></i></span>
                 </summary>
                 <div class="collapse-body" style="padding: 10px 12px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
-                        <div style="font-size:0.8rem; color:#94a3b8; flex:1; min-width:240px;">
-                            Every Armed (Form IL486-1138) and Unarmed (Form IL486-0486) certificate is archived here. You can also complete, edit, download, or email a certificate on behalf of any student anytime.
-                        </div>
-                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                            <button type="button" class="btn-action" onclick="openUnarmedCertModal(-1)" style="padding:5px 10px; font-size:0.78rem; border-color:#38bdf8; color:#bae6fd; background:rgba(56,189,248,0.12);">
-                                <i class="fas fa-file-pen"></i> + Complete Unarmed Cert (IL486-0486)
-                            </button>
-                            <button type="button" class="btn-action btn-primary" onclick="openArmedCertModal(-1)" style="padding:5px 10px; font-size:0.78rem;">
-                                <i class="fas fa-crosshairs"></i> + Complete Armed Cert (IL486-1138)
-                            </button>
-                        </div>
+                    <div style="font-size:0.8rem; color:#94a3b8; margin-bottom:8px;">
+                        Every Armed certificate completed &amp; sent by the Instructor and every Unarmed certificate downloaded or emailed by a student is automatically archived here for your permanent IDFPR records.
                     </div>
                     <div class="table-responsive">
                         <table>
@@ -1061,7 +1051,7 @@
                         </div>
                         <div style="grid-column: span 2;">
                             <label style="font-size:0.86rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:5px; text-transform:uppercase;">Classroom &amp; Range Location *</label>
-                            <input type="text" id="edit-session-location" placeholder="200 E 75th St, Chicago, IL & Eagle Sports Range" style="width:100%; padding:9px 12px; background:#0b0d10; border:1px solid var(--border); border-radius:4px; color:#fff; font-size:0.95rem;">
+                            <input type="text" id="edit-session-location" placeholder="840 Oak Creek Dr, Lombard, IL 60148 & Eagle Sports Range" style="width:100%; padding:9px 12px; background:#0b0d10; border:1px solid var(--border); border-radius:4px; color:#fff; font-size:0.95rem;">
                         </div>
                     </div>
 
@@ -1267,12 +1257,12 @@
                                 Every Graduation Thank-You email includes a prominent <strong>&#9733;&#9733;&#9733;&#9733;&#9733; Leave a 5-Star Review on Google</strong> button that sends graduates straight to your Google Business Profile. Paste your exact Google Review shortlink (e.g., <code>https://g.page/r/.../review</code>) below or use the default direct Google Maps profile link.
                             </p>
                         </div>
-                        <a id="admin-test-google-review-btn" href="https://www.google.com/maps/search/?api=1&query=Platforms+Training+Academy+200+E+75th+St+Chicago+IL+60619" target="_blank" class="btn-action" style="text-decoration:none; border-color:var(--green); color:var(--green-bright);">
+                        <a id="admin-test-google-review-btn" href="https://share.google/vxPthHxrvdYlfXK1J" target="_blank" class="btn-action" style="text-decoration:none; border-color:var(--green); color:var(--green-bright);">
                             <i class="fas fa-up-right-from-square"></i> Test Google Profile Link
                         </a>
                     </div>
                     <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-                        <input type="url" id="admin-google-review-url" value="https://www.google.com/maps/search/?api=1&query=Platforms+Training+Academy+200+E+75th+St+Chicago+IL+60619" placeholder="https://g.page/r/.../review" style="flex:1; min-width:280px; padding:10px 12px; background:#0b0d10; border:1px solid var(--border); border-radius:6px; color:#fff; font-size:0.95rem;">
+                        <input type="url" id="admin-google-review-url" value="https://share.google/vxPthHxrvdYlfXK1J" placeholder="https://g.page/r/.../review" style="flex:1; min-width:280px; padding:10px 12px; background:#0b0d10; border:1px solid var(--border); border-radius:6px; color:#fff; font-size:0.95rem;">
                         <button type="button" class="btn-action btn-primary" onclick="saveGoogleReviewUrl()">
                             <i class="fas fa-save"></i> Save Google Review Link
                         </button>
@@ -1492,7 +1482,7 @@
                 <div style="display:grid; grid-template-columns: 2fr 1fr; gap:12px;">
                     <div>
                         <label style="font-size:0.86rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">TRAINEE ELECTRONIC SIGNATURE</label>
-                        <input type="text" id="ac-signature" placeholder="John A. Doe" style="width:100%; padding:8px 10px; background:#0b0d10; border:1px solid var(--border); border-radius:4px; color:#d4af37; font-family:'Allison', 'Segoe Script', cursive; font-size:1.3rem;">
+                        <input type="text" id="ac-signature" placeholder="John A. Doe" style="width:100%; padding:8px 10px; background:#0b0d10; border:1px solid var(--border); border-radius:4px; color:#d4af37; font-family:'Sacramento', cursive; font-size:1.35rem;">
                     </div>
                     <div>
                         <label style="font-size:0.86rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">TRAINEE SIGNATURE DATE</label>
@@ -1610,126 +1600,6 @@
                     </button>
                     <button type="button" class="btn-action btn-primary" id="ac-btn-send-both" onclick="sendAdminArmedCertToStudentAndIdfpr()" style="padding:10px 18px; font-size:0.94rem;">
                         <i class="fas fa-paper-plane"></i> Save &amp; Send Certificate (Student &amp; IDFPR)
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Official IDFPR 20-Hour Unarmed Certificate Modal (Form IL486-0486) — Instructor Completion & Issuance -->
-    <div id="unarmed-cert-modal" class="drawer-overlay" onclick="if(event.target===this) closeUnarmedCertModal()">
-        <div class="drawer-box" style="max-width: 880px; width: 95%; max-height: 92vh; padding: 26px 28px;">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:14px; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:18px;">
-                <div>
-                    <div style="display:inline-flex; align-items:center; gap:6px; background:rgba(56,189,248,0.14); color:#7dd3fc; border:1px solid rgba(56,189,248,0.45); padding:3px 10px; border-radius:999px; font-size:0.84rem; font-weight:700; margin-bottom:6px;">
-                        <i class="fas fa-shield-halved"></i> OFFICIAL IDFPR FORM IL486-0486 &bull; 20-HOUR BASIC UNARMED SECURITY (PERC)
-                    </div>
-                    <h3 style="font-family:'Chakra Petch',sans-serif; font-size:1.25rem; color:#fff; margin:0;">
-                        Complete / Issue 20-Hour Unarmed Training Certificate (Form IL486-0486)
-                    </h3>
-                    <p style="font-size:0.9rem; color:#cbd5e1; margin-top:4px;">
-                        Complete or update any student's Form IL486-0486 Trainee &amp; Instructor details, archive the official certificate in the Academy Database, download the filled PDF, or email it directly to the student.
-                    </p>
-                </div>
-                <button onclick="closeUnarmedCertModal()" style="background:none; border:none; color:var(--text-muted); font-size:1.6rem; cursor:pointer; line-height:1;">&times;</button>
-            </div>
-
-            <input type="hidden" id="uc-student-id" value="">
-            <input type="hidden" id="uc-cert-id" value="">
-
-            <div style="background:#11151c; border:1px solid var(--border); border-radius:8px; padding:16px 18px; margin-bottom:16px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.07); padding-bottom:8px; flex-wrap:wrap; gap:8px;">
-                    <h4 style="font-family:'Chakra Petch',sans-serif; font-size:0.96rem; color:#7dd3fc; margin:0;">
-                        <i class="fas fa-id-card"></i> Trainee Record &amp; Completion Details (Form IL486-0486)
-                    </h4>
-                    <span id="uc-profile-status-pill" class="badge badge-info" style="font-size:0.84rem;">Instructor Completion Mode</span>
-                </div>
-
-                <div style="display:grid; grid-template-columns: 2fr 1fr 1fr; gap:12px; margin-bottom:12px;">
-                    <div>
-                        <label style="font-size:0.84rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">FULL LEGAL NAME (Last, First, Middle Initial) *</label>
-                        <input type="text" id="uc-name" placeholder="IVORY, TAWANNA" style="width:100%; padding:8px 10px; background:#0b0d10; border:1px solid var(--border); border-radius:4px; color:#fff; font-size:0.94rem;">
-                    </div>
-                    <div>
-                        <label style="font-size:0.84rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">DATE OF BIRTH (MM/DD/YYYY) *</label>
-                        <input type="text" id="uc-dob" placeholder="MM/DD/YYYY" style="width:100%; padding:8px 10px; background:#0b0d10; border:1px solid var(--border); border-radius:4px; color:#fff; font-size:0.94rem;">
-                    </div>
-                    <div>
-                        <label style="font-size:0.84rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">SOCIAL SECURITY NUMBER *</label>
-                        <input type="text" id="uc-ssn" placeholder="XXX-XX-XXXX" style="width:100%; padding:8px 10px; background:#0b0d10; border:1px solid var(--border); border-radius:4px; color:#fff; font-size:0.94rem;">
-                    </div>
-                </div>
-
-                <div style="display:grid; grid-template-columns: 2fr 1.2fr 0.6fr 0.8fr; gap:12px; margin-bottom:12px;">
-                    <div>
-                        <label style="font-size:0.84rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">HOME STREET ADDRESS *</label>
-                        <input type="text" id="uc-address" placeholder="123 E. Michigan Ave" style="width:100%; padding:8px 10px; background:#0b0d10; border:1px solid var(--border); border-radius:4px; color:#fff; font-size:0.94rem;">
-                    </div>
-                    <div>
-                        <label style="font-size:0.84rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">CITY *</label>
-                        <input type="text" id="uc-city" value="Chicago" placeholder="Chicago" style="width:100%; padding:8px 10px; background:#0b0d10; border:1px solid var(--border); border-radius:4px; color:#fff; font-size:0.94rem;">
-                    </div>
-                    <div>
-                        <label style="font-size:0.84rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">STATE *</label>
-                        <input type="text" id="uc-state" value="IL" maxlength="2" style="width:100%; padding:8px 10px; background:#0b0d10; border:1px solid var(--border); border-radius:4px; color:#fff; font-size:0.94rem;">
-                    </div>
-                    <div>
-                        <label style="font-size:0.84rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">ZIP CODE *</label>
-                        <input type="text" id="uc-zip" placeholder="60619" style="width:100%; padding:8px 10px; background:#0b0d10; border:1px solid var(--border); border-radius:4px; color:#fff; font-size:0.94rem;">
-                    </div>
-                </div>
-
-                <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin-bottom:12px;">
-                    <div>
-                        <label style="font-size:0.84rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">WEIGHT *</label>
-                        <input type="text" id="uc-weight" placeholder="180 lbs" style="width:100%; padding:8px 10px; background:#0b0d10; border:1px solid var(--border); border-radius:4px; color:#fff; font-size:0.94rem;">
-                    </div>
-                    <div>
-                        <label style="font-size:0.84rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">HEIGHT *</label>
-                        <input type="text" id="uc-height" placeholder="5'10" style="width:100%; padding:8px 10px; background:#0b0d10; border:1px solid var(--border); border-radius:4px; color:#fff; font-size:0.94rem;">
-                    </div>
-                    <div>
-                        <label style="font-size:0.84rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">HAIR COLOR *</label>
-                        <input type="text" id="uc-hair" placeholder="Black" style="width:100%; padding:8px 10px; background:#0b0d10; border:1px solid var(--border); border-radius:4px; color:#fff; font-size:0.94rem;">
-                    </div>
-                    <div>
-                        <label style="font-size:0.84rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">EYE COLOR *</label>
-                        <input type="text" id="uc-eyes" placeholder="Brown" style="width:100%; padding:8px 10px; background:#0b0d10; border:1px solid var(--border); border-radius:4px; color:#fff; font-size:0.94rem;">
-                    </div>
-                </div>
-
-                <div style="display:grid; grid-template-columns: 1.6fr 0.8fr 0.8fr; gap:12px; margin-bottom:12px;">
-                    <div>
-                        <label style="font-size:0.84rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">TRAINEE ELECTRONIC SIGNATURE *</label>
-                        <input type="text" id="uc-signature" placeholder="Full Legal Name" style="width:100%; padding:7px 10px; background:#0b0d10; border:1px solid var(--border); border-radius:4px; color:#d4af37; font-family:'Allison', 'Segoe Script', cursive; font-size:1.3rem;">
-                    </div>
-                    <div>
-                        <label style="font-size:0.84rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">DATE TRAINING COMPLETED *</label>
-                        <input type="text" id="uc-date-completed" placeholder="MM/DD/YYYY" style="width:100%; padding:8px 10px; background:#0b0d10; border:1px solid var(--green); border-radius:4px; color:#fff; font-weight:700; font-size:0.94rem;">
-                    </div>
-                    <div>
-                        <label style="font-size:0.84rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">STUDENT EMAIL RECIPIENT *</label>
-                        <input type="email" id="uc-email" placeholder="student@email.com" style="width:100%; padding:8px 10px; background:#0b0d10; border:1px solid var(--border); border-radius:4px; color:#fff; font-size:0.94rem;">
-                    </div>
-                </div>
-
-                <div style="font-size:0.82rem; color:#94a3b8; background:rgba(212,175,55,0.08); border:1px solid rgba(212,175,55,0.28); border-radius:6px; padding:8px 12px;">
-                    <strong>Pre-Printed Entity &amp; Instructor Verification:</strong> PLATFORMS TRAINING ACADEMY &bull; 200 E 75th, Chicago, IL 60615 &bull; Lead Instructor: <strong>Charles Young</strong>
-                </div>
-            </div>
-
-            <div id="uc-feedback-banner" style="display:none; margin-bottom:14px; padding:12px 16px; border-radius:6px; font-size:0.94rem; line-height:1.5;"></div>
-
-            <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center;">
-                <button type="button" class="btn-action" onclick="saveAdminUnarmedCert(false)" style="padding:10px 16px;">
-                    <i class="fas fa-floppy-disk text-blue"></i> Save Certificate to DB
-                </button>
-                <div style="display:flex; flex-wrap:wrap; gap:10px;">
-                    <button type="button" class="btn-action" onclick="downloadAdminUnarmedCertPdf()" style="padding:10px 16px; border-color:var(--green); color:var(--green-bright);">
-                        <i class="fas fa-file-pdf"></i> Download Official IL486-0486 PDF
-                    </button>
-                    <button type="button" class="btn-action btn-primary" id="uc-btn-send-email" onclick="sendAdminUnarmedCertToStudent()" style="padding:10px 18px; font-size:0.94rem;">
-                        <i class="fas fa-paper-plane"></i> Save &amp; Email PDF to Student
                     </button>
                 </div>
             </div>
@@ -2786,7 +2656,7 @@ function ptaVerifyAdminCredential(inputVal) {
             if (_autoStudentSyncInterval) clearInterval(_autoStudentSyncInterval);
             _autoStudentSyncInterval = setInterval(() => {
                 if (document.hidden) return;
-                const modalOpen = ['armed-cert-modal', 'unarmed-cert-modal', 'attempts-modal'].some(id => {
+                const modalOpen = ['armed-cert-modal', 'attempts-modal'].some(id => {
                     const el = document.getElementById(id);
                     return el && el.style.display === 'flex';
                 });
@@ -2838,7 +2708,6 @@ function ptaVerifyAdminCredential(inputVal) {
                         has_passed: Boolean(prev.has_passed || norm.has_passed),
                         cert_id: norm.cert_id || prev.cert_id || null,
                         armed_cert_data: norm.armed_cert_data || prev.armed_cert_data || null,
-                        unarmed_cert_data: norm.unarmed_cert_data || prev.unarmed_cert_data || null,
                         armed_range_session: norm.armed_range_session || prev.armed_range_session || null,
                         range_qualification_date: norm.range_qualification_date || prev.range_qualification_date || ''
                     }));
@@ -3100,7 +2969,7 @@ function ptaVerifyAdminCredential(inputVal) {
             document.getElementById('edit-session-title').value = c.title || '';
             document.getElementById('edit-session-price').value = c.price || '$200';
             document.getElementById('edit-session-time').value = c.duration || '9:00 AM – 5:00 PM';
-            document.getElementById('edit-session-location').value = c.location || '200 E 75th St, Chicago, IL & Eagle Sports Range';
+            document.getElementById('edit-session-location').value = c.location || '840 Oak Creek Dr, Lombard, IL 60148 & Eagle Sports Range';
             document.getElementById('edit-session-instructor').value = c.instructor || 'Charles Young';
             document.getElementById('edit-session-notes').value = c.description || '';
         }
@@ -3661,12 +3530,12 @@ function ptaVerifyAdminCredential(inputVal) {
                 `;
 
                 const profileCertActionBtn = isArmedRow
-                    ? `<button class="btn-action ${isPendingInstructor ? 'btn-primary' : ''}" style="padding:5px 8px; font-size:0.8rem; white-space:nowrap;" onclick="openArmedCertModal(${idx})" title="Open Student's Form IL486-1138 — Complete / Edit Certificate, Save to DB &amp; Send to Student + IDFPR">
-                           <i class="fas fa-file-signature"></i> ${isPendingInstructor ? 'Complete Cert' : 'Edit / Send Cert'}
+                    ? `<button class="btn-action ${isPendingInstructor ? 'btn-primary' : ''}" style="padding:5px 8px; font-size:0.8rem; white-space:nowrap;" onclick="openArmedCertModal(${idx})" title="Open Student's Prefilled Form IL486-1138 — Complete Instructor Section, Save to DB &amp; Send to Student + IDFPR">
+                           <i class="fas fa-file-signature"></i> ${isPendingInstructor ? 'Complete Cert' : 'View / Send Cert'}
                        </button>`
-                    : (isOnlineCourseRow
-                        ? `<button class="btn-action ${!s.cert_id ? 'btn-primary' : ''}" style="padding:5px 8px; font-size:0.8rem; white-space:nowrap; ${s.cert_id ? 'border-color:var(--green); color:var(--green-bright);' : ''}" onclick="openUnarmedCertModal(${idx})" title="Open Student's Form IL486-0486 — Complete / Edit Unarmed Certificate, Save to DB, Download PDF, or Email to Student">
-                               <i class="fas fa-file-signature"></i> ${s.cert_id ? 'Edit / Send Cert' : 'Complete Cert'}
+                    : (s.cert_id
+                        ? `<button class="btn-action" style="padding:5px 8px; font-size:0.8rem; white-space:nowrap; border-color:var(--green); color:var(--green-bright);" onclick="downloadSavedStudentCert(${idx})" title="Download Saved Copy of Student's Unarmed Certificate (Form IL486-0486) from Database">
+                               <i class="fas fa-file-arrow-down"></i> Saved Cert
                            </button>`
                         : '');
 
@@ -4092,7 +3961,7 @@ function ptaVerifyAdminCredential(inputVal) {
             return sortStudentsPendingArmedFirst(filtered);
         }
 
-        async function openArmedCertModal(filteredIndex, directCertRecord = null) {
+        function openArmedCertModal(filteredIndex) {
             const todayStr = new Date().toLocaleDateString('en-US');
             let student = null;
             if (typeof filteredIndex === 'number' && filteredIndex >= 0) {
@@ -4100,14 +3969,8 @@ function ptaVerifyAdminCredential(inputVal) {
                 student = filtered[filteredIndex] || null;
             }
 
-            let d = {};
-            if (student && student.armed_cert_data) {
-                d = { ...student.armed_cert_data };
-            }
-            if (directCertRecord) {
-                d = { ...d, ...(directCertRecord.cert_data || {}), cert_id: directCertRecord.cert_id || d.cert_id, email: directCertRecord.student_email || d.email, name: directCertRecord.student_name || d.name };
-            }
-            const emailLower = ((student && student.email) || (directCertRecord && directCertRecord.student_email) || d.email || '').toLowerCase().trim();
+            let d = (student && student.armed_cert_data) ? { ...student.armed_cert_data } : {};
+            const emailLower = ((student && student.email) || d.email || '').toLowerCase().trim();
             if (emailLower) {
                 try {
                     const localSaved = localStorage.getItem('platforms_armed_cert_intake_' + emailLower);
@@ -4115,18 +3978,6 @@ function ptaVerifyAdminCredential(inputVal) {
                         d = { ...JSON.parse(localSaved), ...d };
                     }
                 } catch (e) {}
-                if (!d.ssn && !d.address) {
-                    try {
-                        const lookupId = encodeURIComponent((student && (student.cert_id || student.id)) || ('armed::' + emailLower));
-                        const cRes = await fetch(getApiBaseUrl() + '/api/admin/certificates/download/' + lookupId);
-                        if (cRes.ok) {
-                            const cJson = await cRes.json();
-                            if (cJson && cJson.success && cJson.cert_data) {
-                                d = { ...cJson.cert_data, ...d };
-                            }
-                        }
-                    } catch (e) {}
-                }
             }
 
             const studentId = (student && student.id) || (emailLower ? ('armed::' + emailLower) : '');
@@ -4307,7 +4158,7 @@ function ptaVerifyAdminCredential(inputVal) {
                 }
             } catch (e) {}
 
-            // Save lightweight regenerable record to Cloud Backend Instructor Certificate Database + Google Sheets
+            // Save lightweight regenerable record to Cloud Backend Instructor Certificate Database
             try {
                 await fetch(getApiBaseUrl() + '/api/admin/armed-certificate/save', {
                     method: 'POST',
@@ -4320,35 +4171,6 @@ function ptaVerifyAdminCredential(inputVal) {
                         armed_cert_data: certData
                     })
                 });
-            } catch (e) {}
-            try {
-                const gwUrl = (window.PLATFORMS_CONFIG && window.PLATFORMS_CONFIG.gmailWebhook && window.PLATFORMS_CONFIG.gmailWebhook.url)
-                    || localStorage.getItem('platforms_gmail_webhook_url') || '';
-                const gwSecret = (window.PLATFORMS_CONFIG && window.PLATFORMS_CONFIG.gmailWebhook && window.PLATFORMS_CONFIG.gmailWebhook.secret)
-                    || localStorage.getItem('platforms_gmail_webhook_secret') || '';
-                if (gwUrl && emailLower) {
-                    fetch(gwUrl, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        keepalive: true,
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({
-                            action: 'upsert_student',
-                            secret: gwSecret,
-                            student: {
-                                id: emailLower,
-                                name: certData.name,
-                                email: emailLower,
-                                course_type: 'armed',
-                                armed_cert_id: certData.cert_id,
-                                cert_id: certData.cert_id,
-                                armed_is_cert_locked: true,
-                                armed_course_completed: true,
-                                armed_cert_data: certData
-                            }
-                        })
-                    }).catch(() => {});
-                }
             } catch (e) {}
             loadInstructorCertificateDatabase();
 
@@ -4365,38 +4187,18 @@ function ptaVerifyAdminCredential(inputVal) {
             return certData;
         }
 
-        function formatSignatureDisplay(rawSig) {
-            const clean = String(rawSig || '').replace(/\s+/g, ' ').trim();
-            if (!clean) return '';
-            const lettersOnly = clean.replace(/[^A-Za-z]/g, '');
-            if (lettersOnly.length >= 2 && clean === clean.toUpperCase()) {
-                return clean.toLowerCase().replace(/\b([a-z])/g, (m) => m.toUpperCase());
-            }
-            return clean;
-        }
-
-        async function renderSignatureToPngDataUrl(sigText) {
-            const formatted = formatSignatureDisplay(sigText);
-            if (!formatted) return null;
+        function renderSignatureToPngDataUrl(sigText) {
+            if (!sigText) return null;
             try {
-                if (document.fonts && document.fonts.load) {
-                    await document.fonts.load("400 54px 'Allison'");
-                }
                 const canvas = document.createElement('canvas');
-                canvas.width = 720;
-                canvas.height = 120;
+                canvas.width = 600;
+                canvas.height = 110;
                 const ctx = canvas.getContext('2d');
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-                let fontSize = 52;
-                ctx.font = `400 ${fontSize}px 'Allison', 'Segoe Script', cursive`;
-                const measured = ctx.measureText(formatted).width;
-                if (measured > 684) {
-                    fontSize = Math.max(28, Math.floor(fontSize * (684 / measured)));
-                    ctx.font = `400 ${fontSize}px 'Allison', 'Segoe Script', cursive`;
-                }
-                ctx.fillStyle = '#0b1938';
-                ctx.textBaseline = 'alphabetic';
-                ctx.fillText(formatted, 12, 86);
+                ctx.fillStyle = '#0a192f';
+                ctx.font = "52px 'Sacramento', 'Brush Script MT', cursive";
+                ctx.textBaseline = 'middle';
+                ctx.fillText(sigText, 14, 58);
                 return canvas.toDataURL('image/png');
             } catch (e) {
                 return null;
@@ -4457,22 +4259,22 @@ function ptaVerifyAdminCredential(inputVal) {
             drawField(certData.eyes, 500, 334, 9.5, helveticaFont);
 
             // Trainee Signature & Trainee Date
-            const sigText = formatSignatureDisplay(certData.signature || certData.name || '');
-            const sigPngUrl = await renderSignatureToPngDataUrl(sigText);
+            const sigText = certData.signature || certData.name || '';
+            const sigPngUrl = renderSignatureToPngDataUrl(sigText);
             if (sigPngUrl) {
                 try {
                     const pngImage = await pdfDoc.embedPng(sigPngUrl);
                     page.drawImage(pngImage, {
-                        x: 94,
-                        y: height - 431,
-                        width: 174,
-                        height: 29
+                        x: 95,
+                        y: height - 434,
+                        width: 220,
+                        height: 38
                     });
                 } catch (e) {
-                    drawField(sigText, 102, 423, 10.5, timesItalic);
+                    drawField(sigText, 105, 423, 13, timesItalic);
                 }
             } else {
-                drawField(sigText, 102, 423, 10.5, timesItalic);
+                drawField(sigText, 105, 423, 13, timesItalic);
             }
             drawField(certData.trainee_date, 412, 423, 10, helveticaFont);
 
@@ -4652,7 +4454,7 @@ function ptaVerifyAdminCredential(inputVal) {
 ` +
                     `State Certified Firearm Instructor: Charles Young (License #263-000693)
 ` +
-                    `Platforms Training Academy | 200 E 75th St, Chicago, IL 60615`
+                    `Platforms Training Academy | 840 Oak Creek Dr, Lombard, IL 60148`
                 );
                 const mailtoHref = `mailto:${recipientsList}?subject=${mailSubject}&body=${mailBody}`;
 
@@ -4776,8 +4578,6 @@ function ptaVerifyAdminCredential(inputVal) {
             } catch (e) {}
 
             cachedInstructorCertDb = records;
-            const countSpan = document.getElementById('cert-db-count');
-            if (countSpan) countSpan.textContent = String(records.length);
             if (badge) {
                 badge.textContent = `${records.length} Saved Certificate${records.length === 1 ? '' : 's'}`;
             }
@@ -4816,11 +4616,8 @@ function ptaVerifyAdminCredential(inputVal) {
                         </td>
                         <td style="font-size:0.8rem; color:var(--slate-light);">${r.updated_at || r.issued_at || '—'}</td>
                         <td style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-                            <button class="btn-action" onclick="editSavedCertByIndex(${idx})" style="padding:5px 10px; font-size:0.76rem; border-color:#38bdf8; color:#bae6fd;">
-                                <i class="fas fa-pen-to-square"></i> Edit / Complete
-                            </button>
                             <button class="btn-action btn-primary" onclick="downloadSavedCertByIndex(${idx})" style="padding:5px 10px; font-size:0.76rem;">
-                                <i class="fas fa-file-arrow-down"></i> Download PDF
+                                <i class="fas fa-file-arrow-down"></i> Download Saved PDF
                             </button>
                             <button class="btn-action btn-danger" onclick="deleteSavedCertByIndex(${idx})" style="padding:5px 10px; font-size:0.76rem; background:rgba(239,68,68,0.15); color:#f87171; border:1px solid rgba(239,68,68,0.35);">
                                 <i class="fas fa-trash"></i> Delete
@@ -4931,416 +4728,26 @@ function ptaVerifyAdminCredential(inputVal) {
             page.drawText(hair, { x: 392, y: height - 212, size: 10, font: helvetica, color: PDFLib.rgb(0, 0, 0) });
             page.drawText(eyes, { x: 490, y: height - 212, size: 10, font: helvetica, color: PDFLib.rgb(0, 0, 0) });
 
-            const sigTextUnarmed = formatSignatureDisplay(traineeSig);
-            const sigPngUrl = await renderSignatureToPngDataUrl(sigTextUnarmed);
+            const sigPngUrl = renderSignatureToPngDataUrl(traineeSig);
             let sigDrawn = false;
             if (sigPngUrl) {
                 try {
                     const sigImage = await pdfDoc.embedPng(sigPngUrl);
-                    page.drawImage(sigImage, { x: 135, y: height - 281, width: 174, height: 29 });
+                    page.drawImage(sigImage, { x: 136, y: height - 290, width: 225, height: 40 });
                     sigDrawn = true;
                 } catch (e) {}
             }
-            if (!sigDrawn && sigTextUnarmed) {
-                page.drawText(sigTextUnarmed, { x: 140, y: height - 273, size: 10.5, font: timesItalic, color: PDFLib.rgb(0.05, 0.08, 0.15) });
+            if (!sigDrawn) {
+                page.drawText(traineeSig, { x: 140, y: height - 273, size: 13, font: timesItalic, color: PDFLib.rgb(0.05, 0.08, 0.15) });
             }
             page.drawText(compDate, { x: 432, y: height - 273, size: 10, font: helvetica, color: PDFLib.rgb(0, 0, 0) });
             page.drawText(compDate, { x: 35, y: height - 672, size: 11, font: helveticaBold, color: PDFLib.rgb(0, 0, 0) });
             page.drawText(compDate, { x: 435, y: height - 739, size: 10, font: helvetica, color: PDFLib.rgb(0, 0, 0) });
 
             const pdfBytes = await pdfDoc.save();
-            const base64Pdf = await pdfDoc.saveAsBase64();
             const cleanName = (name || 'Student').replace(/[^a-zA-Z0-9_-]/g, '_');
             const filename = `Illinois_20Hr_Unarmed_Certificate_${cleanName}.pdf`;
-            return { pdfBytes, base64Pdf, filename };
-        }
-
-        async function openUnarmedCertModal(filteredIndex, directCertRecord = null) {
-            const todayStr = new Date().toLocaleDateString('en-US');
-            let student = null;
-            if (typeof filteredIndex === 'number' && filteredIndex >= 0) {
-                const filtered = getFilteredStudentsList();
-                student = filtered[filteredIndex] || null;
-            }
-
-            let d = {};
-            if (student && student.unarmed_cert_data) {
-                d = { ...student.unarmed_cert_data };
-            }
-            if (directCertRecord) {
-                d = { ...d, ...(directCertRecord.cert_data || {}), cert_id: directCertRecord.cert_id || d.cert_id, email: directCertRecord.student_email || d.email, name: directCertRecord.student_name || d.name, date_completed: directCertRecord.date_completed || d.date_completed };
-            }
-            const emailLower = ((student && student.email) || (directCertRecord && directCertRecord.student_email) || d.email || '').toLowerCase().trim();
-            if (emailLower) {
-                try {
-                    const localSaved = localStorage.getItem('platforms_saved_unarmed_cert_' + emailLower);
-                    if (localSaved) {
-                        const parsedLocal = JSON.parse(localSaved);
-                        d = { ...(parsedLocal.cert_data || parsedLocal), ...d };
-                    }
-                } catch (e) {}
-                if (!d.ssn && !d.address) {
-                    try {
-                        const lookupId = encodeURIComponent((student && (student.cert_id || student.id || student.email)) || emailLower);
-                        const cRes = await fetch(getApiBaseUrl() + '/api/admin/certificates/download/' + lookupId);
-                        if (cRes.ok) {
-                            const cJson = await cRes.json();
-                            if (cJson && cJson.success && cJson.cert_data && String(cJson.course_type || '').toLowerCase() !== 'armed') {
-                                d = { ...cJson.cert_data, ...d, cert_id: d.cert_id || cJson.cert_id };
-                            }
-                        }
-                    } catch (e) {}
-                }
-            }
-
-            const studentId = (student && student.id) || emailLower || '';
-            const certId = d.cert_id || (student && student.cert_id) || ('PTA-IL-' + new Date().getFullYear() + '-' + Math.floor(100000 + Math.random() * 900000));
-
-            document.getElementById('uc-student-id').value = studentId;
-            document.getElementById('uc-cert-id').value = certId;
-            document.getElementById('uc-name').value = (d.name || (student && student.name) || '').toUpperCase();
-            document.getElementById('uc-dob').value = d.dob || '';
-            document.getElementById('uc-ssn').value = d.ssn || '';
-            document.getElementById('uc-address').value = d.address || '';
-            document.getElementById('uc-city').value = d.city || 'Chicago';
-            document.getElementById('uc-state').value = (d.state || 'IL').toUpperCase();
-            document.getElementById('uc-zip').value = d.zip || '';
-            document.getElementById('uc-weight').value = d.weight || '';
-            document.getElementById('uc-height').value = d.height || '';
-            document.getElementById('uc-hair').value = d.hair || '';
-            document.getElementById('uc-eyes').value = d.eyes || '';
-            document.getElementById('uc-signature').value = d.signature || d.name || (student && student.name) || '';
-            document.getElementById('uc-date-completed').value = d.date_completed || todayStr;
-            document.getElementById('uc-email').value = emailLower || d.email || '';
-
-            const pill = document.getElementById('uc-profile-status-pill');
-            if (pill) {
-                if ((student && student.cert_id) || (directCertRecord && directCertRecord.cert_id)) {
-                    pill.className = 'badge badge-success';
-                    pill.innerHTML = `<i class="fas fa-check-circle"></i> Issued (${certId})`;
-                } else if (d.address || d.dob) {
-                    pill.className = 'badge badge-warning';
-                    pill.innerHTML = '<i class="fas fa-user-pen"></i> Student Draft Loaded — Ready to Complete';
-                } else {
-                    pill.className = 'badge badge-info';
-                    pill.innerHTML = '<i class="fas fa-file-pen"></i> Instructor Completion Mode';
-                }
-            }
-
-            const fb = document.getElementById('uc-feedback-banner');
-            if (fb) fb.style.display = 'none';
-            document.getElementById('unarmed-cert-modal').style.display = 'flex';
-        }
-
-        function closeUnarmedCertModal() {
-            document.getElementById('unarmed-cert-modal').style.display = 'none';
-        }
-
-        function collectAdminUnarmedCertData() {
-            const email = (document.getElementById('uc-email').value || '').trim().toLowerCase();
-            const studentId = (document.getElementById('uc-student-id').value || '').trim() || email || ('unarmed_' + Date.now());
-            const certId = (document.getElementById('uc-cert-id').value || '').trim() || ('PTA-IL-' + new Date().getFullYear() + '-' + Math.floor(100000 + Math.random() * 900000));
-            return {
-                cert_id: certId,
-                student_id: studentId,
-                course_type: 'unarmed',
-                name: (document.getElementById('uc-name').value || '').trim().toUpperCase(),
-                dob: (document.getElementById('uc-dob').value || '').trim(),
-                ssn: (document.getElementById('uc-ssn').value || '').trim(),
-                address: (document.getElementById('uc-address').value || '').trim(),
-                city: (document.getElementById('uc-city').value || 'Chicago').trim(),
-                state: (document.getElementById('uc-state').value || 'IL').trim().toUpperCase(),
-                zip: (document.getElementById('uc-zip').value || '').trim(),
-                weight: (document.getElementById('uc-weight').value || '').trim(),
-                height: (document.getElementById('uc-height').value || '').trim(),
-                hair: (document.getElementById('uc-hair').value || '').trim(),
-                eyes: (document.getElementById('uc-eyes').value || '').trim(),
-                signature: (document.getElementById('uc-signature').value || '').trim(),
-                date_completed: (document.getElementById('uc-date-completed').value || new Date().toLocaleDateString('en-US')).trim(),
-                email: email
-            };
-        }
-
-        async function saveAdminUnarmedCert(silent) {
-            const certData = collectAdminUnarmedCertData();
-            const reqFields = [
-                { val: certData.name, id: 'uc-name', label: 'Full Legal Name' },
-                { val: certData.dob, id: 'uc-dob', label: 'Date of Birth' },
-                { val: certData.ssn, id: 'uc-ssn', label: 'Social Security Number' },
-                { val: certData.address, id: 'uc-address', label: 'Home Street Address' },
-                { val: certData.city, id: 'uc-city', label: 'City' },
-                { val: certData.state, id: 'uc-state', label: 'State' },
-                { val: certData.zip, id: 'uc-zip', label: 'ZIP Code' },
-                { val: certData.weight, id: 'uc-weight', label: 'Weight' },
-                { val: certData.height, id: 'uc-height', label: 'Height' },
-                { val: certData.hair, id: 'uc-hair', label: 'Hair Color' },
-                { val: certData.eyes, id: 'uc-eyes', label: 'Eye Color' },
-                { val: certData.signature, id: 'uc-signature', label: 'Trainee Electronic Signature' },
-                { val: certData.date_completed, id: 'uc-date-completed', label: 'Date Training Completed' }
-            ];
-            for (const f of reqFields) {
-                if (!f.val) {
-                    alert(`Please complete the required Form IL486-0486 field: ${f.label}`);
-                    document.getElementById(f.id)?.focus();
-                    return null;
-                }
-            }
-
-            const emailLower = (certData.email || '').toLowerCase().trim();
-            const cleanName = (certData.name || 'Student').replace(/[^a-zA-Z0-9_-]/g, '_');
-            const filename = `Illinois_20Hr_Unarmed_Certificate_${cleanName}.pdf`;
-
-            try {
-                if (emailLower) {
-                    localStorage.setItem('platforms_saved_unarmed_cert_' + emailLower, JSON.stringify({
-                        cert_id: certData.cert_id,
-                        student_id: certData.student_id,
-                        student_name: certData.name,
-                        student_email: emailLower,
-                        course_type: 'unarmed',
-                        pdf_filename: filename,
-                        cert_data: certData,
-                        instructor_completed: 1,
-                        issued_at: certData.date_completed
-                    }));
-                    localStorage.setItem('platforms_cert_locked_' + emailLower, 'true');
-                    localStorage.setItem('platforms_cert_id_' + emailLower, certData.cert_id);
-                }
-                const rawReg = localStorage.getItem('platforms_student_registry');
-                let reg = rawReg ? JSON.parse(rawReg) : [];
-                const idx = reg.findIndex(s => !isArmedStudentRow(s) && (String(s.id || '').toLowerCase() === certData.student_id.toLowerCase() || (emailLower && String(s.email || '').toLowerCase() === emailLower)));
-                if (idx >= 0) {
-                    reg[idx].cert_id = certData.cert_id;
-                    reg[idx].is_cert_locked = true;
-                    reg[idx].course_completed = true;
-                    reg[idx].has_passed = true;
-                    reg[idx].unarmed_cert_data = certData;
-                } else if (emailLower) {
-                    reg.unshift({
-                        id: emailLower,
-                        name: certData.name,
-                        email: emailLower,
-                        agency: '20-Hour Online Unarmed Security Course',
-                        course_type: 'unarmed',
-                        is_paid: true,
-                        completed_modules: 10,
-                        total_modules: 10,
-                        has_passed: true,
-                        cert_id: certData.cert_id,
-                        is_cert_locked: true,
-                        course_completed: true,
-                        unarmed_cert_data: certData,
-                        created_at: certData.date_completed,
-                        last_active: certData.date_completed
-                    });
-                }
-                localStorage.setItem('platforms_student_registry', JSON.stringify(reg));
-            } catch (e) {}
-
-            // Save to Cloud Backend Instructor Certificate Database
-            try {
-                await fetch(getApiBaseUrl() + '/api/certificate/issue', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        ...certData,
-                        pdf_filename: filename,
-                        is_admin_mode: true
-                    })
-                });
-            } catch (e) {}
-
-            // Sync completion & certificate lock to Google Sheets so student portal access closes automatically
-            try {
-                const gwUrl = (window.PLATFORMS_CONFIG && window.PLATFORMS_CONFIG.gmailWebhook && window.PLATFORMS_CONFIG.gmailWebhook.url)
-                    || localStorage.getItem('platforms_gmail_webhook_url') || '';
-                const gwSecret = (window.PLATFORMS_CONFIG && window.PLATFORMS_CONFIG.gmailWebhook && window.PLATFORMS_CONFIG.gmailWebhook.secret)
-                    || localStorage.getItem('platforms_gmail_webhook_secret') || '';
-                if (gwUrl && emailLower) {
-                    fetch(gwUrl, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        keepalive: true,
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({
-                            action: 'upsert_student',
-                            secret: gwSecret,
-                            student: {
-                                id: emailLower,
-                                name: certData.name,
-                                email: emailLower,
-                                course_type: 'unarmed',
-                                course_title: '20-Hour Online Unarmed Security Course',
-                                cert_id: certData.cert_id,
-                                is_cert_locked: true,
-                                course_completed: true,
-                                has_passed: true,
-                                unarmed_cert_data: certData
-                            }
-                        })
-                    }).catch(() => {});
-                }
-            } catch (e) {}
-
-            // Update in-memory roster row immediately
-            const memIdx = allStudents.findIndex(s => !isArmedStudentRow(s) && (String(s.id || '').toLowerCase() === certData.student_id.toLowerCase() || (emailLower && String(s.email || '').toLowerCase() === emailLower)));
-            if (memIdx >= 0) {
-                allStudents[memIdx].cert_id = certData.cert_id;
-                allStudents[memIdx].cert_issued_at = certData.date_completed;
-                allStudents[memIdx].unarmed_cert_data = certData;
-                allStudents[memIdx].has_passed = true;
-            }
-            recomputeMetricsFromRealStudents();
-            updateFilterCounts();
-            renderTable();
-            await loadInstructorCertificateDatabase();
-
-            if (!silent) {
-                const fb = document.getElementById('uc-feedback-banner');
-                if (fb) {
-                    fb.style.display = 'block';
-                    fb.style.background = 'rgba(16, 185, 129, 0.16)';
-                    fb.style.border = '1px solid rgba(16, 185, 129, 0.45)';
-                    fb.style.color = '#86efac';
-                    fb.innerHTML = `<i class="fas fa-check-circle"></i> <strong>Saved!</strong> Official Form IL486-0486 certificate (<code>${certData.cert_id}</code>) archived in Academy Database for <strong>${certData.name}</strong> (student portal access closed).`;
-                }
-            }
-            return certData;
-        }
-
-        async function downloadAdminUnarmedCertPdf() {
-            const certData = await saveAdminUnarmedCert(true);
-            if (!certData) return;
-            try {
-                const { pdfBytes, filename } = await generateFilledUnarmedCertPdfBytes(certData);
-                const blob = new Blob([pdfBytes], { type: 'application/pdf' });
-                const url = URL.createObjectURL(blob);
-                const link = document.createElement('a');
-                link.href = url;
-                link.download = filename;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                setTimeout(() => URL.revokeObjectURL(url), 5000);
-
-                const fb = document.getElementById('uc-feedback-banner');
-                if (fb) {
-                    fb.style.display = 'block';
-                    fb.style.background = 'rgba(212, 175, 55, 0.16)';
-                    fb.style.border = '1px solid rgba(212, 175, 55, 0.45)';
-                    fb.style.color = '#fde68a';
-                    fb.innerHTML = `<i class="fas fa-file-pdf"></i> <strong>Official Form IL486-0486 PDF Generated!</strong> Downloaded as <code>${filename}</code>.`;
-                }
-            } catch (err) {
-                alert('Error generating Unarmed Certificate PDF: ' + err.message);
-            }
-        }
-
-        async function sendAdminUnarmedCertToStudent() {
-            const certData = await saveAdminUnarmedCert(true);
-            if (!certData) return;
-            const studentEmail = (document.getElementById('uc-email').value || certData.email || '').trim().toLowerCase();
-            if (!studentEmail || !studentEmail.includes('@')) {
-                alert('Please enter a valid Student Email Recipient to send the certificate.');
-                document.getElementById('uc-email')?.focus();
-                return;
-            }
-            const sendBtn = document.getElementById('uc-btn-send-email');
-            const fb = document.getElementById('uc-feedback-banner');
-            if (sendBtn) {
-                sendBtn.disabled = true;
-                sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating PDF &amp; Emailing to Student...';
-            }
-            try {
-                const { pdfBytes, base64Pdf, filename } = await generateFilledUnarmedCertPdfBytes(certData);
-                const blob = new Blob([pdfBytes], { type: 'application/pdf' });
-                const url = URL.createObjectURL(blob);
-                const link = document.createElement('a');
-                link.href = url;
-                link.download = filename;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                setTimeout(() => URL.revokeObjectURL(url), 5000);
-
-                let sentOk = false;
-                let errMsg = '';
-                try {
-                    const res = await fetch(getApiBaseUrl() + '/api/certificate/email-unarmed', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            ...certData,
-                            email: studentEmail,
-                            pdf_base64: base64Pdf,
-                            filename: filename
-                        })
-                    });
-                    const data = await res.json();
-                    if (res.ok && data.success) {
-                        sentOk = true;
-                    } else {
-                        errMsg = data.error || 'Email server unavailable';
-                    }
-                } catch (e) {
-                    errMsg = e.message;
-                }
-
-                await loadInstructorCertificateDatabase();
-                if (fb) {
-                    fb.style.display = 'block';
-                    if (sentOk) {
-                        fb.style.background = 'rgba(16, 185, 129, 0.16)';
-                        fb.style.border = '1px solid rgba(16, 185, 129, 0.45)';
-                        fb.style.color = '#86efac';
-                        fb.innerHTML = `<i class="fas fa-check-circle"></i> <strong>Certificate Saved &amp; Emailed!</strong> Official Form IL486-0486 (<code>${filename}</code>) emailed to <strong>${studentEmail}</strong> and downloaded locally.`;
-                    } else {
-                        const mailSub = encodeURIComponent(`Official Illinois 20-Hour Unarmed Security Certificate (Form IL486-0486) - ${certData.name}`);
-                        const mailHref = `mailto:${studentEmail}?subject=${mailSub}`;
-                        fb.style.background = 'rgba(212, 175, 55, 0.16)';
-                        fb.style.border = '1px solid rgba(212, 175, 55, 0.45)';
-                        fb.style.color = '#fde68a';
-                        fb.innerHTML = `<div><i class="fas fa-file-circle-check"></i> <strong>PDF Downloaded (<code>${filename}</code>)!</strong> (${errMsg}). <a href="${mailHref}" style="color:var(--green-bright); font-weight:700; text-decoration:underline;">Open Email to ${studentEmail} &rarr;</a></div>`;
-                    }
-                }
-            } catch (err) {
-                alert('Error preparing or emailing Unarmed Certificate: ' + err.message);
-            } finally {
-                if (sendBtn) {
-                    sendBtn.disabled = false;
-                    sendBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Save &amp; Email PDF to Student';
-                }
-            }
-        }
-
-        async function editSavedCertByIndex(idx) {
-            const rec = cachedInstructorCertDb[idx];
-            if (!rec) return;
-            let fullRec = rec;
-            if (!rec.cert_data || (!rec.cert_data.ssn && !rec.cert_data.address)) {
-                try {
-                    const lookup = encodeURIComponent(rec.cert_id || rec.id || rec.student_id || rec.student_email || '');
-                    const res = await fetch(getApiBaseUrl() + '/api/admin/certificates/download/' + lookup);
-                    if (res.ok) {
-                        const data = await res.json();
-                        if (data && data.success) {
-                            fullRec = { ...rec, ...data, cert_data: { ...(rec.cert_data || {}), ...(data.cert_data || {}) } };
-                        }
-                    }
-                } catch (e) {}
-            }
-            const isArmed = String(fullRec.course_type || '').toLowerCase() === 'armed' || String(fullRec.student_id || '').toLowerCase().startsWith('armed::');
-            const filtered = getFilteredStudentsList();
-            const matchIdx = filtered.findIndex(s =>
-                (isArmed ? isArmedStudentRow(s) : !isArmedStudentRow(s)) &&
-                ((fullRec.student_email && String(s.email || '').toLowerCase() === String(fullRec.student_email).toLowerCase()) ||
-                 (fullRec.cert_id && s.cert_id === fullRec.cert_id))
-            );
-            if (isArmed) {
-                await openArmedCertModal(matchIdx, fullRec);
-            } else {
-                await openUnarmedCertModal(matchIdx, fullRec);
-            }
+            return { pdfBytes, filename };
         }
 
         async function downloadOrRegenerateCertRecord(rec) {
@@ -5437,7 +4844,7 @@ function ptaVerifyAdminCredential(inputVal) {
         // AUTOMATED STUDENT EMAILS (CONFIRMATION, REMINDERS, & GOOGLE REVIEWS)
         // =========================================================================
         let currentEmailStudioTemplate = 'confirmation';
-        const DEFAULT_GOOGLE_PROFILE_REVIEW_URL = 'https://www.google.com/maps/search/?api=1&query=Platforms+Training+Academy+200+E+75th+St+Chicago+IL+60619';
+        const DEFAULT_GOOGLE_PROFILE_REVIEW_URL = 'https://share.google/vxPthHxrvdYlfXK1J';
 
         async function loadGoogleReviewUrl() {
             let savedUrl = localStorage.getItem('platforms_google_review_url') || DEFAULT_GOOGLE_PROFILE_REVIEW_URL;
@@ -5605,9 +5012,9 @@ function ptaVerifyAdminCredential(inputVal) {
 
             const genericFallbacks = new Set([
                 '',
-                '200 e 75th st, chicago, il & eagle sports range',
-                '200 e 75th st, chicago, il 60619 & eagle sports range (5900 w 159th st, oak forest, il 60452)',
-                '200 e 75th st, chicago, il & eagle sports range (5900 w 159th st, oak forest, il)',
+                '840 oak creek dr, lombard, il 60148 & eagle sports range',
+                '840 oak creek dr, lombard, il 60148 & eagle sports range (5900 w 159th st, oak forest, il 60452)',
+                '840 oak creek dr, lombard, il 60148 & eagle sports range (5900 w 159th st, oak forest, il)',
                 'eagle sports range (oak forest, il)'
             ]);
 
@@ -5617,9 +5024,9 @@ function ptaVerifyAdminCredential(inputVal) {
                 'firearm-requal': 'Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)',
                 'firearm-upgrade': 'Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)',
                 'ccl-refresher': 'Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)',
-                'ccl-16': 'Classroom: 200 E 75th St, Chicago, IL 60619 | Range: Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)',
-                'ccl-8': 'Classroom: 200 E 75th St, Chicago, IL 60619 | Range: Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)',
-                'ccl-military': 'Classroom: 200 E 75th St, Chicago, IL 60619 | Range: Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)'
+                'ccl-16': 'Classroom: 840 Oak Creek Dr, Lombard, IL 60148 | Range: Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)',
+                'ccl-8': 'Classroom: 840 Oak Creek Dr, Lombard, IL 60148 | Range: Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)',
+                'ccl-military': 'Classroom: 840 Oak Creek Dr, Lombard, IL 60148 | Range: Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)'
             };
 
             if (raw && !genericFallbacks.has(raw.toLowerCase())) {

@@ -102,7 +102,7 @@ const COURSE_DATABASE = {
         price: "$200.00",
         stripeUrl: "https://buy.stripe.com/dRmeVdcF65E776I8ik9oc04",
         duration: "2 Full Days (9:00 AM – 5:00 PM)",
-        location: "Classroom: 200 E 75th St, Chicago, IL 60619 | Range: Eagle Sports Range",
+        location: "Classroom: 840 Oak Creek Dr, Lombard, IL 60148 | Range: Eagle Sports Range",
         rangeNote: "Ammo, targets, and range fees are included. Students should bring their own eye and ear protection, which can also be purchased directly at the range.",
         description: "Full state curriculum approved by the Illinois State Police (ISP) for individuals seeking their Illinois Concealed Carry License without prior training exemptions.",
         curriculum: [
@@ -125,7 +125,7 @@ const COURSE_DATABASE = {
         price: "$150.00",
         stripeUrl: "https://buy.stripe.com/14AbJ148A2rVaiU0PS9oc05",
         duration: "1 Full Day (8 Hours)",
-        location: "Classroom: 200 E 75th St, Chicago, IL 60619 | Range: Eagle Sports Range",
+        location: "Classroom: 840 Oak Creek Dr, Lombard, IL 60148 | Range: Eagle Sports Range",
         rangeNote: "Ammo, targets, and range fees are included. Students should bring their own eye and ear protection, which can also be purchased directly at the range.",
         description: "For students who possess 8 hours of prior recognized NRA firearms training (such as NRA Basic Pistol, NRA Personal Protection in the Home, or NRA Law Enforcement).",
         curriculum: [
@@ -146,7 +146,7 @@ const COURSE_DATABASE = {
         price: "$125.00",
         stripeUrl: "https://buy.stripe.com/aFa00jeNe0jN2QseGI9oc06",
         duration: "1 Full Day (8 Hours)",
-        location: "Classroom: 200 E 75th St, Chicago, IL 60619 | Range: Eagle Sports Range",
+        location: "Classroom: 840 Oak Creek Dr, Lombard, IL 60148 | Range: Eagle Sports Range",
         rangeNote: "Ammo, targets, and range fees are included. Students should bring their own eye and ear protection, which can also be purchased directly at the range.",
         description: "Specially discounted course for active-duty military, veterans with DD-214 honorable discharge, active/retired police officers, and correctional personnel. Your service grants you 8 hours of prior credit, requiring only this 8-hour law and range qualification session.",
         curriculum: [
