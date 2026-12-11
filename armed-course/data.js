@@ -1706,7 +1706,7 @@ const LESSONS_DATA = [
                 <ol>
                     <li><strong>Three Required Credentials on Your Person While Armed on Duty:</strong> To work legally as an armed security officer in Illinois, you must hold and physically carry on duty: (1) a valid Illinois <strong>FOID Card</strong> (if Illinois resident), (2) an active IDFPR <strong>PERC Card</strong> (20-Hr Unarmed prerequisite), and (3) an active IDFPR <strong>Firearm Control Card ("Tan Card")</strong> issued specifically under your employing licensed agency! <em>(Crucial Rule: An Illinois Concealed Carry License [CCL] does NOT replace a Tan Card for uniformed armed security employment!)</em></li>
                     <li><strong>Employer-Specific Linkage:</strong> Unlike your PERC card (which remains yours across employers), a <strong>Tan Card is legally bound to the specific licensed Private Security Contractor Agency</strong> employing you and must be surrendered upon separation; a new employer must apply for a new agency-linked Tan Card before posting you armed.</li>
-                    <li><strong>Strict On-Duty &amp; 1-Hour Direct Commute Rule (225 ILCS 447/35-40):</strong> A Tan Card authorizes carrying your approved duty firearm ONLY (a) while actually engaged in official security duties on your assigned post/patrol, OR (b) while commuting <strong>directly between your residence and place of employment within a maximum window not exceeding 1 hour each way without personal stops or errands</strong> (unless separately carrying concealed in civilian attire under a valid Illinois CCL where permitted by law).</li>
+                    <li><strong>Strict On-Duty &amp; 1-Hour Direct Commute Rule vs. Valid Illinois CCL Transition (225 ILCS 447/35-40 &amp; 430 ILCS 66):</strong> A Tan Card alone authorizes carrying your approved duty firearm ONLY (a) while actually engaged in official security duties on your assigned post/patrol, OR (b) while commuting <strong>directly between your residence and place of employment within a maximum window not exceeding 1 hour each way without personal stops or errands</strong>. <strong>Important Concealed Carry Permit Exception:</strong> If you also hold a valid <strong>Illinois Concealed Carry License (CCL)</strong>, you do <strong>NOT</strong> have to drive home first to put your firearm away after your shift—instead, you must <strong>remove your security uniform (shirt, patches, and badge) so you are in civilian clothing and conceal the firearm completely</strong> (observing all Illinois CCL statutory prohibited locations).</li>
                     <li><strong>Caliber Qualification &amp; Annual Requalification:</strong> You may carry only the firearm platform/caliber authorized by your agency and range qualification record (Form IL486-1138), and you must complete annual range requalification every year under 68 Ill. Adm. Code 1240.510.</li>
                 </ol>
             </div>
@@ -1720,15 +1720,15 @@ const LESSONS_DATA = [
                         <span class="armed-scenario-badge"><i class="fas fa-id-card"></i> APPLIED SCENARIO 9.3</span>
                         <span class="armed-scenario-title">Pre-Shift "Three-Card" Audit, Agency Linkage &amp; The 1-Hour Direct Commute Limit (225 ILCS 447)</span>
                     </div>
-                    <p class="armed-scenario-desc"><strong>Field Scenario:</strong> Before signing out post keys at 06:45 hours, a uniformed armed security officer presents his credential wallet at the agency operations desk so the shift supervisor can verify all three active cards side by side—his <strong>Illinois FOID Card</strong>, <strong>IDFPR PERC Card</strong>, and <strong>agency-specific IDFPR Firearm Control Card ("Tan Card")</strong>—matching the exact 9mm semi-automatic pistol snapped securely inside his Level-3 retention holster. When his shift ends at 15:00 hours, he drives straight home within 35 minutes before disarming and locking his pistol in his home safe prior to running evening grocery errands.</p>
+                    <p class="armed-scenario-desc"><strong>Field Scenario:</strong> Before signing out post keys at 06:45 hours, a uniformed armed security officer presents his credential wallet at the agency operations desk so the shift supervisor can verify all three active cards side by side—his <strong>Illinois FOID Card</strong>, <strong>IDFPR PERC Card</strong>, and <strong>agency-specific IDFPR Firearm Control Card ("Tan Card")</strong>—matching the exact 9mm semi-automatic pistol snapped securely inside his Level-3 retention holster. When his shift ends at 15:00 hours, if he holds <em>only</em> a Tan Card he must travel directly home within 1 hour to put the gun away before running errands—whereas if he also holds a valid <strong>Illinois Concealed Carry License (CCL)</strong>, he does not need to go home first; he simply <strong>removes his security uniform and conceals the firearm</strong> in civilian attire.</p>
                     <div class="armed-scenario-meta-grid">
                         <div class="armed-scenario-meta-item">
-                            <span class="armed-scenario-meta-label"><i class="fas fa-certificate"></i> Why CCL Never Replaces a Tan Card</span>
+                            <span class="armed-scenario-meta-label"><i class="fas fa-certificate"></i> Why CCL Never Replaces a Tan Card on Duty</span>
                             Working an armed security post with only a personal CCL—or wearing a former security company's unreturned Tan Card at a new job—violates <strong>225 ILCS 447/35-35</strong>, exposing both the guard and contractor to felony Unlawful Use of Weapons charges and IDFPR license revocation.
                         </div>
                         <div class="armed-scenario-meta-item">
-                            <span class="armed-scenario-meta-label"><i class="fas fa-route"></i> Obeying the 1-Hour Direct Transit Window</span>
-                            Under <strong>225 ILCS 447/35-40</strong>, never wear your exposed duty gun belt and security uniform into grocery stores, restaurants, bars, or personal appointments before or after work. Travel directly home-to-post and post-to-home within 1 hour, or unload and case the firearm per Illinois transport law.
+                            <span class="armed-scenario-meta-label"><i class="fas fa-route"></i> 1-Hour Transit Window vs. Off-Duty CCL Transition</span>
+                            Under <strong>225 ILCS 447/35-40</strong>, never wear your security uniform and exposed duty gun belt into stores or personal stops. With a Tan Card only, commute directly home within 1 hour (or unload and case the gun); if you hold a valid <strong>Illinois CCL</strong>, simply <strong>take off your security uniform and conceal the firearm</strong> (respecting posted CCL-prohibited zones).
                         </div>
                     </div>
                 </figcaption>
@@ -1833,7 +1833,7 @@ const LESSONS_DATA = [
         takeaways: [
             "Deadly force (720 ILCS 5/7-1) = ONLY to prevent imminent DEATH, GREAT BODILY HARM, or FORCIBLE FELONY.",
             "NEVER fire warning shots and NEVER shoot over mere property theft or unarmed fleeing suspects.",
-            "Armed duty requires active FOID + PERC + Employer-Issued IDFPR Tan Card (plus annual range requalification).",
+            "Armed duty requires active FOID + PERC + Employer-Issued IDFPR Tan Card (plus annual range requalification); off duty, Tan Card-only holders must commute directly home within 1 hour, while valid CCL holders may remove their uniform and conceal the firearm.",
             "Post-incident: ensure safety, holster before police arrive, call 911/EMS, preserve scene, brief public-safety facts."
         ]
     },
@@ -2891,7 +2891,7 @@ const EXAM_QUESTIONS = [
             "While lending the firearm to unlicensed coworkers"
         ],
         correctAnswer: "ONLY while actually engaged in official armed duties on post, or while commuting directly between their residence and place of employment (within the statutory transit limit, not exceeding 1 hour each way)",
-        explanation: "A Tan Card is strictly an occupational credential authorizing carry on duty and during direct commute between home and work—never a general off-duty carry license."
+        explanation: "A Tan Card alone is strictly an occupational credential authorizing carry on duty and during direct commute between home and work (within 1 hour each way). Officers who also hold a valid Illinois Concealed Carry License (CCL) do not have to return home first after a shift, provided they remove their security uniform and conceal the firearm under CCL rules."
     },
     {
         id: 47,
