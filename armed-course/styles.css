@@ -5634,6 +5634,62 @@ button:disabled.btn-primary {
     }
 }
 
+/* Lesson 10 Post-Course Professional Readiness 6-Pillar Grid */
+.post-course-pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 22px 0 26px;
+}
+
+.post-course-pillar-card {
+    background: linear-gradient(180deg, rgba(24, 28, 37, 0.96) 0%, rgba(15, 18, 24, 0.98) 100%);
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    border-top: 3px solid #d4af37;
+    border-radius: 10px;
+    padding: 16px 18px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.post-course-pillar-card h4 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    color: #f5d061;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    line-height: 1.35;
+}
+
+.post-course-pillar-card p {
+    margin: 0 0 10px;
+    font-size: 0.91rem;
+    line-height: 1.58;
+    color: rgba(241, 245, 249, 0.92);
+}
+
+.post-course-pillar-card ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.87rem;
+    line-height: 1.54;
+    color: rgba(226, 232, 240, 0.9);
+}
+
+.post-course-pillar-card ul li {
+    margin-bottom: 5px;
+}
+
+.post-course-pillar-card ul li:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 720px) {
+    .post-course-pillars-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 .range-qual-table-wrap {
     width: 100%;
     overflow-x: auto;

@@ -1840,10 +1840,10 @@ const LESSONS_DATA = [
     {
         id: 10,
         number: "Lesson 10",
-        title: "Range Qualification: Range Safety, Range Commands & Qualification Standards",
+        title: "Range Qualification & Beyond: Range Safety, Commands, Standards & Post-Course Readiness",
         duration: "2 Hours",
         icon: "bullseye",
-        summary: "Preparing for your included Live-Fire Range Qualification at Eagle Sports Range: mandatory PPE and dress code, firing-line malfunction/question protocol (raise non-shooting hand), official Range Commands (LOAD, BEGIN FIRING, CEASE FIRE / Physical Contact), and exact 35/50 Pistol & Rifle/Shotgun Qualification courses of fire.",
+        summary: "Preparing for your included Live-Fire Range Qualification at Eagle Sports Range (PPE, malfunction protocol, official Range Commands, 35/50 Pistol & Rifle/Shotgun standards) and sustaining lifelong armed readiness through continuing training, preparation, honest self/gear evaluation, moral restraint, realistic stress inoculation, and legal currency.",
         content: `
             <div class="lesson-learning-objectives">
                 <h4><i class="fas fa-bullseye"></i> Learning Objectives</h4>
@@ -1852,6 +1852,7 @@ const LESSONS_DATA = [
                     <li>Execute the exact 5-step <strong>Firing-Line Malfunction / Question Protocol</strong> without turning around with a loaded firearm.</li>
                     <li>Respond instantaneously to the 3 official <strong>Range Commands</strong>: <strong>LOAD</strong>, <strong>BEGIN FIRING</strong>, and <strong>CEASE FIRE / Physical Contact</strong>.</li>
                     <li>Memorize every yardage line, round count, hand requirement, and <strong>35/50 (70%) scoring threshold</strong> for both the <strong>Pistol Qualification</strong> and <strong>Rifle/Shotgun Qualification</strong> standards.</li>
+                    <li>Adopt the <strong>6 Post-Course Pillars of Armed Security Professionalism</strong>: continuing training, pre-shift preparation, honest self &amp; gear evaluation, practicing moral restraint, realistic stress-inoculation training, and staying current with evolving techniques and Illinois laws.</li>
                 </ul>
             </div>
 
@@ -1979,6 +1980,93 @@ const LESSONS_DATA = [
                     </figcaption>
                 </figure>
             </div>
+
+            <h3 id="sec10-4">4. What Comes After Certification: Post-Course Readiness &amp; Lifelong Armed Mastery</h3>
+            <p>Earning your 28-Hour Armed Security Certificate (Form IL486-1138) and receiving your IDFPR Firearm Control Card ("Tan Card") is the <strong>starting line—never the finish line—of carrying a firearm in public</strong>. Shooting 35 out of 50 rounds on a calm, brightly lit indoor firing line proves baseline mechanical competency; surviving and making legally, tactically, and morally sound decisions on a chaotic real-world post demands continuous lifelong discipline across six essential areas:</p>
+
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les10_post_course_readiness.jpg" alt="Uniformed armed security officer conducting post-certification realistic barricade stress training and duty belt gear evaluation alongside a certified firearms instructor with a shot timer" loading="lazy">
+                </div>
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-medal"></i> CAPSTONE READINESS 10.1</span>
+                        <span class="armed-scenario-title">Beyond the 50-Round Qualification — Sustaining Tactical, Ethical &amp; Legal Excellence</span>
+                    </div>
+                    <p class="armed-scenario-desc"><strong>Lifelong Professional Standard:</strong> Between annual IDFPR requalifications, a dedicated armed security officer works with an instructor in a tactical training bay—auditing Level-3 holster retention, numbered duty magazines, and belt-mounted trauma gear while running timed, elevated-heart-rate decision drills from behind cover.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-chart-line"></i> Perishable Skill Reality</span>
+                            Fine-motor firearm manipulation, single-handed recoil control, and split-second malfunction clearing degrade measurably within <strong>60 to 90 days</strong> without structured dry-fire and live-fire maintenance.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-heart"></i> The Guardian Mindset</span>
+                            True armed professionals pair capable skills with deep humility, life-saving medical readiness, and unwavering moral restraint—seeking always to de-escalate and preserve human life first.
+                        </div>
+                    </div>
+                </figcaption>
+            </figure>
+
+            <div class="post-course-pillars-grid">
+                <div class="post-course-pillar-card">
+                    <h4><i class="fas fa-graduation-cap"></i> 1. Pursuing Continuing &amp; Advanced Training</h4>
+                    <p>Treat your 28-hour foundational course as Chapter One. Build a year-round training calendar rather than waiting twelve months for your mandatory annual requalification.</p>
+                    <ul>
+                        <li><strong>Structured Practice Cadence:</strong> Schedule monthly live-fire range sessions and 10–15 minutes of weekly dry-fire practice (strictly in a zero-ammunition room after triple-checking the chamber and magwell).</li>
+                        <li><strong>Expand Beyond Marksmanship:</strong> Pursue advanced instruction in weapon retention &amp; disarming defense, low-light/flashlight shooting, verbal de-escalation, and <strong>Tactical Emergency Casualty Care (Stop the Bleed / tourniquet &amp; wound packing)</strong>.</li>
+                    </ul>
+                </div>
+
+                <div class="post-course-pillar-card">
+                    <h4><i class="fas fa-compass"></i> 2. Mental, Physical &amp; Site Preparation</h4>
+                    <p>Prepared officers rarely get surprised into panic decisions because they have already rehearsed the environment and contingencies before a crisis unfolds.</p>
+                    <ul>
+                        <li><strong>Pre-Shift Site Reconnaissance:</strong> Master site Post Orders, map ballistic cover (concrete/steel) versus mere concealment (drywall/glass), verify safe backstop angles, and locate all exits, trauma kits, and fire panels.</li>
+                        <li><strong>"When / Then" Mental Rehearsal &amp; Fitness:</strong> Maintain physical conditioning and stamina so fatigue never pushes you toward premature lethal force, and carry a CoTCCC-approved tourniquet and nitrile gloves alongside your firearm.</li>
+                    </ul>
+                </div>
+
+                <div class="post-course-pillar-card">
+                    <h4><i class="fas fa-clipboard-check"></i> 3. Honest Self-Evaluation &amp; Gear Evaluation</h4>
+                    <p>Complacency and neglected equipment fail at the worst possible moment. Audit your own capabilities and every item on your duty belt without ego.</p>
+                    <ul>
+                        <li><strong>Evaluating Yourself:</strong> Use diagnostic targets and a shot timer to expose weak links—support-hand-only shooting, flinching low-left, slow double-feed clears, or emotional triggers under verbal abuse—and train your weaknesses first.</li>
+                        <li><strong>Evaluating Your Gear:</strong> Carry a rigid gun belt and active <strong>Level-2 or Level-3 Retention Holster</strong> (checking screws/locks weekly); number your magazines to isolate feed issues; inspect recoil springs/sights; and check chambered JHP duty rounds for <strong>bullet setback</strong> or oil contamination, rotating carry ammo every 6–12 months.</li>
+                    </ul>
+                </div>
+
+                <div class="post-course-pillar-card">
+                    <h4><i class="fas fa-balance-scale-right"></i> 4. Practicing Morality &amp; Reverence for Life</h4>
+                    <p>Wearing a firearm confers solemn moral stewardship—never superiority, intimidation privilege, or permission to let pride dictate force.</p>
+                    <ul>
+                        <li><strong>Moral Restraint Over Ego:</strong> Ask not merely <em>"Could a lawyer defend this?"</em> but <em>"Is deadly force truly unavoidable to save an innocent life right now?"</em> Walk away from insults, never escalate arguments, and treat every member of the public with impartiality and dignity.</li>
+                        <li><strong>Emotional &amp; Ethical Accountability:</strong> Never report for armed duty impaired by anger, sleep deprivation, substance use, or personal crisis; protecting human life—including a suspect's life whenever non-lethal resolution is safe—is your highest moral duty.</li>
+                    </ul>
+                </div>
+
+                <div class="post-course-pillar-card">
+                    <h4><i class="fas fa-heartbeat"></i> 5. Stressful &amp; Realistic Scenario Training</h4>
+                    <p>Under a real-world adrenaline dump (145–175+ BPM heart rate), tunnel vision, auditory exclusion, and trembling hands erase unpracticed fine-motor skills—you sink to the level of your training.</p>
+                    <ul>
+                        <li><strong>Safe Stress Inoculation:</strong> Under qualified instructor supervision, train with elevated heart rates (brief physical exertion before firing), shot-timer par times, movement to cover, and single-handed wounded-arm drills.</li>
+                        <li><strong>Unexpected Malfunctions &amp; Judgment Drills:</strong> Have a training partner load random inert dummy ("snap cap") rounds into your magazines to force surprise malfunction diagnosis, and seek force-on-force / "shoot vs. don't-shoot" scenarios that test verbal commands and <em>not</em> shooting under pressure.</li>
+                    </ul>
+                </div>
+
+                <div class="post-course-pillar-card">
+                    <h4><i class="fas fa-book-open"></i> 6. Staying Up to Date with Techniques &amp; Laws</h4>
+                    <p>Both defensive science and Illinois firearm statutes evolve continually; an outdated technique or expired understanding of the law can cost your freedom and license.</p>
+                    <ul>
+                        <li><strong>Modern Tactical Evolution:</strong> Replace outdated habits (such as "teacup" saucer grips or dangerous prone spinal compression) with current evidence-based biomechanics, weapon-mounted/handheld light doctrine, and medical duty-of-care standards.</li>
+                        <li><strong>Ongoing Legal Currency:</strong> Actively monitor updates from <strong>IDFPR</strong> (225 ILCS 447 &amp; 68 Ill. Adm. Code 1240), the <strong>Illinois General Assembly</strong> (720 ILCS 5/7 Use of Force, 720 ILCS 5/24 Weapons/FOID/Safe Storage), Illinois appellate self-defense rulings, and annual refresher briefings at Platforms Training Academy.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="callout tip">
+                <strong><i class="fas fa-shield-alt"></i> FINAL INSTRUCTOR CHARGE BEFORE YOUR WRITTEN EXAM &amp; RANGE DAY:</strong>
+                <p style="margin-bottom:0;">Carry your badge with humility, maintain your equipment with precision, train realistically under stress before your life depends on it, stay current on Illinois law every year of your career, and let sound moral judgment guide every decision you make on post.</p>
+            </div>
         `,
         scenarioSimulation: {
             title: "Tactical Scenario: Stoppage on the Live Firing Line at 7 Yards",
@@ -2048,7 +2136,8 @@ const LESSONS_DATA = [
             "Range Dress & Safety: Eye/ear PPE at all times, zero alcohol/drugs, closed-toe shoes, crew-neck shirt.",
             "Range Malfunction / Question: Stop, keep pointed downrange, finger off trigger, raise non-shooting hand, wait.",
             "Commands: LOAD (10-rd mag & charge), BEGIN FIRING, CEASE FIRE / Physical Contact (stop & finger off trigger!).",
-            "Pistol Qualification = 35/50 (70%) across 5 yds (10 2H, 10 RH, 10 LH), 7 yds (10 2H), and 10 yds (10 2H)."
+            "Pistol Qualification = 35/50 (70%) across 5 yds (10 2H, 10 RH, 10 LH), 7 yds (10 2H), and 10 yds (10 2H).",
+            "Post-Course Mastery: Pursue ongoing & realistic stress training, prepare mentally/physically, audit yourself & your gear, practice moral restraint, and stay current on evolving tactics and Illinois laws."
         ]
     }
 ];
