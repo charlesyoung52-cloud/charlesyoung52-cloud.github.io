@@ -68,10 +68,26 @@ const LESSONS_DATA = [
             <p><strong>Reasonable Grounds (Probable Cause):</strong> "Reasonable grounds" means that the facts and circumstances known to the officer at the moment of detention would lead a person of ordinary care and prudence to believe that a crime has been committed and that the person detained committed it.</p>
 
             <figure class="lesson-visual-figure">
-                <div class="lesson-visual-img-wrap diagram-wrap">
-                    <img src="assets/les01_arrest_vs_detention.png" alt="Illinois Private Person Arrest Authority vs. Sworn Peace Officer Authority (725 ILCS 5/107-3)" loading="lazy">
+                <div class="lesson-visual-img-wrap photo-wrap">
+                    <img src="assets/les01_citizen_arrest_handoff.jpg" alt="Unarmed retail security officer briefing arriving municipal police officers in a store vestibule while a detained shoplifting suspect sits beside recovered electronics" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 1.1 — Illinois Citizen's Arrest vs. Peace Officer Authority (725 ILCS 5/107-3):</strong> Private security officers hold strictly private person arrest authority—an actual criminal offense (never a municipal ordinance violation) must have occurred in fact.</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 1.1 — Private Person Arrest &amp; Custody Handoff to Sworn Police (725 ILCS 5/107-3)</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> Inside a retail entrance vestibule, an unarmed security officer briefs arriving municipal police officers from contemporaneous field notes while a cooperative shoplifting suspect waits beside recovered boxed merchandise. Rather than exercising police arrest powers, the security officer lawfully detained the offender for an actual criminal offense committed in fact and immediately summoned sworn peace officers to assume official custody.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            Under <strong>725 ILCS 5/107-3</strong>, private security officers hold strictly citizen's arrest authority—an actual criminal misdemeanor or felony must have occurred in fact, and arrests for municipal ordinance violations (curfew, loud music, loitering ordinances) are strictly prohibited.
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            Maintain calm control in a safe vestibule area, avoid unnecessary physical restraint on a cooperative subject, preserve recovered merchandise unopened as evidence, and record responding officers' names, badge numbers, and beat numbers.
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
 
             <h3 id="sec1-2">2. Merchant's Detention Privilege (720 ILCS 5/16-25)</h3>
@@ -100,9 +116,25 @@ const LESSONS_DATA = [
 
             <figure class="lesson-visual-figure">
                 <div class="lesson-visual-img-wrap photo-wrap">
-                    <img src="assets/les01_retail_merchant_detention.jpg" alt="Unarmed retail loss prevention officer maintaining continuous CCTV visual surveillance" loading="lazy">
+                    <img src="assets/les01_retail_merchant_detention.jpg" alt="Unarmed retail loss prevention officer maintaining continuous uninterrupted CCTV visual observation while logging timestamps" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 1.2 — Continuous Uninterrupted Surveillance (720 ILCS 5/16-25):</strong> Maintaining unbroken visual observation from selection and concealment through the final point of sale establishes reasonable grounds and protects against false imprisonment liability.</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 1.2 — Continuous Uninterrupted Retail Surveillance (720 ILCS 5/16-25)</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> From the store's loss prevention console, an unarmed security officer maintains unbroken visual contact across aisle and point-of-sale camera feeds while logging exact timestamps of merchandise selection and concealment. Keeping continuous eyes on the shopper guarantees the suspect did not discard the item on a shelf prior to passing the final checkout register.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            The <strong>Merchant's Detention Privilege (720 ILCS 5/16-25)</strong> shields officers and retailers from false imprisonment liability only when detention is supported by reasonable grounds, conducted in a reasonable manner, and limited to a reasonable duration (<em>Alvarez v. Kmart Corp.</em>).
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            Satisfy all 4 mandatory steps before any stop: (1) witness selection/concealment, (2) maintain 100% uninterrupted observation, (3) confirm failure to pay past all open registers, and (4) approach calmly past the final point of sale.
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
 
             <h3 id="sec1-3">3. Assisting a Peace Officer (725 ILCS 5/107-8)</h3>
@@ -122,10 +154,26 @@ const LESSONS_DATA = [
             </div>
 
             <figure class="lesson-visual-figure">
-                <div class="lesson-visual-img-wrap diagram-wrap">
-                    <img src="assets/les01_security_search_rules.png" alt="Lawful vs. Prohibited Private Security Searches under 725 ILCS 5/108-1" loading="lazy">
+                <div class="lesson-visual-img-wrap photo-wrap">
+                    <img src="assets/les01_consensual_bag_inspection.jpg" alt="Unarmed female security officer conducting a voluntary non-invasive flashlight bag check at an entrance table as a visitor holds open his backpack" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 1.3 — Lawful vs. Prohibited Private Security Searches (725 ILCS 5/108-1):</strong> Private security searches require voluntary consent, posted contractual entry conditions, or a valid citizen's arrest—never non-consensual <em>Terry</em> frisks or invasive searches.</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 1.3 — Consensual Access-Control Bag Inspection vs. Unlawful Search (725 ILCS 5/108-1)</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> At a corporate building entry checkpoint, a visitor voluntarily unzips and holds open his backpack on the screening table while an unarmed security officer performs a courteous, hands-off visual check using a small inspection light. If a visitor declines an entry bag check, security simply denies entry onto private property rather than forcing an involuntary search.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            Private security officers do <strong>NOT</strong> possess police <em>Terry v. Ohio</em> stop-and-frisk authority. Warrantless searches by security require voluntary consent, posted contractual entry conditions, or a valid citizen's arrest limited to safety/weapons under <strong>725 ILCS 5/108-1</strong>.
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            Have the visitor open and move items inside their own bag while illuminating contents visually; never reach blindly into bags (preventing needle-stick injuries and theft allegations), and never detain or frisk a visitor merely for refusing entry screening.
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
 
             <h3 id="sec1-5">5. Real-Life Correlation & Landmark Case Law</h3>
@@ -258,10 +306,26 @@ const LESSONS_DATA = [
             </div>
 
             <figure class="lesson-visual-figure">
-                <div class="lesson-visual-img-wrap diagram-wrap">
-                    <img src="assets/les02_criminal_vs_civil_matrix.png" alt="Illinois Criminal Prosecution vs. Civil Tort Litigation Comparison Matrix" loading="lazy">
+                <div class="lesson-visual-img-wrap photo-wrap">
+                    <img src="assets/les02_civil_deposition_liability.jpg" alt="Security officer in a business suit giving sworn testimony in a downtown Chicago civil lawsuit deposition alongside corporate counsel as an attorney cross-examines his incident report and CCTV video" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 2.1 — Parallel Exposure: Criminal Prosecution vs. Civil Tort Litigation:</strong> Because civil court requires only a preponderance of the evidence (&gt;50%), officers and employing agencies face substantial tort damages under <em>Respondeat Superior</em> even when no criminal conviction occurs.</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 2.1 — Sworn Civil Deposition, Dual Jeopardy &amp; Vicarious Liability</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> Months after an on-duty confrontation, a security officer sits beside corporate defense counsel in a downtown Chicago law office being cross-examined under oath by a plaintiff's trial attorney comparing the officer's written incident report line-by-line against time-stamped lobby CCTV footage while a court reporter records every word.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            Even if no criminal charges are filed (which require proof <em>Beyond a Reasonable Doubt</em>), civil tort lawsuits require only a <strong>Preponderance of the Evidence (&gt;50%)</strong>, holding both the guard and employer financially liable under <strong>Respondeat Superior</strong> (<em>Sunseri v. Puccia</em>).
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            Act on every post knowing smartphone and CCTV video will be replayed in slow motion during civil discovery. Never let verbal insults provoke unauthorized physical contact (battery), unlawful blocking of exits (false imprisonment), or public accusations (defamation).
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
 
             <h3 id="sec2-2">2. The Four Primary Forms of Civil Liability</h3>
@@ -310,9 +374,25 @@ const LESSONS_DATA = [
 
             <figure class="lesson-visual-figure">
                 <div class="lesson-visual-img-wrap photo-wrap">
-                    <img src="assets/les02_hazard_negligence_patrol.jpg" alt="Unarmed security officer placing a yellow wet floor hazard cone and documenting remediation on clipboard" loading="lazy">
+                    <img src="assets/les02_hazard_negligence_patrol.jpg" alt="Unarmed security officer placing a high-visibility yellow wet floor warning cone beside a hallway water spill and documenting remediation on a clipboard" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 2.2 — Affirmative Premises Duty &amp; Negligence Prevention:</strong> Immediately marking wet-floor hazards with high-visibility warning cones and logging remediation on the Daily Activity Report prevents breach-of-duty premises negligence claims.</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 2.2 — Proactive Hazard Mitigation &amp; Premises Negligence Prevention</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> During an interior corridor patrol, an unarmed security officer discovers water pooling on polished tile near an exit door, immediately deploys a high-visibility yellow 'CAUTION WET FLOOR' cone over the spill zone, summons facility maintenance, and documents the exact discovery and mitigation times on his patrol clipboard.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            Civil <strong>Negligence</strong> is established when four elements align: (1) <em>Duty of Care</em> to patrol and protect invitees, (2) <em>Breach of Duty</em> by ignoring a foreseeable hazard, (3) <em>Proximate Cause</em>, and (4) resulting physical/financial <em>Damages</em>.
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            Never walk past a slip hazard, broken handrail, dark stairwell light, or malfunctioning fire door. Physically isolate or cone the hazard immediately, stay on scene until warning markers are placed, notify maintenance, and log all timestamps on your Daily Activity Report (DAR).
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
 
             <h3 id="sec2-3">3. Illinois Case Law & Security Officer Duties</h3>
@@ -557,10 +637,26 @@ const LESSONS_DATA = [
             </div>
 
             <figure class="lesson-visual-figure">
-                <div class="lesson-visual-img-wrap diagram-wrap">
-                    <img src="assets/les03_aoj_triad.png" alt="The AOJ Triad: Ability, Opportunity, and Jeopardy under 720 ILCS 5/7-1" loading="lazy">
+                <div class="lesson-visual-img-wrap photo-wrap">
+                    <img src="assets/les03_aoj_barrier_assessment.jpg" alt="Unarmed security officer behind concrete cover inside a dusk warehouse yard calling 911 on his shoulder mic while an intruder holding a metal pipe stands outside a locked chain-link perimeter fence" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 3.1 — The AOJ Triad (Ability, Opportunity &amp; Jeopardy — 720 ILCS 5/7-1):</strong> All three pillars must exist simultaneously in the immediate moment for a threat to be legally imminent; if any single element is missing, lethal force is strictly unlawful.</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 3.1 — Real-Time AOJ Triad Assessment: Ability Without Opportunity (720 ILCS 5/7-1)</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> At dusk inside a distribution yard, an unarmed security officer spots an agitated trespasser gripping a steel pipe outside the padlocked 10-foot chain-link perimeter gate. Rather than unlocking the gate or confronting the armed subject, the officer utilizes the concrete building corner as cover and broadcasts a priority 911 dispatch description via shoulder radio.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            Under <strong>720 ILCS 5/7-1</strong>, an imminent threat requires all three pillars of the <strong>AOJ Triad</strong> simultaneously: <em>Ability</em>, <em>Opportunity</em>, and <em>Jeopardy</em>. Because the locked steel fence and 25-foot separation eliminate <strong>Opportunity</strong>, physical or deadly force is strictly unlawful.
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            Use physical barriers, locked gates, and distance to defeat an aggressor's Opportunity. Maintain cover, keep eyes on the subject's hands and direction of travel, warn nearby workers away from the fence line, and let armed law enforcement intercept.
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
 
             <h3 id="sec3-caselaw">4. Landmark Illinois Real-Life Case Studies & Judicial Precedents</h3>
@@ -756,10 +852,26 @@ const LESSONS_DATA = [
             </ol>
 
             <figure class="lesson-visual-figure">
-                <div class="lesson-visual-img-wrap diagram-wrap">
-                    <img src="assets/use_of_force.png" alt="Illinois 5-Level Use of Force Continuum and Graham v. Connor Escalation/De-escalation Chart" loading="lazy">
+                <div class="lesson-visual-img-wrap photo-wrap">
+                    <img src="assets/les03_officer_presence_escort.jpg" alt="Two composed unarmed security officers in a marble corporate lobby using professional officer presence and an open-hand directional gesture to guide an upset visitor peacefully toward the exit" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 3.2 — Illinois 5-Level Use of Force Continuum &amp; Escalation/De-escalation Model:</strong> Officers must continuously scale defensive responses up or down in direct proportion to subject resistance under the <em>Graham v. Connor</em> objective reasonableness standard.</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 3.2 — Proportional Force Continuum: Officer Presence &amp; Verbal Direction</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> In a busy corporate atrium, two unarmed security officers respond to a loud, agitated visitor by pairing calm Level 1 Professional Officer Presence with Level 2 Verbal Direction—using relaxed posture and an open-palm gesture toward the exterior doors to guide the visitor out peacefully without laying hands on him.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            Under the <strong>5-Level Use of Force Continuum</strong> and <strong><em>Graham v. Connor</em> (490 U.S. 386)</strong>, force is judged by objective reasonableness: officers must deploy the minimum reasonable level necessary and de-escalate immediately as resistance subsides.
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            Over 80% of disturbances resolve at Levels 1 and 2. Avoid crowding or grabbing an argumentative but non-violent person; flank at a safe angle, leave a clear exit path so the subject does not feel cornered, and reserve physical control strictly for active physical resistance.
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
 
             <div class="callout note">
@@ -778,9 +890,25 @@ const LESSONS_DATA = [
 
             <figure class="lesson-visual-figure">
                 <div class="lesson-visual-img-wrap photo-wrap">
-                    <img src="assets/les03_verbal_deescalation.jpg" alt="Unarmed security officer maintaining a 6-to-9-foot reactionary gap with open non-threatening palms during verbal de-escalation" loading="lazy">
+                    <img src="assets/les03_verbal_deescalation.jpg" alt="Unarmed security officer maintaining a 6-to-9-foot reactionary gap in a bladed interview stance with open palms while de-escalating a frustrated visitor" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 3.3 — Verbal Judo &amp; Tactical Reactionary Gap (6–9 Feet):</strong> Maintaining a bladed, non-threatening interview stance with open hands above the waist gives the officer reaction time while de-escalating agitated visitors through calm, respectful dialogue.</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 3.3 — Verbal Judo &amp; Tactical Reactionary Gap (6–9 Feet)</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> Standing in an open commercial lobby, an unarmed security officer maintains a 6-to-9-foot reactionary gap in a balanced, slightly bladed interview stance with both hands open and visible at chest/waist height while actively listening to an upset visitor and offering dignified compliance options.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            Under the <strong>Illinois Aggressor Rule (720 ILCS 5/7-4)</strong>, an officer who provokes a physical confrontation through insults, chest-bumping, or aggressive finger-pointing forfeits legal self-defense protections unless they withdraw completely in good faith.
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            Apply the <strong>8-Step Practical Contact Model</strong> and <strong>5-Step Tactical Appeal</strong>: greet respectfully, identify yourself, explain the policy ('why'), offer positive options rather than threats, keep open palms above the waist to block sudden lunges, and preserve the 6–9 foot gap.
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
 
             <h4>A. The 5 Universal Truths of Human Interaction</h4>
@@ -930,9 +1058,25 @@ const LESSONS_DATA = [
             <p>Handcuffs are temporary mechanical restraining devices intended to prevent attack, escape, or evidence destruction. Improper handcuffing causes severe nerve injury and creates immense civil liability.</p>
             <figure class="lesson-visual-figure">
                 <div class="lesson-visual-img-wrap photo-wrap">
-                    <img src="assets/q_handcuffing.jpg" alt="Proper Rear Handcuffing Technique with Palms Facing Outward" loading="lazy">
+                    <img src="assets/q_handcuffing.jpg" alt="Close-up of proper rear handcuffing mechanics with subject's palms facing outward, index-finger spacing check, and double-lock pin location" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 4.1 — Compliant Rear Handcuffing &amp; Double-Lock Alignment:</strong> Hands are secured behind the back with palms facing outward, index-finger spacing verified, and double-lock pins engaged immediately to prevent ratcheting nerve injury.</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 4.1 — Compliant Rear Handcuffing &amp; Double-Lock Mechanics</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> During defensive restraint application, the officer secures both wrists behind the subject's back with palms turned outward and thumbs oriented upward, checks for one index-finger width of clearance between the steel cuff cheek and wrist bone, and depresses the double-lock pin immediately.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            Improperly tightened or single-locked handcuffs that ratchet down and sever radial wrist nerves create severe civil tort liability for negligence and excessive force under Illinois premises and agency liability law.
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            Approach from the rear-flank <strong>2&frac12; tactical position</strong> (never cuff hands in front, which leaves the suspect able to strike or grab gear), verify proper fit, engage both double-locks immediately to prevent ratcheting or shimming, and log double-locking in your Incident Report.
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
             <ul>
                 <li><strong>Tactical Approach:</strong> Approach from the <em>2½ tactical position</em> (rear flank). Never approach a suspect head-on.</li>
@@ -955,10 +1099,26 @@ const LESSONS_DATA = [
 
             <h3 id="sec4-3">3. Expandable Defensive Baton Strike Zones</h3>
             <figure class="lesson-visual-figure">
-                <div class="lesson-visual-img-wrap diagram-wrap">
-                    <img src="assets/baton_chart.png" alt="Expandable Defensive Baton Target Strike Zones Chart — Green, Yellow, and Red Anatomical Zones" loading="lazy">
+                <div class="lesson-visual-img-wrap photo-wrap">
+                    <img src="assets/les04_baton_green_zone_training.jpg" alt="Unarmed defensive tactics instructor in a matted training room demonstrating a controlled low horizontal expandable baton strike to a padded shield over the outer thigh Green Zone" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 4.2 — Anatomical Baton Target Zones (Green, Yellow &amp; Red):</strong> Defensive strikes target Green Zone large muscle and motor nerve groups (thighs, calves, arms); striking Red Zones (head, neck, throat, spine) constitutes deadly force under 720 ILCS 5/7-1.</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 4.2 — Expandable Baton Green-Zone Motor-Nerve Targeting (720 ILCS 5/7-1)</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> On academy defensive mats, an unarmed tactics instructor demonstrates a controlled low horizontal baton strike into a padded shield positioned over the partner's outer thigh (quadriceps / femoral motor nerve)—illustrating how intermediate impact strikes stay low on large muscle groups and completely clear of the head, throat, and spine.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            Striking <strong>Red Target Zones</strong> (head, cranium, neck, throat, spine, sternum, groin) with an impact baton constitutes <strong>Deadly Force</strong> under <strong>720 ILCS 5/7-1</strong> and resulted in a Class 3 Felony Aggravated Battery prison conviction in <em>People v. Williams</em>.
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            Deploy an expandable baton (where authorized by agency policy and training) strictly against active combative assault, targeting <strong>Green Zones</strong> (outer thigh, calf, upper arm) to induce temporary fluid-shock motor cramping so you can disengage or transition to restraint.
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
 
             <!-- Large-Print High-Contrast Baton Strike Zone Diagnostic Matrix -->
@@ -1064,10 +1224,26 @@ const LESSONS_DATA = [
             </ul>
 
             <figure class="lesson-visual-figure">
-                <div class="lesson-visual-img-wrap diagram-wrap">
-                    <img src="assets/les04_oc_spray_protocol.png" alt="OC Pepper Spray Deployment Distance, Hydraulic Needle Rule, and Post-Restraint Decontamination Protocol" loading="lazy">
+                <div class="lesson-visual-img-wrap photo-wrap">
+                    <img src="assets/les04_oc_decon_recovery_position.jpg" alt="Gloved unarmed security officer outdoors flushing a handcuffed subject's eyes with sterile cool water while keeping the subject seated upright against a wall as an ambulance approaches" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 4.3 — OC Pepper Spray Stand-Off, Hydraulic Needle Rule &amp; Post-Restraint Care:</strong> Deploy 1/2 to 1-second horizontal bursts at 4–6 feet (never under 3 feet), roll handcuffed subjects immediately out of the prone position to prevent positional asphyxia, and flush with cool water.</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 4.3 — Post-Restraint Airway Protection &amp; Cool-Water OC Decontamination</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> Immediately after restraining a combative subject following OC pepper spray deployment, an unarmed officer wearing nitrile gloves moves the handcuffed individual outdoors into fresh air, seats him upright against a brick wall (never face-down on his stomach), and flushes his eyes with cool sterile water as EMS arrives.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            Leaving a handcuffed subject face-down (prone) or kneeling on their back causes fatal <strong>Positional Asphyxia</strong> within minutes, resulting in Class 2 Felony Involuntary Manslaughter convictions (<strong>720 ILCS 5/9-3</strong>; <strong>5/7-5.1</strong> chokehold ban) and multi-million-dollar wrongful death judgments.
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            Deploy OC spray in 1/2 to 1-second bursts at <strong>4–6 feet</strong> (never closer than 3 feet to avoid hydraulic needle eye trauma). Once cuffed, immediately roll onto the side or seat upright, flush eyes with copious cool water (never soaps, creams, or oils), coach calm breathing, and summon EMS if distress persists.
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
         `,
         scenarioSimulation: {
@@ -1258,10 +1434,26 @@ const LESSONS_DATA = [
             <h4>A. Real-Life Security Examples: Theft vs. Robbery vs. Burglary</h4>
 
             <figure class="lesson-visual-figure">
-                <div class="lesson-visual-img-wrap diagram-wrap">
-                    <img src="assets/les05_theft_robbery_burglary.png" alt="Illinois Criminal Code Comparison: Theft (720 ILCS 5/16-1) vs. Robbery (5/18-1) vs. Burglary (5/19-1)" loading="lazy">
+                <div class="lesson-visual-img-wrap photo-wrap">
+                    <img src="assets/les05_warehouse_burglary_discovery.jpg" alt="Unarmed security patrol officer at night standing back from a pried-open steel warehouse loading dock door and dropped crowbar while illuminating latch damage with a flashlight and calling 911" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 5.1 — Statutory Comparison: Theft (5/16-1) vs. Robbery (5/18-1) vs. Burglary (5/19-1):</strong> Force or threat of force against a person elevates property taking to Class 2 Felony Robbery, whereas unlawful entry with intent to steal completes Burglary the instant the threshold is crossed.</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 5.1 — Forced Commercial Perimeter Breach: Completed Burglary (720 ILCS 5/19-1)</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> On a 2:45 AM loading-dock patrol, an unarmed security officer discovers a steel rear pedestrian door pried open with latch gouges and an abandoned crowbar on the concrete threshold. Standing back off the threshold so he does not trample shoeprints or disturb tool marks, the officer illuminates the breach from a safe angle and requests immediate police response.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            Under <strong>720 ILCS 5/19-1</strong>, <strong>Burglary (Class 2 Felony)</strong> is legally completed the instant an offender enters or remains in a building without authority with intent to commit a theft or felony—even if scared off before carrying away merchandise (unlike <em>Theft</em> 5/16-1 or force-based <em>Robbery</em> 5/18-1).
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            NEVER enter a breached darkened warehouse alone where armed burglars may still be inside. Retreat to safe exterior cover with sightlines on exits, broadcast a 911 burglary-in-progress report, protect physical evidence (crowbars, pry marks, footprints) from contamination, and await police K9/tactical clearance.
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
 
             <!-- Example 1: Theft -->
@@ -1306,10 +1498,26 @@ const LESSONS_DATA = [
             <h4>B. Real-Life Security Examples: Assault vs. Battery vs. Aggravated Battery</h4>
 
             <figure class="lesson-visual-figure">
-                <div class="lesson-visual-img-wrap diagram-wrap">
-                    <img src="assets/les05_assault_vs_battery.png" alt="Illinois Criminal Code Comparison: Assault (720 ILCS 5/12-1) vs. Battery (5/12-3) vs. Aggravated Battery (5/12-3.05)" loading="lazy">
+                <div class="lesson-visual-img-wrap photo-wrap">
+                    <img src="assets/les05_assault_defensive_stance.jpg" alt="Hostile trespasser lunging with a cocked fist in a commercial atrium while an on-duty unarmed uniformed security officer steps back into an open-palm defensive guard stance" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 5.2 — Statutory Comparison: Assault (5/12-1) vs. Battery (5/12-3) vs. Aggravated Battery (5/12-3.05):</strong> Assault requires reasonable apprehension of imminent battery without physical contact; any battery committed against an on-duty uniformed private security officer is a Class 3 Felony under 720 ILCS 5/12-3.05(d)(4).</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 5.2 — Imminent Assault &amp; Felony Protection of On-Duty Security Officers (720 ILCS 5/12-3.05)</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> Near a commercial lobby entrance, an enraged trespasser cocks back a clenched fist and lunges toward an on-duty uniformed security officer. The unarmed officer pivots backward off the line of attack into a balanced defensive stance with open palms raised to deflect a blow without throwing retaliatory punches.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            Lunging with a cocked fist creates reasonable apprehension of imminent contact—<strong>Assault (720 ILCS 5/12-1)</strong>. The moment physical contact or spitting occurs (<strong>Battery — 5/12-3</strong>) against a uniformed private security officer performing official duties, Illinois elevates the crime to <strong>Class 3 Felony Aggravated Battery (720 ILCS 5/12-3.05(d)(4))</strong>.
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            Create reactionary distance, keep open protective hands between the aggressor and your chin/head, issue loud clear commands ('Step back now!') audible to witnesses and lobby microphones, disengage to secure cover if possible, and ensure responding police cite <strong>720 ILCS 5/12-3.05(d)(4)</strong> if struck.
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
 
             <!-- Example 4: Assault -->
@@ -1355,9 +1563,25 @@ const LESSONS_DATA = [
 
             <figure class="lesson-visual-figure">
                 <div class="lesson-visual-img-wrap photo-wrap">
-                    <img src="assets/les05_trespass_access_control.jpg" alt="Unarmed security officer conducting after-hours perimeter gate inspection with tactical flashlight" loading="lazy">
+                    <img src="assets/les05_trespass_access_control.jpg" alt="Unarmed security officer on night foot patrol inspecting a padlocked chain-link commercial warehouse perimeter gate with a flashlight" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 5.3 — After-Hours Perimeter &amp; Access Control Inspection:</strong> Proactive checks of locked perimeter gates, card readers, and loading docks deter Criminal Trespass (720 ILCS 5/21-3), felony Criminal Damage over $500 (5/21-1), and commercial Arson over $150 (5/20-1).</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 5.3 — After-Hours Perimeter Verification: Trespass, Felony Damage &amp; Arson Deterrence</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> During an overnight exterior patrol of an industrial freight yard, an unarmed security officer physically checks the padlock, chain links, and gate hinges with a high-output tactical flashlight while scanning loading bays for unauthorized loiterers, tampered card readers, or combustible pallet stacks pushed against building walls.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            Key property crime thresholds in Illinois: remaining after oral/written notice is <strong>Criminal Trespass (720 ILCS 5/21-3)</strong>; intentional property damage exceeding <strong>$500</strong> escalates to <strong>Felony Criminal Damage (5/21-1)</strong>; and fire damage of just <strong>$150 or more</strong> constitutes <strong>Class 2 Felony Arson (5/20-1)</strong>.
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            Physically tug padlocks (visually 'locked' dummy clasps are a common break-in tactic), keep written barring notices accessible at the desk, photograph any vandalism for contractor repair estimates (&gt;$500 felony proof), and report wooden pallets or dumpsters stacked against exterior electrical walls.
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
 
             <!-- Example 7: Criminal Trespass -->
@@ -1518,20 +1742,52 @@ const LESSONS_DATA = [
             </ul>
 
             <figure class="lesson-visual-figure">
-                <div class="lesson-visual-img-wrap diagram-wrap">
-                    <img src="assets/les06_idfpr_perc_timeline.png" alt="IDFPR Unarmed Security PERC Registration and 20-Hour Training Compliance Roadmap (225 ILCS 447)" loading="lazy">
+                <div class="lesson-visual-img-wrap photo-wrap">
+                    <img src="assets/les06_livescan_perc_fingerprinting.jpg" alt="Newly hired security officer applicant completing digital Live-Scan biometric fingerprinting at an Illinois security licensing and onboarding desk" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 6.1 — IDFPR Unarmed Security Licensing &amp; 20-Hour Training Roadmap (225 ILCS 447):</strong> Sequential statutory milestones from live-scan ISP/FBI fingerprinting and PERC registration to verified 20-hour basic training certification (Form IL486-0486).</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 6.1 — IDFPR Live-Scan Biometric Screening &amp; PERC Onboarding (225 ILCS 447)</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> At an Illinois security licensing desk, a newly hired unarmed security applicant completes electronic Live-Scan biometric fingerprint capture for Illinois State Police (ISP) and FBI criminal history screening alongside their 20-hour basic training curriculum binder and agency photo identification.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            Under the <strong>Private Detective, Private Alarm, Private Security, Fingerprint Vendor, and Locksmith Act of 2004 (225 ILCS 447)</strong>, every security employee of a licensed contractor must undergo licensed Live-Scan fingerprinting, maintain an active IDFPR <strong>PERC Card</strong>, and complete <strong>20 hours</strong> of verified basic training.
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            Retain your Transaction Control Number (TCN) fingerprint receipt, active IDFPR PERC credential lookup record, and signed 20-Hour Basic Training Certificate (Form IL486-0486), and notify IDFPR promptly of address changes or renewals to prevent administrative suspension.
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
 
             <h3 id="sec6-2">2. Uniform, Badge & Vehicle Regulations (225 ILCS 447/25-30)</h3>
             <p>Illinois law imposes strict visual standards on private security uniforms to prevent public confusion with sworn law enforcement:</p>
 
             <figure class="lesson-visual-figure">
-                <div class="lesson-visual-img-wrap diagram-wrap">
-                    <img src="assets/les06_uniform_badge_rules.png" alt="Illinois Private Security Uniform and Badge Compliance (225 ILCS 447/25-30) vs. Felony Impersonation (720 ILCS 5/32-5.1)" loading="lazy">
+                <div class="lesson-visual-img-wrap photo-wrap">
+                    <img src="assets/les06_uniform_badge_inspection.jpg" alt="Unarmed security supervisor with clipboard inspecting two unarmed security officers in compliant dark navy uniforms with SECURITY markings, agency patches, laminated photo IDs, and radios/flashlights only" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 6.2 — Compliant Uniform &amp; Badge Identification vs. Felony Impersonation (720 ILCS 5/32-5.1):</strong> Outer uniforms and badges must clearly identify the licensed security contractor and display "Security Officer" or "Security Guard"—never law enforcement titles.</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 6.2 — Pre-Shift Uniform, Patch &amp; Identification Compliance Check (225 ILCS 447/25-30)</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> During pre-shift roll call, a security supervisor verifies that oncoming unarmed officers wear clean navy uniforms displaying clear private security contractor shoulder patches, 'SECURITY' chest markings, clipped photo ID/PERC credentials, and utility belts carrying strictly non-lethal duty gear (radio and flashlight only).</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            <strong>225 ILCS 447/25-30</strong> mandates visible agency identification and restricts badges strictly to 'Security Officer' or 'Security Guard.' Displaying 'Police,' 'Special Police,' 'Sheriff,' 'Deputy,' or 'Agent,' or claiming police status is <strong>Class 4 Felony False Personation of a Peace Officer (720 ILCS 5/32-5.1)</strong>.
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            Inspect your uniform before every shift: never attach unauthorized metal police-style stars or generic 'Officer' shields bought online, keep your agency photo ID and PERC documentation on your person while working, and identify yourself verbally as 'Security'—never 'Police.'
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
             <ul>
                 <li><strong>Agency Identification:</strong> Uniforms must display an agency shoulder patch or chest insignia clearly identifying the private security company name.</li>
@@ -1546,9 +1802,25 @@ const LESSONS_DATA = [
 
             <figure class="lesson-visual-figure">
                 <div class="lesson-visual-img-wrap photo-wrap">
-                    <img src="assets/les06_compliant_security_vehicle.jpg" alt="Compliant Illinois private security patrol SUV marked PRIVATE SECURITY with amber rooftop warning lightbar" loading="lazy">
+                    <img src="assets/les06_compliant_security_vehicle.jpg" alt="Compliant private security patrol SUV marked PRIVATE SECURITY with illuminated amber rooftop warning lightbar outside a corporate office building" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 6.3 — Compliant Private Security Patrol Vehicle Markings &amp; Lighting (225 ILCS 447/25-30):</strong> Patrol vehicles must display "SECURITY" lettering at least 2 inches high and may activate strictly amber or white warning lights on private property—never police blue lights.</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 6.3 — Compliant Private Security Patrol Vehicle Markings &amp; Amber Lighting</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> Stationed on private corporate campus pavement at dusk, an unarmed mobile patrol officer completes an exterior inspection log beside a clearly marked white 'PRIVATE SECURITY' SUV operating strictly amber rooftop warning lights—eliminating any visual confusion with municipal police cruisers.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            Under <strong>225 ILCS 447/25-30</strong> and the Illinois Vehicle Code, private security patrol vehicles must display the word <strong>'SECURITY' in letters at least 2 inches high</strong> and are strictly prohibited from equipping or activating oscillating/flashing <strong>blue</strong> emergency lights (reserved exclusively for sworn Illinois law enforcement).
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            Activate amber or white warning beacons only while patrolling or marking hazards on private client property—never use warning lights to conduct traffic stops, pursue vehicles onto public streets, or disregard municipal traffic signals.
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
         `,
         scenarioSimulation: {
@@ -1700,18 +1972,50 @@ const LESSONS_DATA = [
             </div>
 
             <figure class="lesson-visual-figure">
-                <div class="lesson-visual-img-wrap diagram-wrap">
-                    <img src="assets/les07_fire_classes_chart.png" alt="The 5 Classes of Fire (A, B, C, D, and K) and Approved Extinguishing Agents Chart" loading="lazy">
+                <div class="lesson-visual-img-wrap photo-wrap">
+                    <img src="assets/les07_electrical_class_c_fire.jpg" alt="Unarmed security officer inside a commercial IT server room discharging a non-conductive CO2 fire extinguisher with a black flared horn at a sparking energized electrical breaker panel" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 7.1 — The 5 Classes of Fire (A, B, C, D &amp; K) &amp; Agent Selection Matrix:</strong> Matching extinguishing chemistry to fuel classification prevents fatal electrocution on energized Class C equipment and explosive flare-ups on Class B/K liquid and grease fires.</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 7.1 — Energized Class C Electrical Fire &amp; Non-Conductive CO2 Agent Selection</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> Inside a data center electrical room where sparks and acrid white smoke erupt from a live circuit breaker cabinet, an unarmed security officer stands 7 feet back with a clear exit behind him and discharges a Class C-rated Carbon Dioxide (CO2) extinguisher—identifiable by its wide black non-conductive horn—at the base of the arc.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            Life-safety compliance requires matching extinguisher chemistry to the <strong>5 Fire Classes</strong>: Class A (wood/paper), Class B (flammable liquids/grease), Class C (energized electrical), Class D (combustible metals), and Class K (commercial kitchen cooking oils/fats).
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            <strong>NEVER spray water onto Class C electrical fires</strong> (causes fatal high-voltage electrocution) or <strong>Class B/K liquid/oil fires</strong> (causes violent boiling-liquid fireball splatter). Pull the fire alarm and ensure 911 is notified before attempting incipient-stage extinguishment, and never touch a frost-chilled CO2 horn bare-handed.
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
 
             <h3 id="sec7-3">3. Operating Technique: The P.A.S.S. Method</h3>
             <figure class="lesson-visual-figure">
                 <div class="lesson-visual-img-wrap photo-wrap">
-                    <img src="assets/q_fire_pass.jpg" alt="P.A.S.S. Fire Extinguisher Training Demonstration Aimed at Base of Fire" loading="lazy">
+                    <img src="assets/q_fire_pass.jpg" alt="Unarmed security instructor guiding a trainee through the P.A.S.S. fire extinguisher technique aimed low at the base of a training flame pan" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 7.2 — Executing the P.A.S.S. Fire Extinguisher Protocol:</strong> Pull the safety pin, Aim low at the base of the burning fuel (never upper smoke), Squeeze the operating lever steadily, and Sweep side to side from 6–8 feet with an open exit at your back.</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 7.2 — Hands-On Execution of the P.A.S.S. Extinguisher Method</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> During life-safety corridor training, a uniformed unarmed security instructor guides an employee in aiming the discharge nozzle low directly at the base of the pan fuel source rather than the upper flames, maintaining stable footing 6 to 8 feet back with an unobstructed hallway exit behind them.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            OSHA and local Illinois municipal fire prevention codes require commercial emergency responders to fight only incipient-stage fires when a rated extinguisher is immediately available and a smoke-free egress path remains guaranteed.
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            Execute <strong>P.A.S.S.</strong> in order: <strong>P</strong>ull the handle safety pin to break the tamper seal; <strong>A</strong>im low at the burning fuel base; <strong>S</strong>queeze the top lever steadily; and <strong>S</strong>weep horizontally side to side past the edges of the fuel bed while backing away cautiously watching for re-ignition.
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
             <div class="pass-breakdown">
                 <div class="pass-step">
@@ -1741,9 +2045,25 @@ const LESSONS_DATA = [
 
             <figure class="lesson-visual-figure">
                 <div class="lesson-visual-img-wrap photo-wrap">
-                    <img src="assets/les07_evacuation_smoke_safety.jpg" alt="Unarmed security officer directing commercial office occupants away from elevators into an emergency fire stairwell" loading="lazy">
+                    <img src="assets/les07_evacuation_smoke_safety.jpg" alt="Unarmed security officer holding open an emergency fire-rated stairwell door beneath a glowing EXIT sign and directing office workers away from closed elevators" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 7.3 — Commercial Fire Evacuation via Enclosed Fire-Rated Stairwells:</strong> Guide building occupants calmly into enclosed fire-rated stairwells and away from passenger elevators, which act as vertical smoke chimneys and risk power-loss entrapment.</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 7.3 — High-Rise Fire Evacuation: Enclosed Fire Stairwells vs. Elevator Shafts</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> As building fire strobes activate on an upper commercial office floor, an unarmed security officer braces open the pressurized fire-rated stairwell door beneath the illuminated EMERGENCY EXIT sign and directs tenants calmly past the closed passenger elevators into the concrete exit stair enclosure.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            Illinois Life Safety and High-Rise Fire Evacuation mandates designate security personnel as floor evacuation coordinators responsible for keeping egress routes clear, assisting mobility-impaired occupants to designated Areas of Rescue Assistance, and accounting for floor clearance.
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            <strong>NEVER allow occupants to use elevators during a fire</strong> (hoistways act as vertical smoke chimneys and power loss traps riders). Before opening any closed interior door, test the handle and upper panel with the <strong>back of your hand</strong>; if trapped in heavy smoke, crawl <strong>1 to 2 feet off the floor</strong> under the superheated toxic gas layer.
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
         `,
         scenarioSimulation: {
@@ -1859,9 +2179,25 @@ const LESSONS_DATA = [
             <p>A security officer's written report is not merely internal company paperwork—it is an <strong>official legal document</strong> subject to subpoena in Illinois Circuit Courts, federal court depositions, and insurance liability reviews.</p>
             <figure class="lesson-visual-figure">
                 <div class="lesson-visual-img-wrap photo-wrap">
-                    <img src="assets/q_report_writing.jpg" alt="Unarmed security officer drafting a formal incident report at a security monitoring station" loading="lazy">
+                    <img src="assets/q_report_writing.jpg" alt="Unarmed security officer drafting a formal incident report on a structured form at a multi-monitor security console" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 8.1 — Formal Incident Report Preparation at the Security Desk:</strong> Written security reports are permanent legal records subject to civil and criminal subpoena in Illinois courts—contemporaneous, accurate documentation protects both the officer and client.</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 8.1 — Drafting Court-Subpoenaed Formal Incident Documentation</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> At the facility control console immediately after an incident concludes, an unarmed security officer completes a formal written Incident Report cross-referenced against archived CCTV camera numbers and dispatch logs while every detail, quote, and timestamp remains fresh.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            Security Daily Activity Reports (DARs) and Incident Reports are permanent <strong>business records admissible under subpoena</strong> in Illinois Circuit Court criminal trials, federal civil rights suits, workers' compensation hearings, and insurance subrogation audits.
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            Follow the legal maxim: <em>'If it wasn't written down, legally it never happened.'</em> Write in clear, active-voice, chronological first-person or standardized third-person prose immediately after the event, preserve original drafts without white-out alterations, and file a Supplemental Report if new evidence surfaces later.
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
             <div class="callout warning">
                 <strong>THE GOLDEN RULE OF DOCUMENTATION:</strong> "If it wasn't written down, it never happened." In litigation occurring two or three years after an event, an officer's written report will serve as their primary memory. If details, timestamps, or injuries are omitted, defense attorneys will argue they did not occur.
@@ -1876,9 +2212,25 @@ const LESSONS_DATA = [
 
             <figure class="lesson-visual-figure">
                 <div class="lesson-visual-img-wrap photo-wrap">
-                    <img src="assets/les08_field_notebook_timestamp.jpg" alt="Unarmed security officer checking wristwatch while writing timestamped field notes in pocket notebook" loading="lazy">
+                    <img src="assets/les08_field_notebook_timestamp.jpg" alt="Unarmed security officer checking his wristwatch while logging exact 24-hour timestamps and contemporaneous observations in a pocket field notebook" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 8.2 — Contemporaneous Pocket Notebook &amp; Timestamp Logging:</strong> Recording exact 24-hour timestamps, verbatim quotes, and responder badge numbers in real time ensures chronological accuracy when drafting Daily Activity and Incident Reports.</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 8.2 — Contemporaneous Pocket Notebook &amp; 24-Hour Timestamp Logging</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> While conducting an interior glass-corridor patrol, an unarmed security officer checks his wristwatch and records exact 24-hour military time entries ('14:15', '14:32'), door states, and personnel contacts in a bound pocket duty notebook using permanent black ink.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            Under Illinois Rules of Evidence (<em>Past Recollection Recorded / Present Recollection Refreshed</em>), an officer testifying two or three years after an incident may rely on contemporaneous field pocket notes made at the scene—and opposing counsel has the right to inspect that notebook on the witness stand.
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            Use a bound notebook (never tear out pages), write in black or blue permanent ink, draw a single neat line with your initials over mistakes rather than scribbling out text, and never write unprofessional jokes, doodles, or personal slurs anywhere in a duty notebook.
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
 
             <h3 id="sec8-3">3. The Six Essential Elements of Report Writing</h3>
@@ -1918,10 +2270,26 @@ const LESSONS_DATA = [
             </ul>
 
             <figure class="lesson-visual-figure">
-                <div class="lesson-visual-img-wrap diagram-wrap">
-                    <img src="assets/les08_six_elements_objective.png" alt="The Six Essential Elements of Report Writing (5 W's and H) and Subjective vs. Objective Writing Comparison" loading="lazy">
+                <div class="lesson-visual-img-wrap photo-wrap">
+                    <img src="assets/les08_witness_interview_5ws.jpg" alt="Unarmed security officer outside a yellow-taped cracked glass storefront vestibule interviewing a business witness on a clipboard as a police squad car arrives" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 8.3 — The Six Essential Elements (5 W's + H) &amp; Objective Sensory Articulation:</strong> Court-defensible narratives replace subjective labels ("drunk," "acting crazy") with verifiable sensory facts and answer Who, What, When, Where, Why, and How.</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 8.3 — Objective Witness Interview &amp; Answering the Six Essential Elements (5 W's + H)</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> Outside a vandalized commercial vestibule cordoned off with yellow barrier tape to protect shattered glass evidence, an unarmed security officer interviews an eyewitness prior to the arriving police unit—recording verbatim quoted statements and measurable sensory observations rather than personal guesses.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            Subjective labels ('suspect was drunk,' 'acting crazy,' 'looked sketchy') get dismantled on cross-examination because guards are lay witnesses, not medical toxicologists. Illinois courts credit strictly <strong>Objective Sensory Facts</strong> (what you saw, heard, smelled, and measured).
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            Verify your narrative answers all <strong>Six Essential Elements</strong>: <strong>Who</strong> (full identifiers, physical descriptors, CPD badge/beat), <strong>What</strong> (exact actions &amp; verbatim quotes), <strong>When</strong> (discovery, 911 call, arrival, clearance times), <strong>Where</strong> (exact door/suite/camera ID), <strong>Why</strong> (only if stated directly), and <strong>How</strong> (means of entry/damage).
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
         `,
         scenarioSimulation: {
@@ -2043,10 +2411,26 @@ const LESSONS_DATA = [
             </ul>
 
             <figure class="lesson-visual-figure">
-                <div class="lesson-visual-img-wrap diagram-wrap">
-                    <img src="assets/les09_public_vs_private_boundaries.png" alt="Public Forum Protected Filming Rights vs. Private Property Access Control Boundaries Diagram" loading="lazy">
+                <div class="lesson-visual-img-wrap photo-wrap">
+                    <img src="assets/les09_private_lobby_access_control.jpg" alt="Unarmed female security officer at corporate glass lobby turnstiles courteously checking a business visitor's ID badge while pedestrians walk freely on the public sidewalk outside" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 9.1 — Public Forum Rights vs. Private Property Access Control Boundaries:</strong> Citizens standing on public sidewalks retain First Amendment rights to film plain-view exteriors, whereas private property owners regulate entry and interior conduct across the property line.</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 9.1 — Unbiased Private Property Access Control vs. Public Sidewalk Rights</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> At the glass lobby reception console inside a downtown corporate high-rise, an unarmed security officer courteously verifies an arriving visitor's photo ID and issues a temporary turnstile credential across the private property threshold, while ordinary pedestrians pass freely along the municipal sidewalk outside the glass facade.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            Understanding the property line prevents constitutional tort suits: inside private property, owners enforce uniform access rules and consensual entry conditions (<strong>4th Amendment</strong> privacy balance), while <strong>14th Amendment</strong> and Illinois Human Rights Act principles prohibit selective or discriminatory enforcement.
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            Apply credential and sign-in procedures identically to every visitor regardless of race, age, attire, or background. Base heightened scrutiny strictly on <strong>specific, articulable suspicious behavior</strong> (tailgating turnstiles, testing locked doors)—never demographic profiling—and lead with courteous customer service.
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
 
             <h3 id="sec9-2">2. Managing "First Amendment Auditors" & Public Photography</h3>
@@ -2062,9 +2446,25 @@ const LESSONS_DATA = [
 
             <figure class="lesson-visual-figure">
                 <div class="lesson-visual-img-wrap photo-wrap">
-                    <img src="assets/les09_first_amendment_auditor.jpg" alt="Unarmed security officer standing calmly inside private building entrance threshold while a civilian records from the public sidewalk" loading="lazy">
+                    <img src="assets/les09_first_amendment_auditor.jpg" alt="Calm unarmed security officer standing inside a private building's glass entrance threshold while a civilian on the public sidewalk records with a smartphone on a handheld stabilizer" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 9.2 — Calm De-escalation of Public Sidewalk Recording:</strong> Remain composed inside the private property threshold, never touch or obstruct a camera on a public sidewalk, and enforce access control strictly at the private property boundary.</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 9.2 — De-escalating 'First Amendment Auditors' Filming from a Public Sidewalk</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> Stationed calmly just inside the granite threshold of a downtown commercial building, an unarmed security officer keeps his hands relaxed and posture composed while an independent cameraman stands entirely on the public concrete sidewalk filming the entrance with a stabilized smartphone rig.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            Under the <strong>First Amendment</strong>, filming buildings, lobbies, or security personnel visible in plain view from a traditional public forum (public sidewalk, street, or park) is <strong>100% lawful</strong>. Stepping onto the sidewalk to grab, block, or slap a camera constitutes criminal <strong>Battery (720 ILCS 5/12-3)</strong>.
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            Never take the bait for a viral confrontation: stay inside the private property line, never touch the filmer or block their lens with your hand or flashlight, greet politely if spoken to, notify building management and your supervisor, and intervene only if they physically cross onto posted private property or block doorway egress.
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
 
             <h3 id="sec9-3">3. Ethics & Unbiased Security Enforcement</h3>
@@ -2197,10 +2597,26 @@ const LESSONS_DATA = [
             </ol>
 
             <figure class="lesson-visual-figure">
-                <div class="lesson-visual-img-wrap diagram-wrap">
-                    <img src="assets/les10_eight_signs_terrorism.png" alt="The 8 Pre-Incident Behavioral Indicators of Terrorism and Suspicious Activity Reporting (SAR) Cycle" loading="lazy">
+                <div class="lesson-visual-img-wrap photo-wrap">
+                    <img src="assets/les10_surveillance_sar_detection.jpg" alt="Unarmed security officer inside a facility guard booth writing vehicle and suspect descriptors while watching an individual by a silver sedan photograph rooftop HVAC intakes and CCTV cameras with a telephoto lens" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 10.1 — The 8 Pre-Incident Behavioral Indicators of Terrorism &amp; SAR Cycle:</strong> Recognizing early-phase surveillance, elicitation, security tests, and dry runs enables law enforcement interdiction before an operational plot reaches execution.</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 10.1 — Detecting Pre-Incident Surveillance &amp; Filing a Suspicious Activity Report (SAR)</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> From an elevated facility guard booth, an alert unarmed security officer spots an unauthorized individual parked beside a fenced utility yard using a telephoto camera to photograph rooftop HVAC air intakes and exterior CCTV blind spots, and immediately logs the vehicle plate, timestamp, and physical description.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            As proven in the Chicago federal terrorism prosecution of <em>U.S. v. David Coleman Headley</em> (N.D. Ill. 09-CR-830), operational attacks are preceded by the <strong>8 Signs of Terrorism</strong>—especially covert <em>Surveillance</em>, casual guard questioning (<em>Elicitation</em>), <em>Tests of Security</em>, and timed <em>Dry Runs</em>.
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            Do not dismiss unusual probing questions about shift staffing or alarm delays, or photography of critical mechanical/HVAC infrastructure. Observe safely, document exact behavioral indicators (never racial/religious profiling), capture vehicle make/model/plate and CCTV clips, and submit an immediate <strong>SAR</strong> to supervisors, local police, and the Illinois STIC.
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
 
             <!-- Topic 1 Real-Life Historical Case -->
@@ -2241,9 +2657,25 @@ const LESSONS_DATA = [
 
             <figure class="lesson-visual-figure">
                 <div class="lesson-visual-img-wrap photo-wrap">
-                    <img src="assets/les10_suspicious_package_300ft.jpg" alt="Unarmed security officer behind yellow caution barrier tape notifying 911 on a hardwired wall landline phone away from an isolated unattended duffel bag" loading="lazy">
+                    <img src="assets/les10_suspicious_package_300ft.jpg" alt="Unarmed security officer behind yellow caution barrier tape notifying 911 on a wall-mounted hardwired landline phone far from an isolated unattended black duffel bag in an evacuated transit concourse" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 10.2 — 300-Foot Radio Silence &amp; Hardwired Landline Notification:</strong> Never touch an unattended suspicious parcel or transmit RF energy via two-way radios or cell phones within 300 feet—cordon the blast zone and dial 911 from a hardwired landline.</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 10.2 — Suspicious Package Cordon, 300-Foot Radio Silence &amp; Landline 911 Call</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> After discovering an unattended duffel bag beneath a transit concourse bench and evacuating bystanders behind yellow 'CAUTION DO NOT ENTER' tape, an unarmed security officer leaves his two-way radio and cell phone untouched and dials 911 from a wall-mounted hardwired corded landline telephone outside the blast perimeter.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            Established by ATF/FBI post-blast forensics (including security officer Richard Jewell's life-saving evacuation at Centennial Olympic Park), handheld two-way radios and mobile phones emit <strong>radiofrequency (RF) electromagnetic energy</strong> capable of inducing current in electronic blasting caps.
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            Enforce the <strong>Mandatory 300-Foot Radio Silence Rule</strong>: (1) NEVER touch, tilt, kick, or open a suspicious package (wires, stains, chemical/almond odors, excessive postage, unattended placement); (2) shut off radio/cell transmissions within <strong>300 feet</strong>; (3) clear a minimum 300-foot evacuation cordon away from glass; and (4) call 911 via a <strong>hardwired landline</strong>.
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
 
             <!-- Topic 2 Real-Life Historical Case -->
@@ -2288,10 +2720,26 @@ const LESSONS_DATA = [
             </ul>
 
             <figure class="lesson-visual-figure">
-                <div class="lesson-visual-img-wrap diagram-wrap">
-                    <img src="assets/les10_run_hide_fight.png" alt="DHS Active Shooter Response Protocol: 1. Run, 2. Hide, 3. Fight" loading="lazy">
+                <div class="lesson-visual-img-wrap photo-wrap">
+                    <img src="assets/les10_active_threat_hide_barricade.jpg" alt="Unarmed security officer in a darkened office conference room with blinds closed bracing a heavy desk and filing cabinet against a locked interior door while gesturing for crouched employees behind a concrete column to silence their phones" loading="lazy">
                 </div>
-                <figcaption><strong>Figure 10.3 — DHS Active Shooter Response Protocol (Run &bull; Hide &bull; Fight):</strong> Prioritize immediate evacuation along a clear path (Run), lock and barricade behind ballistic cover with silenced phones if trapped (Hide), and commit 100% to incapacitating the shooter only as a last resort (Fight).</figcaption>
+                <figcaption>
+                    <div class="scenario-fig-header">
+                        <span class="scenario-fig-badge"><i class="fas fa-camera"></i> FIELD SCENARIO</span>
+                        <span class="scenario-fig-title">Figure 10.3 — Active Threat Response (Run &bull; Hide &bull; Fight): Barricading &amp; Ballistic Cover</span>
+                    </div>
+                    <p class="scenario-fig-desc"><strong>Scenario Overview:</strong> Cut off from exterior exits during an active shooter alert, an unarmed security officer ushers nearby employees into an interior conference room, locks the solid-core door, wedges a heavy conference table and steel filing cabinet against the latch, closes window blinds, turns off overhead lights, and directs employees crouched behind a concrete pillar to silence their phones.</p>
+                    <div class="scenario-fig-meta-grid">
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory &amp; Legal Standard</span>
+                            Modeled on DHS doctrine and the Aurora, Illinois <em>Henry Pratt Company</em> commercial facility precedent, Illinois emergency standards prioritize <strong>1. RUN</strong> (immediate evacuation if a clear path exists), <strong>2. HIDE</strong> (deny access and visibility if escape is blocked), and <strong>3. FIGHT</strong> (100% physical commitment only as a last resort to save your life).
+                        </div>
+                        <div class="scenario-fig-meta-item">
+                            <span class="scenario-fig-meta-label"><i class="fas fa-shield-alt"></i> Key Tactical &amp; Operational Details</span>
+                            During <strong>RUN</strong>, leave belongings behind and keep <strong>empty hands raised with fingers spread wide</strong> when encountering tactical police. During <strong>HIDE</strong>, lock and barricade heavy furniture against doors, shut off lights, mute phone ringers <em>and</em> vibration, and stay behind dense concrete/masonry cover (not thin drywall). Commit to <strong>FIGHT</strong> with improvised weapons (fire extinguishers, chairs) only if breached with no escape.
+                        </div>
+                    </div>
+                </figcaption>
             </figure>
 
             <!-- Topic 3 Real-Life Historical Case -->
