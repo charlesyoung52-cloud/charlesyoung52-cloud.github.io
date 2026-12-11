@@ -3420,4 +3420,79 @@ body, p, span, li, a, label, address, small,
         padding-bottom: 6px !important;
         margin-bottom: 2px !important;
     }
+
+    /* ==========================================================================
+       STREAMLINED, DIGESTIBLE MOBILE HERO (COURSES + INCLUDED CALLOUT ONLY)
+       ========================================================================== */
+    .hero-section {
+        padding: 36px 0 32px 0 !important;
+    }
+    .hero-main-title {
+        font-size: 1.9rem !important;
+        line-height: 1.15 !important;
+        margin-bottom: 12px !important;
+    }
+    .hero-subtitle {
+        font-size: 0.96rem !important;
+        line-height: 1.5 !important;
+        margin: 0 auto 22px auto !important;
+        color: #e2e8f0 !important;
+        max-width: 96% !important;
+    }
+    .hero-actions-group {
+        flex-direction: column !important;
+        gap: 10px !important;
+        margin-bottom: 18px !important;
+        width: 100% !important;
+    }
+    .hero-actions-group .btn-large {
+        width: 100% !important;
+        padding: 13px 16px !important;
+        font-size: 0.96rem !important;
+        justify-content: center !important;
+    }
+    .hero-stats-grid {
+        margin-top: 4px !important;
+        gap: 0 !important;
+    }
+    .hero-stats-grid .stat-card:not(.stat-card-included) {
+        display: none !important;
+    }
+    .hero-stats-grid .stat-card-included {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 10px !important;
+        padding: 10px 14px !important;
+        background: rgba(212, 175, 55, 0.1) !important;
+        border: 1px solid rgba(212, 175, 55, 0.38) !important;
+        border-radius: 10px !important;
+        text-align: center !important;
+    }
+    .hero-stats-grid .stat-card-included .stat-icon {
+        width: 30px !important;
+        height: 30px !important;
+        font-size: 0.9rem !important;
+        border-radius: 50% !important;
+    }
+    .hero-stats-grid .stat-card-included .stat-body {
+        flex-direction: row !important;
+        align-items: baseline !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 6px !important;
+    }
+    .hero-stats-grid .stat-card-included .stat-number {
+        font-size: 0.92rem !important;
+        color: var(--brand-green-bright) !important;
+        letter-spacing: 0.5px !important;
+    }
+    .hero-stats-grid .stat-card-included .stat-number::after {
+        content: ":";
+    }
+    .hero-stats-grid .stat-card-included .stat-label {
+        font-size: 0.9rem !important;
+        color: #f8fafc !important;
+        font-weight: 500 !important;
+    }
 }

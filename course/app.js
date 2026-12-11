@@ -421,6 +421,11 @@ class SecurityCourseApp {
                 has_passed: this.examPassed || false,
                 cert_id: this.issuedCertId || null,
                 is_cert_locked: Boolean(this.isCertLocked),
+                course_completed: Boolean(this.isCertLocked),
+                unarmed_cert_data: {
+                    ...this.studentCertData,
+                    email: this.studentEmail || ''
+                },
                 mfa_verified: localStorage.getItem('platforms_mfa_verified_' + this.studentEmail) === 'true',
                 mfa_verified_at: localStorage.getItem('platforms_mfa_verified_at_' + this.studentEmail) || null,
                 created_at: (existingIdx >= 0 && registry[existingIdx].created_at) || nowStr,
@@ -1551,14 +1556,22 @@ class SecurityCourseApp {
                 return (em === cleanEmail || sid === cleanEmail) && isRowUnarmedPaid(s);
             });
             if (emailMatch) {
-                const certId = (String(emailMatch.course_type || 'unarmed').toLowerCase() !== 'armed' ? emailMatch.cert_id : '') || '';
+                const isNotArmed = String(emailMatch.course_type || 'unarmed').toLowerCase() !== 'armed';
+                const certId = (isNotArmed ? emailMatch.cert_id : '') || '';
+                const isCompletedInSheet = isNotArmed && Boolean(
+                    certId ||
+                    emailMatch.is_cert_locked === true ||
+                    emailMatch.is_cert_locked === 'true' ||
+                    emailMatch.course_completed === true ||
+                    emailMatch.course_completed === 'true'
+                );
                 return {
                     verified: true,
                     source: 'email_match',
                     match: emailMatch,
                     confirmationId: emailMatch.confirmation_id || cleanCode || '',
-                    certLocked: Boolean(certId),
-                    certId: certId || null
+                    certLocked: isCompletedInSheet,
+                    certId: certId || (isCompletedInSheet ? 'PTA-IL-SEALED' : null)
                 };
             }
         }
@@ -1800,9 +1813,6 @@ class SecurityCourseApp {
         if (!certLockedForUser || !this.studentCertData.name) {
             this.studentCertData.name = rawName.toUpperCase();
         }
-        if (!this.studentCertData.signature) {
-            this.studentCertData.signature = this.studentCertData.name;
-        }
 
         // Step 1 of Double-Check: Verify local per-email payment receipt + registry
         let localVerifiedPaid = this.hasLocalVerifiedPayment(rawEmail);
@@ -1942,6 +1952,8 @@ class SecurityCourseApp {
 
         if (!this.isAuthorized()) {
             this.showView('payment-gate');
+        } else if (this.isCourseCompletedLocked()) {
+            this.showView('course-completed');
         } else {
             this.showView('overview');
             this.manualSaveProgress(`Welcome back, ${this.studentCertData.name}! Payment verified — course unlocked.`);
@@ -2034,6 +2046,21 @@ class SecurityCourseApp {
         if (backdrop) backdrop.classList.toggle('active', Boolean(open));
     }
 
+    isCourseCompletedLocked() {
+        if (this.isAdminMode) return false;
+        const cleanEmail = (this.studentEmail || '').trim().toLowerCase();
+        return Boolean(this.isCertLocked || (cleanEmail && this.hasLocalLockedCert(cleanEmail)));
+    }
+
+    renderCompletedLockView() {
+        const nameEl = document.getElementById('completed-lock-student-name');
+        const emailEl = document.getElementById('completed-lock-student-email');
+        const certEl = document.getElementById('completed-lock-cert-id');
+        if (nameEl) nameEl.textContent = (this.studentCertData && this.studentCertData.name) || localStorage.getItem('platforms_student_name') || 'Graduate Officer';
+        if (emailEl) emailEl.textContent = this.studentEmail || localStorage.getItem('platforms_student_email') || 'On File';
+        if (certEl) certEl.textContent = this.issuedCertId || (this.studentEmail && localStorage.getItem('platforms_cert_id_' + this.studentEmail.trim().toLowerCase())) || localStorage.getItem('platforms_cert_id') || 'PTA-IL-SEALED';
+    }
+
     // =========================================================================
     // View Routing
     // =========================================================================
@@ -2041,6 +2068,12 @@ class SecurityCourseApp {
         // Enforce mandatory sign-in gate before accessing course content
         if (!this.isAuthenticated() && viewName !== 'auth-gate') {
             this.showView('auth-gate');
+            return;
+        }
+
+        // Permanent Post-Completion Lockout: Students cannot access the course or certificates after completion
+        if (this.isAuthenticated() && this.isCourseCompletedLocked() && viewName !== 'course-completed' && viewName !== 'auth-gate') {
+            this.showView('course-completed');
             return;
         }
 
@@ -2052,8 +2085,22 @@ class SecurityCourseApp {
 
         this.stopSpeech();
         this.currentView = viewName;
+        const isLockedScreen = viewName === 'auth-gate' || viewName === 'payment-gate' || viewName === 'course-completed';
         if (document.body) {
             document.body.classList.toggle('lms-gate-active', viewName === 'auth-gate' || viewName === 'payment-gate');
+            document.body.classList.toggle('lms-completed-locked', viewName === 'course-completed');
+        }
+        const mainNavEl = document.querySelector('.main-nav');
+        if (mainNavEl) {
+            mainNavEl.style.display = (viewName === 'course-completed') ? 'none' : '';
+        }
+        const saveProgBtn = document.querySelector('.btn-save-progress');
+        if (saveProgBtn) {
+            saveProgBtn.style.display = (viewName === 'course-completed') ? 'none' : '';
+        }
+        const guideBtn = document.querySelector('.btn-guide-header');
+        if (guideBtn && guideBtn.id !== 'btn-header-admin-back') {
+            guideBtn.style.display = (viewName === 'course-completed') ? 'none' : '';
         }
         this.toggleMobileDrawer(false);
 
@@ -2064,9 +2111,11 @@ class SecurityCourseApp {
         if (targetView) targetView.classList.add('active');
 
         const navBtn = document.querySelector(`.nav-btn[data-view="${viewName}"]`);
-        if (navBtn) navBtn.classList.add('active');
+        if (navBtn && !isLockedScreen) navBtn.classList.add('active');
 
-        if (viewName === 'lesson') {
+        if (viewName === 'course-completed') {
+            this.renderCompletedLockView();
+        } else if (viewName === 'lesson') {
             const targetLesson = this.isLessonUnlocked(this.currentLessonId) 
                 ? this.currentLessonId 
                 : this.getEarliestIncompleteLesson();
@@ -3565,12 +3614,70 @@ class SecurityCourseApp {
         });
     }
 
+    validateMandatoryUnarmedCertFields() {
+        const traineeDateEl = document.getElementById('cert-input-trainee-date');
+        if (traineeDateEl && !traineeDateEl.value.trim()) {
+            traineeDateEl.value = this.getFormattedTodayDate();
+        }
+
+        const checks = [
+            { id: 'cert-input-name', label: 'Full Legal Name (Last, First, Middle Initial)', minLen: 3 },
+            { id: 'cert-input-address', label: 'Home Street Address', minLen: 4 },
+            { id: 'cert-input-city', label: 'City', minLen: 2 },
+            { id: 'cert-input-state', label: 'State (2-Letter Abbreviation)', exactLen: 2 },
+            { id: 'cert-input-zip', label: 'ZIP Code (5 Digits)', minDigits: 5 },
+            { id: 'cert-input-dob', label: 'Date of Birth (MM/DD/YYYY)', exactDigits: 8 },
+            { id: 'cert-input-ssn', label: 'Social Security Number (9 Digits)', exactDigits: 9 },
+            { id: 'cert-input-weight', label: 'Weight', minLen: 2 },
+            { id: 'cert-input-height', label: 'Height', minDigits: 2 },
+            { id: 'cert-input-hair', label: 'Hair Color', minLen: 2 },
+            { id: 'cert-input-eyes', label: 'Eye Color', minLen: 2 },
+            { id: 'cert-input-signature', label: 'Trainee Electronic Signature (Full Legal Name)', minLen: 3 },
+            { id: 'cert-input-trainee-date', label: 'Trainee Signature Date', minLen: 6 }
+        ];
+
+        // Reset any previous error borders first
+        checks.forEach(c => {
+            const el = document.getElementById(c.id);
+            if (el) el.style.borderColor = '';
+        });
+
+        for (const req of checks) {
+            const el = document.getElementById(req.id);
+            const rawVal = (el ? el.value : '').trim();
+            const digits = rawVal.replace(/\D/g, '');
+            let invalidMsg = '';
+
+            if (!rawVal) {
+                invalidMsg = `Please complete the mandatory certificate field: ${req.label}. All fields on Form IL486-0486 must be completed before proceeding.`;
+            } else if (req.minLen && rawVal.length < req.minLen) {
+                invalidMsg = `Please enter a complete value for: ${req.label}.`;
+            } else if (req.exactLen && rawVal.length !== req.exactLen) {
+                invalidMsg = `Please enter a valid 2-letter State code for: ${req.label}.`;
+            } else if (req.minDigits && digits.length < req.minDigits) {
+                invalidMsg = `Please enter a complete value for: ${req.label}.`;
+            } else if (req.exactDigits && digits.length !== req.exactDigits) {
+                invalidMsg = `Please enter a complete ${req.label}.`;
+            }
+
+            if (invalidMsg) {
+                if (el) {
+                    el.style.borderColor = '#ef4444';
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    setTimeout(() => el.focus(), 150);
+                }
+                alert(invalidMsg);
+                return false;
+            }
+        }
+        return true;
+    }
+
     async downloadOfficialPdfCertificate() {
         const emailKey = (this.studentEmail || '').trim().toLowerCase();
         if ((this.isCertLocked || this.hasLocalLockedCert(emailKey)) && !this.isAdminMode) {
             this.isCertLocked = true;
-            this.renderResults();
-            alert("SECURITY LOCK: Your official certificate of completion has already been downloaded and permanently sealed for your account. You can still click 'Email Certificate to Email on File' above to receive a copy at your registered email address.");
+            this.showView('course-completed');
             return;
         }
 
@@ -3579,19 +3686,16 @@ class SecurityCourseApp {
             return;
         }
 
-        const checkName = (document.getElementById('cert-input-name')?.value || this.studentCertData.name || '').trim();
-        if (!checkName) {
-            alert("Please enter your Full Legal Name on the certificate form before downloading.");
-            document.getElementById('cert-input-name')?.focus();
+        if (!this.validateMandatoryUnarmedCertFields()) {
             return;
         }
 
         const userConfirmed = confirm(
-            "⚠️ CRITICAL CERTIFICATE NOTICE:\n\n" +
-            "1. Please confirm your legal name and demographic fields are 100% accurate.\n\n" +
-            "2. A copy of your certificate will be downloaded to your device AND archived in the Platforms Training Academy Instructor Database.\n\n" +
-            "3. You may also email a copy to your email on file (" + (this.studentEmail || 'on file') + ").\n\n" +
-            "Click OK to download your official certificate now."
+            "⚠️ FINAL COURSE COMPLETION & CERTIFICATE NOTICE:\n\n" +
+            "1. Please confirm that ALL fields on your Form IL486-0486 certificate are 100% accurate.\n\n" +
+            "2. Clicking OK will download your official PDF certificate to your device, archive a copy in the Platforms Training Academy Instructor Database" + (emailKey ? `, and email a copy to ${emailKey}` : "") + ".\n\n" +
+            "3. IMPORTANT: Once completed, your student access to this online course and certificate portal will be PERMANENTLY CLOSED.\n\n" +
+            "Click OK to complete the course and download your official certificate now."
         );
         if (!userConfirmed) {
             return;
@@ -3612,7 +3716,19 @@ class SecurityCourseApp {
             // Save copy to Instructor Certificate Database
             await this.saveUnarmedCertToInstructorDatabase(certPayload);
 
-            if (!this.isCertLocked || !this.isAdminMode) {
+            // Best-effort automatic email backup copy to registered email before portal locks
+            if (emailKey && emailKey.includes('@')) {
+                this.apiCall('/api/certificate/email-unarmed', 'POST', {
+                    student_id: emailKey,
+                    email: emailKey,
+                    cert_id: certPayload.certId,
+                    pdf_base64: certPayload.base64Pdf,
+                    filename: certPayload.filename,
+                    ...certPayload.fields
+                }).catch(() => {});
+            }
+
+            if (!this.isAdminMode) {
                 this.isCertLocked = true;
                 this.issuedCertId = certId;
                 localStorage.setItem('platforms_cert_locked', 'true');
@@ -3622,16 +3738,11 @@ class SecurityCourseApp {
                     localStorage.setItem('platforms_cert_id_' + emailKey, this.issuedCertId);
                 }
                 this.saveState();
-                this.renderResults();
-                this.manualSaveProgress("Official Certificate downloaded & saved to Academy Database!");
-
-                setTimeout(() => {
-                    alert(
-                        "✅ CERTIFICATE DOWNLOAD COMPLETE!\n\n" +
-                        "Your official Illinois 20-Hour Unarmed Security Training Certificate (Form IL486-0486) has been downloaded to your device and saved to the Platforms Training Academy Database.\n\n" +
-                        "You can also click 'Email Certificate to Email on File' on this page to send a copy directly to your registered email address."
-                    );
-                }, 350);
+                this.syncToLocalRegistry(true);
+                this.showView('course-completed');
+            } else {
+                this.issuedCertId = certId;
+                this.manualSaveProgress("Admin Preview: Official Certificate downloaded & saved to Academy Database!");
             }
         } catch (err) {
             console.error("PDF download error:", err);
@@ -3640,12 +3751,23 @@ class SecurityCourseApp {
     }
 
     async emailOfficialPdfCertificate() {
+        const emailCheckKey = (this.studentEmail || '').trim().toLowerCase();
+        if ((this.isCertLocked || this.hasLocalLockedCert(emailCheckKey)) && !this.isAdminMode) {
+            this.isCertLocked = true;
+            this.showView('course-completed');
+            return;
+        }
+
         if (!this.isAuthorized()) {
             this.showView('payment-gate');
             return;
         }
 
-        let targetEmail = (this.studentEmail || '').trim().toLowerCase();
+        if (!this.validateMandatoryUnarmedCertFields()) {
+            return;
+        }
+
+        let targetEmail = emailCheckKey;
         if (!targetEmail || !targetEmail.includes('@')) {
             const prompted = prompt("Enter the email address on file where your Official Certificate PDF should be sent:", targetEmail || "");
             if (!prompted || !prompted.includes('@')) return;
@@ -3654,12 +3776,14 @@ class SecurityCourseApp {
             localStorage.setItem('platforms_student_email', targetEmail);
         }
 
-        const checkName = (document.getElementById('cert-input-name')?.value || this.studentCertData.name || '').trim();
-        if (!checkName) {
-            alert("Please enter your Full Legal Name on the certificate form first.");
-            document.getElementById('cert-input-name')?.focus();
-            return;
-        }
+        const userConfirmed = confirm(
+            "⚠️ FINAL COURSE COMPLETION & CERTIFICATE NOTICE:\n\n" +
+            "1. Please confirm that ALL fields on your Form IL486-0486 certificate are 100% accurate.\n\n" +
+            "2. Clicking OK will email your official PDF certificate to " + targetEmail + ", download a copy to your device, and archive it in the Academy Database.\n\n" +
+            "3. IMPORTANT: Once completed, your student access to this online course and certificate portal will be PERMANENTLY CLOSED.\n\n" +
+            "Click OK to complete the course and issue your official certificate now."
+        );
+        if (!userConfirmed) return;
 
         const btnMain = document.getElementById('btn-email-cert-main');
         const btnSealed = document.getElementById('btn-email-sealed-cert');
@@ -3667,18 +3791,27 @@ class SecurityCourseApp {
 
         if (btnMain) {
             btnMain.disabled = true;
-            btnMain.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Emailing Certificate to ${targetEmail}...`;
+            btnMain.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Issuing &amp; Emailing Certificate to ${targetEmail}...`;
         }
         if (btnSealed) {
             btnSealed.disabled = true;
-            btnSealed.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Emailing Certificate to ${targetEmail}...`;
+            btnSealed.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Issuing &amp; Emailing Certificate to ${targetEmail}...`;
         }
 
         try {
             const certPayload = await this.buildUnarmedCertPdfPayload();
+            // Always trigger immediate browser PDF download so student receives a local copy before lockout
+            const blob = new Blob([certPayload.pdfBytes], { type: 'application/pdf' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = certPayload.filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
             await this.saveUnarmedCertToInstructorDatabase(certPayload);
 
-            const res = await this.apiCall('/api/certificate/email-unarmed', 'POST', {
+            await this.apiCall('/api/certificate/email-unarmed', 'POST', {
                 student_id: targetEmail,
                 email: targetEmail,
                 cert_id: certPayload.certId,
@@ -3687,13 +3820,17 @@ class SecurityCourseApp {
                 ...certPayload.fields
             });
 
-            if (!this.isCertLocked && !this.isAdminMode) {
+            if (!this.isAdminMode) {
                 this.isCertLocked = true;
+                this.issuedCertId = certPayload.certId;
                 localStorage.setItem('platforms_cert_locked', 'true');
                 localStorage.setItem('platforms_cert_id', certPayload.certId);
                 localStorage.setItem('platforms_cert_locked_' + targetEmail, 'true');
                 localStorage.setItem('platforms_cert_id_' + targetEmail, certPayload.certId);
                 this.saveState();
+                this.syncToLocalRegistry(true);
+                this.showView('course-completed');
+                return;
             }
 
             if (fb) {
@@ -3703,8 +3840,6 @@ class SecurityCourseApp {
                 fb.style.color = '#86efac';
                 fb.innerHTML = `<i class="fas fa-check-circle"></i> <strong>Certificate Emailed &amp; Saved!</strong> Your official 20-Hour Unarmed Security Certificate (<code>${certPayload.filename}</code>) has been sent to <strong>${targetEmail}</strong> and saved in the Academy Database.`;
             }
-            this.manualSaveProgress(`Official Certificate emailed to ${targetEmail} & saved in database!`);
-            alert(`✅ CERTIFICATE EMAILED TO ${targetEmail.toUpperCase()}!\n\nYour official Illinois 20-Hour Unarmed Security Certificate (Form IL486-0486) has been emailed to ${targetEmail} and archived in the Platforms Training Academy Database.`);
         } catch (err) {
             console.error("Email unarmed certificate error:", err);
             alert("Could not email certificate automatically. Please click Download Official State Certificate (PDF) to save your copy directly.");
@@ -3728,8 +3863,8 @@ class SecurityCourseApp {
             }
             return;
         }
-        if (this.isCertLocked) {
-            alert("SECURITY NOTICE: Your certificate has already been downloaded and permanently purged from this session for security. Please check your device's Downloads folder for your saved PDF.");
+        if (this.isCourseCompletedLocked()) {
+            this.showView('course-completed');
             return;
         }
         this.downloadOfficialPdfCertificate();
@@ -3740,6 +3875,10 @@ class SecurityCourseApp {
     }
 
     retakeExam() {
+        if (this.isCourseCompletedLocked()) {
+            this.showView('course-completed');
+            return;
+        }
         if (confirm("Start a new 50-Question Exam attempt?\n\nYou have unlimited attempts and no time limit. Your previous exam answers will be reset.")) {
             this.userAnswers = {};
             this.flaggedQuestions.clear();
@@ -4623,6 +4762,10 @@ class SecurityCourseApp {
                         localStorage.setItem('platforms_cert_locked_' + cleanEmail, 'true');
                         localStorage.setItem('platforms_cert_id', this.issuedCertId);
                         localStorage.setItem('platforms_cert_id_' + cleanEmail, this.issuedCertId);
+                        if (!this.isAdminMode) {
+                            this.showView('course-completed');
+                            return;
+                        }
                     }
                     this.saveState();
                     this.updateHeaderProfileDisplay();
@@ -4660,6 +4803,9 @@ class SecurityCourseApp {
                 if (this.issuedCertId) {
                     localStorage.setItem('platforms_cert_id', this.issuedCertId);
                     if (cleanEmail) localStorage.setItem('platforms_cert_id_' + cleanEmail, this.issuedCertId);
+                }
+                if (this.isAuthenticated() && !this.isAdminMode && this.currentView !== 'course-completed') {
+                    this.showView('course-completed');
                 }
             }
         }

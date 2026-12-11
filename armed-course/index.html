@@ -819,10 +819,10 @@
                         </div>
 
                         <div class="cert-form-group" style="grid-column: span 6;">
-                            <label for="cert-input-perc">Permanent Employee Registration Number (If Applicable) — 129-:</label>
+                            <label for="cert-input-perc">Permanent Employee Registration Number (Enter PERC # or N/A if Pending) * — 129-:</label>
                             <div style="display:flex; align-items:center; gap:6px;">
                                 <span style="font-weight:800; color:#d4af37; background:rgba(212,175,55,0.14); border:1px solid rgba(212,175,55,0.4); padding:10px 12px; border-radius:6px; white-space:nowrap;">129-</span>
-                                <input type="text" id="cert-input-perc" class="cert-form-input" placeholder="e.g. 445892 (Optional)" value="" style="flex:1;">
+                                <input type="text" id="cert-input-perc" class="cert-form-input" placeholder="e.g. 445892 (or type N/A if pending)" value="" style="flex:1;" required>
                             </div>
                         </div>
 
@@ -1006,6 +1006,50 @@
                 <div class="review-section">
                     <h3 class="section-title">Comprehensive Question-by-Question Review (50 Items)</h3>
                     <div id="results-review-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             VIEW 5: Armed Online Portion Completed — Permanent Portal Lockout
+             =============================================================== -->
+        <section id="view-course-completed" class="view-section">
+            <div class="exam-container" style="max-width:780px; margin:28px auto;">
+                <div class="results-card" style="border:2px solid #d4af37; background:linear-gradient(180deg, rgba(20,24,33,0.98) 0%, rgba(10,12,17,0.98) 100%); padding:34px 28px; text-align:center;">
+                    <div style="width:78px; height:78px; border-radius:50%; margin:0 auto 16px auto; background:rgba(16,185,129,0.16); border:2px solid #10b981; display:flex; align-items:center; justify-content:center; font-size:2.1rem; color:#34d399;">
+                        <i class="fas fa-crosshairs"></i>
+                    </div>
+                    <div style="display:inline-block; background:rgba(212,175,55,0.16); border:1px solid rgba(212,175,55,0.45); color:#f3d06b; font-size:0.78rem; font-weight:800; letter-spacing:0.7px; text-transform:uppercase; padding:5px 14px; border-radius:999px; margin-bottom:12px;">
+                        <i class="fas fa-lock"></i> Online Portion Completed &bull; Course &amp; Certificate Access Closed
+                    </div>
+                    <h2 style="color:#ffffff; font-size:1.65rem; margin-bottom:10px;">20-HOUR ONLINE ARMED PORTION COMPLETED</h2>
+                    <p class="subtitle" style="max-width:650px; margin:0 auto 20px auto; color:#cbd5e1; line-height:1.65;">
+                        Congratulations! Your <strong>20-Hour Online Armed Classroom Course</strong>, <strong>Written Examination</strong>, <strong>IDFPR Form IL486-1138 (Part 1)</strong>, and <strong>In-Person Range Qualification Booking</strong> have been saved to the Platforms Training Academy Instructor Portal.
+                    </p>
+
+                    <div style="background:rgba(15,19,27,0.9); border:1px solid rgba(212,175,55,0.35); border-radius:10px; padding:18px 20px; text-align:left; margin:0 auto 20px auto; max-width:620px;">
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:12px; font-size:0.94rem; color:#e2e8f0;">
+                            <div><span style="color:#94a3b8; display:block; font-size:0.78rem; text-transform:uppercase; font-weight:700;">Trainee Officer</span><strong id="completed-lock-student-name" style="color:#ffffff;">Trainee Officer</strong></div>
+                            <div><span style="color:#94a3b8; display:block; font-size:0.78rem; text-transform:uppercase; font-weight:700;">Registered Email</span><strong id="completed-lock-student-email" style="color:#e5c158;">—</strong></div>
+                            <div><span style="color:#94a3b8; display:block; font-size:0.78rem; text-transform:uppercase; font-weight:700;">Form IL486-1138 Record ID</span><strong id="completed-lock-cert-id" style="color:#4ade80; font-family:monospace;">PTA-IL-ARMED</strong></div>
+                            <div><span style="color:#94a3b8; display:block; font-size:0.78rem; text-transform:uppercase; font-weight:700;">Scheduled Range Qualification</span><strong id="completed-lock-range-date" style="color:#38bdf8;">Scheduled Range Session</strong></div>
+                            <div style="grid-column: 1 / -1;"><span style="color:#94a3b8; display:block; font-size:0.78rem; text-transform:uppercase; font-weight:700;">Range Facility</span><strong style="color:#ffffff;">Eagle Sports Range &bull; 5900 W 159th St, Oak Forest, IL 60452 (9:00 AM – 5:00 PM)</strong></div>
+                        </div>
+                    </div>
+
+                    <div style="background:rgba(245,158,11,0.10); border:1px solid rgba(245,158,11,0.4); border-radius:8px; padding:14px 18px; max-width:620px; margin:0 auto 22px auto; font-size:0.9rem; color:#fde68a; line-height:1.55; text-align:left;">
+                        <i class="fas fa-circle-info" style="margin-right:6px;"></i>
+                        <strong>Next Step &amp; Access Policy:</strong> Student access to the online course modules, exam, and certificate form is permanently closed upon completion. After you complete your live-fire qualification at <strong>Eagle Sports Range</strong>, Lead Instructor <strong>Charles Young (#263-000693)</strong> will complete Part 2 of Form IL486-1138 and email your official signed certificate to you and to IDFPR (<code>FPR.SafetyUnit@illinois.gov</code>). Questions or range rescheduling: <a href="tel:7738732591" style="color:#ffffff; text-decoration:underline;">(773) 873-2591</a> or <a href="mailto:charlesyoung@platformstraining.com" style="color:#ffffff; text-decoration:underline;">charlesyoung@platformstraining.com</a>.
+                    </div>
+
+                    <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+                        <a href="../index.html" class="btn-primary" style="text-decoration:none; padding:12px 24px;">
+                            <i class="fas fa-house"></i> Return to Homepage
+                        </a>
+                        <button type="button" class="btn-secondary" onclick="app.officerSignOut()" style="padding:12px 20px;">
+                            <i class="fas fa-sign-out-alt"></i> Log Out
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>

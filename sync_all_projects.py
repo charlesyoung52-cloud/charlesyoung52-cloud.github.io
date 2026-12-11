@@ -1,8 +1,8 @@
 """
 Antigravity Multi-PC Cloud Workspace Sync Utility
 =================================================
-Synchronizes all 14 private Antigravity project repositories across any computer
-without requiring your main PC to remain powered on.
+Synchronizes all 13 private Antigravity project repositories across any computer
+without requiring your main PC to remain powered on. (D:\Personal is excluded and never synced.)
 
 Usage:
   1. On a new/secondary PC (or to pull latest changes on any PC):
@@ -28,13 +28,7 @@ from datetime import datetime
 
 PROJECTS = [
     # --- Account: charlesyoung52-cloud ---
-    {
-        "name": "Personal Workspace & Multi-PC Sync Hub",
-        "account": "charlesyoung52-cloud",
-        "repo": "personal-workspace",
-        "win_path": r"D:\Personal",
-        "fallback_rel": "Personal",
-    },
+    # NOTE: D:\Personal is intentionally excluded and must never be synced.
     {
         "name": "Platforms Online Course (Active)",
         "account": "charlesyoung52-cloud",

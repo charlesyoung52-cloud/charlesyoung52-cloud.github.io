@@ -115,10 +115,12 @@ def seed_from_cloud_json():
                         a.get('time_taken_seconds', 0),
                         a.get('date')
                     ))
-            # Restore certificates
-            if s.get('cert_id') or s.get('armed_cert_data'):
-                cid = s.get('cert_id') or ('PTA-IL486-' + str(sid).replace('armed::', ''))
-                cert_json_str = json.dumps(s.get('armed_cert_data')) if s.get('armed_cert_data') else None
+            # Restore certificates (only genuine issued/submitted certificates, never empty draft skeletons)
+            acd = s.get('armed_cert_data') if isinstance(s.get('armed_cert_data'), dict) else None
+            has_real_armed_cert = bool(acd and (acd.get('trainee_submitted') or acd.get('instructor_completed') or acd.get('ssn') or acd.get('address')))
+            if s.get('cert_id') or has_real_armed_cert:
+                cid = s.get('cert_id') or (acd.get('cert_id') if acd else None) or ('PTA-IL486-' + str(sid).replace('armed::', ''))
+                cert_json_str = json.dumps(acd or s.get('unarmed_cert_data')) if (acd or s.get('unarmed_cert_data')) else None
                 cur.execute('SELECT id FROM certificates WHERE id = ? OR student_id = ?', (cid, sid))
                 if not cur.fetchone():
                     cur.execute('''
@@ -4116,7 +4118,7 @@ def issue_certificate():
     course_type_val = 'armed' if is_armed_req else 'unarmed'
     student_email_val = (data.get('email') or (student_id[7:] if str(student_id).lower().startswith('armed::') else (student_id if '@' in str(student_id) else ''))).strip().lower()
 
-    if existing and existing['is_locked'] == 1 and not is_armed_req:
+    if existing and existing['is_locked'] == 1 and not is_armed_req and not is_admin_request():
         if pdf_filename:
             cur.execute('''
                 UPDATE certificates
@@ -4137,7 +4139,34 @@ def issue_certificate():
             'message': 'Certificate was previously issued and sealed under IDFPR regulations.'
         })
 
-    if existing and is_armed_req:
+    if existing and not is_armed_req and is_admin_request():
+        # Instructor Admin Portal completing or updating an Unarmed Form IL486-0486 certificate on behalf of a student
+        merged_unarmed = {}
+        try:
+            if existing['cert_data_json']:
+                merged_unarmed = json.loads(decrypt_sensitive(existing['cert_data_json']))
+        except Exception:
+            pass
+        merged_unarmed.update(meta_dict)
+        cur.execute('''
+            UPDATE certificates SET
+                trainee_name = ?, address = ?, city = ?, state = ?, zip = ?,
+                dob = ?, ssn = ?, weight = ?, height = ?, hair = ?, eyes = ?,
+                signature = ?, date_completed = ?, cert_data_json = ?,
+                course_type = 'unarmed', student_email = ?, instructor_completed = 1,
+                is_locked = 1,
+                pdf_filename = COALESCE(NULLIF(?, ''), pdf_filename),
+                updated_at = ?
+            WHERE LOWER(student_id) = LOWER(?)
+        ''', (
+            data.get('name', ''), encrypt_sensitive(data.get('address', '')), data.get('city', ''),
+            data.get('state', 'IL'), data.get('zip', ''), encrypt_sensitive(data.get('dob', '')),
+            encrypt_sensitive(data.get('ssn', '')), data.get('weight', ''), data.get('height', ''),
+            data.get('hair', ''), data.get('eyes', ''), encrypt_sensitive(data.get('signature', '')),
+            data.get('date_completed', ''), encrypt_sensitive(json.dumps(merged_unarmed)),
+            student_email_val, pdf_filename, now_str, student_id
+        ))
+    elif existing and is_armed_req:
         # Update armed student's saved Trainee section while preserving any Instructor fields if present
         merged_data = {}
         try:
@@ -4316,11 +4345,29 @@ def email_unarmed_certificate():
         existing = cur.execute('SELECT * FROM certificates WHERE LOWER(student_id) = LOWER(?)', (target_sid,)).fetchone()
         meta_dict = {k: v for k, v in data.items() if k != 'pdf_base64'}
         if existing:
-            cur.execute('''
-                UPDATE certificates
-                SET pdf_base64 = NULL, pdf_filename = ?, student_email = ?, emailed_to_student = 1, instructor_completed = 1, updated_at = ?
-                WHERE LOWER(student_id) = LOWER(?)
-            ''', (filename, student_email, now_str, target_sid))
+            if is_admin_request():
+                cur.execute('''
+                    UPDATE certificates
+                    SET trainee_name = ?, address = ?, city = ?, state = ?, zip = ?,
+                        dob = ?, ssn = ?, weight = ?, height = ?, hair = ?, eyes = ?,
+                        signature = ?, date_completed = ?, cert_data_json = ?,
+                        pdf_base64 = NULL, pdf_filename = ?, student_email = ?,
+                        emailed_to_student = 1, instructor_completed = 1, is_locked = 1, updated_at = ?
+                    WHERE LOWER(student_id) = LOWER(?)
+                ''', (
+                    student_name, encrypt_sensitive(data.get('address', '')),
+                    data.get('city', ''), data.get('state', 'IL'), data.get('zip', ''),
+                    encrypt_sensitive(data.get('dob', '')), encrypt_sensitive(data.get('ssn', '')), data.get('weight', ''),
+                    data.get('height', ''), data.get('hair', ''), data.get('eyes', ''),
+                    encrypt_sensitive(data.get('signature', '')), date_completed, encrypt_sensitive(json.dumps(meta_dict)),
+                    filename, student_email, now_str, target_sid
+                ))
+            else:
+                cur.execute('''
+                    UPDATE certificates
+                    SET pdf_base64 = NULL, pdf_filename = ?, student_email = ?, emailed_to_student = 1, instructor_completed = 1, updated_at = ?
+                    WHERE LOWER(student_id) = LOWER(?)
+                ''', (filename, student_email, now_str, target_sid))
         else:
             cur.execute('''
                 INSERT INTO certificates (
@@ -4425,6 +4472,26 @@ def get_cert_status(student_id):
             cert_dict['ssn'] = decrypt_sensitive(cert_dict['ssn']) if is_admin_request() else mask_ssn_display(cert_dict['ssn'])
         if not is_admin_request():
             cert_dict.pop('pdf_base64', None)
+        # Guard against legacy empty draft skeleton rows that were never actually submitted by trainee or instructor
+        parsed_cjson = {}
+        try:
+            if cert_dict.get('cert_data_json'):
+                parsed_cjson = json.loads(cert_dict['cert_data_json'])
+        except Exception:
+            parsed_cjson = {}
+        has_real_submission = bool(
+            cert_dict.get('instructor_completed')
+            or parsed_cjson.get('instructor_completed')
+            or parsed_cjson.get('trainee_submitted')
+            or cert_dict.get('address')
+            or parsed_cjson.get('address')
+            or cert_dict.get('dob')
+            or parsed_cjson.get('dob')
+            or (cert_dict.get('issued_at') and not str(cert_dict.get('id') or '').startswith('PTA-IL486-' + str(student_id).replace('armed::', '')))
+        )
+        if not has_real_submission:
+            is_locked = False
+            cert_dict = None
     return jsonify({
         'is_paid': is_paid,
         'payment_verified': is_paid,
