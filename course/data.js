@@ -5,7 +5,7 @@
 const COURSE_META = {
     title: "Online Unarmed Security Course",
     academy: "Platforms Training Academy",
-    location: "840 Oak Creek Dr, Lombard, IL 60148",
+    location: "200 E 75th St, Chicago, IL 60619",
     phone: "(773) 873-2591",
     website: "https://www.platformstraining.com",
     instructor: "Charles Young",

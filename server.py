@@ -115,10 +115,12 @@ def seed_from_cloud_json():
                         a.get('time_taken_seconds', 0),
                         a.get('date')
                     ))
-            # Restore certificates
-            if s.get('cert_id') or s.get('armed_cert_data'):
-                cid = s.get('cert_id') or ('PTA-IL486-' + str(sid).replace('armed::', ''))
-                cert_json_str = json.dumps(s.get('armed_cert_data')) if s.get('armed_cert_data') else None
+            # Restore certificates (only genuine issued/submitted certificates, never empty draft skeletons)
+            acd = s.get('armed_cert_data') if isinstance(s.get('armed_cert_data'), dict) else None
+            has_real_armed_cert = bool(acd and (acd.get('trainee_submitted') or acd.get('instructor_completed') or acd.get('ssn') or acd.get('address')))
+            if s.get('cert_id') or has_real_armed_cert:
+                cid = s.get('cert_id') or (acd.get('cert_id') if acd else None) or ('PTA-IL486-' + str(sid).replace('armed::', ''))
+                cert_json_str = json.dumps(acd or s.get('unarmed_cert_data')) if (acd or s.get('unarmed_cert_data')) else None
                 cur.execute('SELECT id FROM certificates WHERE id = ? OR student_id = ?', (cid, sid))
                 if not cur.fetchone():
                     cur.execute('''
@@ -719,7 +721,7 @@ COURSE_CATALOG_META = {
         'price': '$200.00',
         'short_price': '$200',
         'online': False,
-        'location': 'Classroom: 840 Oak Creek Dr, Lombard, IL 60148 | Range: Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)',
+        'location': 'Classroom: 200 E 75th St, Chicago, IL 60619 | Range: Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)',
         'stripe_link': 'dRmeVdcF65E776I8ik9oc04',
     },
     'ccl-8': {
@@ -729,7 +731,7 @@ COURSE_CATALOG_META = {
         'price': '$150.00',
         'short_price': '$150',
         'online': False,
-        'location': 'Classroom: 840 Oak Creek Dr, Lombard, IL 60148 | Range: Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)',
+        'location': 'Classroom: 200 E 75th St, Chicago, IL 60619 | Range: Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)',
         'stripe_link': '14AbJ148A2rVaiU0PS9oc05',
     },
     'ccl-military': {
@@ -739,7 +741,7 @@ COURSE_CATALOG_META = {
         'price': '$125.00',
         'short_price': '$125',
         'online': False,
-        'location': 'Classroom: 840 Oak Creek Dr, Lombard, IL 60148 | Range: Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)',
+        'location': 'Classroom: 200 E 75th St, Chicago, IL 60619 | Range: Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)',
         'stripe_link': 'aFa00jeNe0jN2QseGI9oc06',
     },
     'ccl-refresher': {
@@ -1073,7 +1075,7 @@ def notify_instructor_event(category, event_key, event_label, student_name, stud
     return any_sent, alert_payload, False
 
 
-DEFAULT_GOOGLE_REVIEW_URL = "https://share.google/vxPthHxrvdYlfXK1J"
+DEFAULT_GOOGLE_REVIEW_URL = "https://www.google.com/maps/search/?api=1&query=Platforms+Training+Academy+200+E+75th+St+Chicago+IL+60619"
 
 def get_google_review_url():
     url = os.environ.get('GOOGLE_REVIEW_URL', DEFAULT_GOOGLE_REVIEW_URL)
@@ -1094,10 +1096,10 @@ def resolve_course_location(course_id="", course_title="", raw_location=""):
 
     generic_fallbacks = {
         "",
-        "840 oak creek dr, lombard, il 60148 & eagle sports range",
-        "840 oak creek dr, lombard, il 60148 & eagle sports range (5900 w 159th st, oak forest, il 60452)",
-        "840 oak creek dr, lombard, il 60148 & eagle sports range (5900 w 159th st, oak forest, il)",
-        "classroom: 840 oak creek dr, lombard, il 60148 | range: eagle sports range, 5900 w 159th st, oak forest, il 60452",
+        "200 e 75th st, chicago, il & eagle sports range",
+        "200 e 75th st, chicago, il 60619 & eagle sports range (5900 w 159th st, oak forest, il 60452)",
+        "200 e 75th st, chicago, il & eagle sports range (5900 w 159th st, oak forest, il)",
+        "classroom: 200 e 75th st, chicago, il 60619 | range: eagle sports range, 5900 w 159th st, oak forest, il 60452",
         "eagle sports range (oak forest, il)"
     }
 
@@ -1107,9 +1109,9 @@ def resolve_course_location(course_id="", course_title="", raw_location=""):
         "firearm-requal": "Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)",
         "firearm-upgrade": "Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)",
         "ccl-refresher": "Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)",
-        "ccl-16": "Classroom: 840 Oak Creek Dr, Lombard, IL 60148 | Range: Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)",
-        "ccl-8": "Classroom: 840 Oak Creek Dr, Lombard, IL 60148 | Range: Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)",
-        "ccl-military": "Classroom: 840 Oak Creek Dr, Lombard, IL 60148 | Range: Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)",
+        "ccl-16": "Classroom: 200 E 75th St, Chicago, IL 60619 | Range: Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)",
+        "ccl-8": "Classroom: 200 E 75th St, Chicago, IL 60619 | Range: Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)",
+        "ccl-military": "Classroom: 200 E 75th St, Chicago, IL 60619 | Range: Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)",
     }
 
     if raw and raw.lower() not in generic_fallbacks:
@@ -1123,13 +1125,13 @@ def resolve_course_location(course_id="", course_title="", raw_location=""):
     if "requal" in ctitle or "upgrade" in ctitle or "refresher" in ctitle or "3 hr" in ctitle or "3-hr" in ctitle:
         return course_map["firearm-requal"]
     if "armed" in ctitle:
-        if "range" in ctitle or (raw and "eagle" in raw.lower() and "lombard" not in raw.lower() and "oak creek" not in raw.lower()):
+        if "range" in ctitle or (raw and "eagle" in raw.lower() and "75th" not in raw.lower()):
             return course_map["armed-28"]
         return "Online LMS Portal (20-Hr Classroom) + Range Qualification: Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)"
     if "concealed" in ctitle or "ccl" in ctitle:
         return course_map["ccl-16"]
 
-    return raw or "Classroom: 840 Oak Creek Dr, Lombard, IL 60148 | Range: Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)"
+    return raw or "Classroom: 200 E 75th St, Chicago, IL 60619 | Range: Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)"
 
 
 def build_class_payment_confirmation_email(student_name, course_title, class_date="", class_time="", location="", price="", confirmation_id="", course_id=""):
@@ -1170,8 +1172,8 @@ def build_class_payment_confirmation_email(student_name, course_title, class_dat
     confirmation_id = confirmation_id or ("PTA-" + datetime.now().strftime("%Y%m%d%H%M"))
 
     # Google Maps URL resolution
-    if "oak creek" in location.lower() or "lombard" in location.lower():
-        maps_query = "Platforms+Training+Academy+840+Oak+Creek+Dr+Lombard+IL+60148"
+    if "75th" in location.lower():
+        maps_query = "Platforms+Training+Academy+200+E+75th+St+Chicago+IL+60619"
     elif "eagle" in location.lower() or "159th" in location.lower():
         maps_query = "Eagle+Sports+Range+5900+W+159th+St+Oak+Forest+IL+60452"
     else:
@@ -1398,8 +1400,8 @@ def build_class_reminder_email(student_name, course_title, class_date="", class_
     location = resolve_course_location(course_id=course_id, course_title=course_title, raw_location=location)
     is_armed = ("armed" in course_title.lower() and "unarmed" not in course_title.lower()) or str(course_id).lower() == "armed-28"
 
-    if "oak creek" in location.lower() or "lombard" in location.lower():
-        maps_query = "840+Oak+Creek+Dr+Lombard+IL+60148"
+    if "75th" in location.lower():
+        maps_query = "200+E+75th+St+Chicago+IL+60619"
     elif "eagle" in location.lower() or "159th" in location.lower():
         maps_query = "Eagle+Sports+Range+5900+W+159th+St+Oak+Forest+IL+60452"
     else:
@@ -1580,7 +1582,7 @@ def build_thank_you_google_review_email(student_name, course_title="", google_re
             </p>
         </div>
         <div style="background:#060709; padding:14px 24px; text-align:center; font-size:11px; color:#64748b; border-top:1px solid #1e2430;">
-            Platforms Training Academy &bull; 840 Oak Creek Dr, Lombard, IL 60148 &bull; platformstraining.com
+            Platforms Training Academy &bull; 200 E 75th St, Chicago, IL 60619 &bull; platformstraining.com
         </div>
     </div>
     '''
@@ -1599,7 +1601,7 @@ Click here to leave your Google Review:
 Stay safe and stay sharp,
 Charles Young
 Lead Instructor | Platforms Training Academy
-840 Oak Creek Dr, Lombard, IL 60148 | (773) 873-2591
+200 E 75th St, Chicago, IL 60619 | (773) 873-2591
 '''
     return subject, html_body, text_body
 
@@ -4010,7 +4012,7 @@ def send_test_instructor_emails():
                 ('Student Phone', '(708) 555-0164'),
                 ('Tuition / Payment Status', '$200.00 Paid & Verified'),
                 ('Scheduled Class / Range Date', 'Upcoming Weekend Session'),
-                ('Training Location', 'Classroom: 840 Oak Creek Dr, Lombard, IL 60148 | Range: Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)'),
+                ('Training Location', 'Classroom: 200 E 75th St, Chicago, IL 60619 | Range: Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)'),
                 ('Confirmation / Payment Ref', 'RES-CCL16-20261125'),
             ],
             'action_note': 'TEST SAMPLE 3 of 4: Combined signup & payment confirmation email sent automatically whenever a student enrolls and pays for any Concealed Carry course (16-Hr CCL, 8-Hr CCL, Military/LEO CCL, or 3-Hr CCL Refresher).'
@@ -4116,7 +4118,7 @@ def issue_certificate():
     course_type_val = 'armed' if is_armed_req else 'unarmed'
     student_email_val = (data.get('email') or (student_id[7:] if str(student_id).lower().startswith('armed::') else (student_id if '@' in str(student_id) else ''))).strip().lower()
 
-    if existing and existing['is_locked'] == 1 and not is_armed_req:
+    if existing and existing['is_locked'] == 1 and not is_armed_req and not is_admin_request():
         if pdf_filename:
             cur.execute('''
                 UPDATE certificates
@@ -4137,7 +4139,34 @@ def issue_certificate():
             'message': 'Certificate was previously issued and sealed under IDFPR regulations.'
         })
 
-    if existing and is_armed_req:
+    if existing and not is_armed_req and is_admin_request():
+        # Instructor Admin Portal completing or updating an Unarmed Form IL486-0486 certificate on behalf of a student
+        merged_unarmed = {}
+        try:
+            if existing['cert_data_json']:
+                merged_unarmed = json.loads(decrypt_sensitive(existing['cert_data_json']))
+        except Exception:
+            pass
+        merged_unarmed.update(meta_dict)
+        cur.execute('''
+            UPDATE certificates SET
+                trainee_name = ?, address = ?, city = ?, state = ?, zip = ?,
+                dob = ?, ssn = ?, weight = ?, height = ?, hair = ?, eyes = ?,
+                signature = ?, date_completed = ?, cert_data_json = ?,
+                course_type = 'unarmed', student_email = ?, instructor_completed = 1,
+                is_locked = 1,
+                pdf_filename = COALESCE(NULLIF(?, ''), pdf_filename),
+                updated_at = ?
+            WHERE LOWER(student_id) = LOWER(?)
+        ''', (
+            data.get('name', ''), encrypt_sensitive(data.get('address', '')), data.get('city', ''),
+            data.get('state', 'IL'), data.get('zip', ''), encrypt_sensitive(data.get('dob', '')),
+            encrypt_sensitive(data.get('ssn', '')), data.get('weight', ''), data.get('height', ''),
+            data.get('hair', ''), data.get('eyes', ''), encrypt_sensitive(data.get('signature', '')),
+            data.get('date_completed', ''), encrypt_sensitive(json.dumps(merged_unarmed)),
+            student_email_val, pdf_filename, now_str, student_id
+        ))
+    elif existing and is_armed_req:
         # Update armed student's saved Trainee section while preserving any Instructor fields if present
         merged_data = {}
         try:
@@ -4316,11 +4345,29 @@ def email_unarmed_certificate():
         existing = cur.execute('SELECT * FROM certificates WHERE LOWER(student_id) = LOWER(?)', (target_sid,)).fetchone()
         meta_dict = {k: v for k, v in data.items() if k != 'pdf_base64'}
         if existing:
-            cur.execute('''
-                UPDATE certificates
-                SET pdf_base64 = NULL, pdf_filename = ?, student_email = ?, emailed_to_student = 1, instructor_completed = 1, updated_at = ?
-                WHERE LOWER(student_id) = LOWER(?)
-            ''', (filename, student_email, now_str, target_sid))
+            if is_admin_request():
+                cur.execute('''
+                    UPDATE certificates
+                    SET trainee_name = ?, address = ?, city = ?, state = ?, zip = ?,
+                        dob = ?, ssn = ?, weight = ?, height = ?, hair = ?, eyes = ?,
+                        signature = ?, date_completed = ?, cert_data_json = ?,
+                        pdf_base64 = NULL, pdf_filename = ?, student_email = ?,
+                        emailed_to_student = 1, instructor_completed = 1, is_locked = 1, updated_at = ?
+                    WHERE LOWER(student_id) = LOWER(?)
+                ''', (
+                    student_name, encrypt_sensitive(data.get('address', '')),
+                    data.get('city', ''), data.get('state', 'IL'), data.get('zip', ''),
+                    encrypt_sensitive(data.get('dob', '')), encrypt_sensitive(data.get('ssn', '')), data.get('weight', ''),
+                    data.get('height', ''), data.get('hair', ''), data.get('eyes', ''),
+                    encrypt_sensitive(data.get('signature', '')), date_completed, encrypt_sensitive(json.dumps(meta_dict)),
+                    filename, student_email, now_str, target_sid
+                ))
+            else:
+                cur.execute('''
+                    UPDATE certificates
+                    SET pdf_base64 = NULL, pdf_filename = ?, student_email = ?, emailed_to_student = 1, instructor_completed = 1, updated_at = ?
+                    WHERE LOWER(student_id) = LOWER(?)
+                ''', (filename, student_email, now_str, target_sid))
         else:
             cur.execute('''
                 INSERT INTO certificates (
@@ -4362,7 +4409,7 @@ def email_unarmed_certificate():
             <strong>Important:</strong> Please save the attached PDF certificate across multiple secure locations and print a physical hard copy for your permanent records and Illinois PERC application.
         </p>
         <p style="font-size:12px; color:#64748b; margin-bottom:0;">
-            Platforms Training Academy &bull; 840 Oak Creek Dr, Lombard, IL 60148 &bull; platformstraining.com
+            Platforms Training Academy &bull; 200 E 75th St, Chicago, IL 60615 &bull; platformstraining.com
         </p>
     </div>
     '''
@@ -4425,6 +4472,26 @@ def get_cert_status(student_id):
             cert_dict['ssn'] = decrypt_sensitive(cert_dict['ssn']) if is_admin_request() else mask_ssn_display(cert_dict['ssn'])
         if not is_admin_request():
             cert_dict.pop('pdf_base64', None)
+        # Guard against legacy empty draft skeleton rows that were never actually submitted by trainee or instructor
+        parsed_cjson = {}
+        try:
+            if cert_dict.get('cert_data_json'):
+                parsed_cjson = json.loads(cert_dict['cert_data_json'])
+        except Exception:
+            parsed_cjson = {}
+        has_real_submission = bool(
+            cert_dict.get('instructor_completed')
+            or parsed_cjson.get('instructor_completed')
+            or parsed_cjson.get('trainee_submitted')
+            or cert_dict.get('address')
+            or parsed_cjson.get('address')
+            or cert_dict.get('dob')
+            or parsed_cjson.get('dob')
+            or (cert_dict.get('issued_at') and not str(cert_dict.get('id') or '').startswith('PTA-IL486-' + str(student_id).replace('armed::', '')))
+        )
+        if not has_real_submission:
+            is_locked = False
+            cert_dict = None
     return jsonify({
         'is_paid': is_paid,
         'payment_verified': is_paid,
@@ -4629,7 +4696,7 @@ def admin_send_armed_certificate_email():
             A copy of this certificate has been dispatched to both the Trainee (<strong>{student_email or 'on file'}</strong>) and the IDFPR Safety Unit (<strong>{idfpr_email}</strong>) in accordance with 225 ILCS 447 / 68 Ill. Adm. Code 1240.
         </p>
         <p style="font-size:12px; color:#64748b; margin-bottom:0;">
-            Platforms Training Academy &bull; 840 Oak Creek Dr, Lombard, IL 60148 &bull; platformstraining.com
+            Platforms Training Academy &bull; 200 E 75th St, Chicago, IL 60615 &bull; platformstraining.com
         </p>
     </div>
     '''

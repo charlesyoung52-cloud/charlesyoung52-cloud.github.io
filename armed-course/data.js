@@ -80,13 +80,26 @@ const LESSONS_DATA = [
                 <li><strong>RULE #4 — ALWAYS KNOW WHAT IS IN FRONT OF &amp; BEHIND YOUR TARGET:</strong> An armed officer in a crowded Chicago retail corridor, hospital lobby, or apartment complex is legally and morally accountable for every round fired. You must identify the target positively and assess both the foreground and the backstop beyond the threat.</li>
             </ol>
 
-            <figure class="armed-slide-figure">
-                <div class="armed-slide-img-wrap">
-                    <img src="assets/slide_05_four_safety_rules.jpg" alt="4 Rules for Safe Gun Handling Diagram">
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les01_four_safety_rules.jpg" alt="Uniformed armed security trainee on an indoor range demonstrating all 4 Rules for Safe Gun Handling with a slide-locked-open 9mm pistol pointed downrange and finger off trigger" loading="lazy">
                 </div>
-                <figcaption>
-                    <strong>Academy Technical Reference &bull; The 4 Rules for Safe Gun Handling</strong>
-                    Visual overview of muzzle discipline, trigger finger indexing, unloaded verification, and foreground/backstop target awareness.
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-shield-alt"></i> SAFETY STANDARD 1.1</span>
+                        <span class="armed-scenario-title">Applying All 4 Rules for Safe Gun Handling Simultaneously</span>
+                    </div>
+                    <p class="armed-scenario-desc"><strong>Range Application:</strong> Under direct instructor supervision in an indoor stall, a uniformed armed trainee demonstrates overlapping firearm safety—keeping the unloaded, slide-locked-open 9mm pistol pointed straight downrange at an approved backstop with the index finger straight along the frame outside the trigger guard.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-check-double"></i> Overlapping Redundancy</span>
+                            Following all 4 rules together builds a fail-safe envelope: <strong>(1)</strong> Safe muzzle direction, <strong>(2)</strong> Finger off trigger until ready to shoot, <strong>(3)</strong> Unloaded until ready to use, and <strong>(4)</strong> Know your target, foreground, and backstop.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-exclamation-circle"></i> Preventing Both Root Causes</span>
+                            Disciplined habit eliminates both <strong>Ignorance</strong> (lack of safety/mechanical knowledge) and <strong>Carelessness</strong> (complacency or failure to apply rules you already know).
+                        </div>
+                    </div>
                 </figcaption>
             </figure>
 
@@ -113,13 +126,26 @@ const LESSONS_DATA = [
             <h3 id="sec1-4">4. Safe Trigger Finger Position</h3>
             <p>With the pistol pointed in a safe direction, the shooting-hand <strong>index finger must be placed straight alongside the frame (receiver) of the pistol, high above and away from the trigger guard</strong>. Do not rest your finger on the front of the trigger guard or hover inside the guard.</p>
 
-            <figure class="armed-slide-figure">
-                <div class="armed-slide-img-wrap">
-                    <img src="assets/slide_08_trigger_finger.jpg" alt="Safe Trigger Finger Position Along Frame">
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les01_trigger_finger_index.jpg" alt="Macro close-up of an armed security officer's shooting hand with the index finger resting straight, flat, and high along the polymer pistol frame outside the trigger guard" loading="lazy">
                 </div>
-                <figcaption>
-                    <strong>Academy Technical Reference &bull; Safe Trigger Finger Position</strong>
-                    Keep the index finger flat along the pistol frame above and away from the trigger guard on both semi-automatic pistols and revolvers.
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-hand-point-right"></i> SAFETY STANDARD 1.2</span>
+                        <span class="armed-scenario-title">Safe Trigger Finger Indexing — High &amp; Flat Along the Frame</span>
+                    </div>
+                    <p class="armed-scenario-desc"><strong>Mechanical Detail:</strong> Whenever drawing, clearing, reloading, moving, or issuing verbal challenges, the shooting-hand index finger rests dead-straight and flat against the upper polymer receiver/frame—completely above and outside the trigger guard opening.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-bolt"></i> Defeating the Startle Reflex</span>
+                            Sudden loud noises, tripping, or support-hand clenching can trigger an involuntary <strong>15–25 lb sympathetic squeeze</strong>. Indexing high on solid frame steel makes a startle discharge physically impossible.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-crosshairs"></i> When Finger Enters the Guard</span>
+                            Your index finger transitions onto the trigger face <strong>ONLY</strong> after your sights are aligned on a verified lethal threat (or range target) and you have made the conscious decision to fire.
+                        </div>
+                    </div>
                 </figcaption>
             </figure>
 
@@ -130,6 +156,29 @@ const LESSONS_DATA = [
                 <li><strong>Access Prevention:</strong> Store firearms in a locked safe, lockbox, or mechanical locking device where <strong>children or unauthorized persons cannot access them</strong>.</li>
                 <li><strong>Illinois Statutory Mandate (720 ILCS 5/24-9 — Firearms; Child Protection):</strong> Under Illinois law, it is unlawful for any person to store or leave a loaded firearm on premises under their control if they know or reasonably should know that a minor under the age of <strong>14 years</strong> (and under Illinois FOID safe-storage reporting rules, any prohibited/unauthorized person) is likely to gain access without lawful permission, unless secured by a trigger lock, locked box, or secure location. If a minor gains access and causes great bodily harm or death, the firearm owner faces criminal prosecution and catastrophic civil liability.</li>
             </ul>
+
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les01_safe_pistol_storage.jpg" alt="Heavy-duty steel quick-access biometric handgun safe bolted inside a dark closet shelf storing an unloaded 9mm duty pistol and separate magazine compartment" loading="lazy">
+                </div>
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-lock"></i> STORAGE COMPLIANCE 1.3</span>
+                        <span class="armed-scenario-title">Off-Duty Safe Storage &amp; Child-Access Prevention (720 ILCS 5/24-9)</span>
+                    </div>
+                    <p class="armed-scenario-desc"><strong>Off-Duty Protocol:</strong> Inside a dry interior closet, a heavy-gauge steel biometric handgun lockbox bolted directly to structural shelving secures an unloaded 9mm duty pistol separately from its magazine—protecting internal springs from humidity while blocking unauthorized access.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory Duty (720 ILCS 5/24-9)</span>
+                            Allowing a minor under <strong>14</strong> or an unauthorized/FOID-prohibited individual to access an unsecured firearm exposes the officer to criminal charges, civil wrongful-injury liability, and FOID/PERC/Tan Card revocation.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-thermometer-half"></i> Environmental Preservation</span>
+                            Store firearms in a <strong>cool, dry place</strong> (avoid damp basements or hot vehicle trunks) with a light protective film on steel surfaces so rust and lubricant breakdown never compromise reliability.
+                        </div>
+                    </div>
+                </figcaption>
+            </figure>
         `,
         scenarioSimulation: {
             title: "Tactical Scenario: Shift-Change Firearm Handover in Security Office",
@@ -152,7 +201,7 @@ const LESSONS_DATA = [
                     feedback: "INCORRECT. An occupied second floor is NOT a safe direction, and racking the slide with a loaded magazine seated chambers a live cartridge rather than clearing the weapon."
                 }
             ],
-            illustration: "assets/slide_08_trigger_finger.jpg"
+            illustration: null
         },
         checkOnLearning: [
             {
@@ -251,35 +300,28 @@ const LESSONS_DATA = [
                 <li><strong>Safety (Thumb / Grip / Trigger Safety):</strong> Mechanical block designed to inhibit unintended firing (note: mechanical safeties supplement—never replace—Rule #1 and Rule #2!).</li>
             </ul>
 
-            <div class="armed-slide-grid">
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_24_semiauto_parts1.jpg" alt="Semi-Automatic Pistol Major Groups">
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les02_semiauto_anatomy_controls.jpg" alt="Armorer studio photograph on dark slate showcasing a black 9mm semi-automatic duty pistol's slide, frame, beavertail, sights, slide stop, takedown lever, trigger guard, magazine release, and detached box magazine" loading="lazy">
+                </div>
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-sliders-h"></i> ARMORER REFERENCE 2.1</span>
+                        <span class="armed-scenario-title">Semi-Automatic Pistol Major Assemblies &amp; External Operating Controls</span>
                     </div>
-                    <figcaption>
-                        <strong>Semi-Auto Anatomy (Part 1) &bull; Major Assemblies</strong>
-                        Action (slide &amp; internal parts), Barrel (inside slide), Frame, and protective Beavertail.
-                    </figcaption>
-                </figure>
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_25_semiauto_parts2.jpg" alt="Semi-Automatic Pistol Sights, Grip & Ejection Port">
+                    <p class="armed-scenario-desc"><strong>Platform Architecture:</strong> Viewed from the left control side on a gunsmith slate mat, this modern 9mm semi-automatic duty pistol displays its reciprocating steel <strong>Slide</strong> (housing firing pin/extractor &amp; iron sights), lower polymer <strong>Frame</strong> with protective rear <strong>Beavertail</strong>, and removable spring-loaded <strong>Box Magazine</strong>.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-cogs"></i> Key Left-Side Controls to Master</span>
+                            <strong>Takedown Lever</strong> (forward frame latch used only after clearing), <strong>Slide Stop Lever</strong> (locks slide open automatically on an empty magazine or manually during clearing), and thumb-operated <strong>Magazine Release</strong> behind the trigger guard.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-hand-paper"></i> Protective Beavertail &amp; Grip Frame</span>
+                            The rear frame <strong>Beavertail</strong> shields the web of your shooting hand from rearward slide bite while allowing a high grip across the textured grip panels, front strap, and backstrap.
+                        </div>
                     </div>
-                    <figcaption>
-                        <strong>Semi-Auto Anatomy (Part 2) &bull; Sights, Ejection Port &amp; Grip</strong>
-                        Front sight, rear sight, ejection port, trigger guard, front strap, backstrap, and grip panels.
-                    </figcaption>
-                </figure>
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_26_semiauto_parts3.jpg" alt="Semi-Automatic Pistol Operating Controls">
-                    </div>
-                    <figcaption>
-                        <strong>Semi-Auto Anatomy (Part 3) &bull; Controls &amp; Magazine</strong>
-                        Slide, slide stop, takedown lever, safety, hammer/spur, trigger, magazine release, and magazine.
-                    </figcaption>
-                </figure>
-            </div>
+                </figcaption>
+            </figure>
 
             <h3 id="sec2-2">2. Parts of a Semi-Automatic Pistol Barrel &amp; Rifling</h3>
             <p>Unlike a revolver (where chambers sit inside the cylinder), a semi-automatic pistol barrel contains four critical integrated features:</p>
@@ -290,13 +332,26 @@ const LESSONS_DATA = [
                 <li><strong>Muzzle:</strong> The forward exit crown of the barrel—the final point of contact with the bullet, which must be protected from dents or nicks to preserve accuracy.</li>
             </ol>
 
-            <figure class="armed-slide-figure">
-                <div class="armed-slide-img-wrap">
-                    <img src="assets/slide_27_semiauto_barrel.jpg" alt="Parts of a Semi-Automatic Pistol Barrel">
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les02_semiauto_barrel_locking_lugs.jpg" alt="Macro armorer photograph on a dark navy mat showing a removed 9mm semi-automatic steel barrel's integral rear chamber hood, rectangular locking lugs, barrel tube, and muzzle crown" loading="lazy">
                 </div>
-                <figcaption>
-                    <strong>Academy Technical Reference &bull; Semi-Automatic Barrel Components</strong>
-                    Integral Chamber, Locking Lugs, internal Rifling, and Muzzle crown.
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-wrench"></i> ARMORER REFERENCE 2.2</span>
+                        <span class="armed-scenario-title">Semi-Automatic Barrel Anatomy — Integral Chamber, Locking Lugs &amp; Muzzle Crown</span>
+                    </div>
+                    <p class="armed-scenario-desc"><strong>Component Inspection:</strong> Removed from the inverted slide behind it, a locked-breech 9mm steel barrel reveals its enlarged rear <strong>Integral Chamber</strong>, precision squared <strong>Locking Lugs / Chamber Hood</strong>, smooth exterior barrel tube housing internal rifling, and protective forward <strong>Muzzle Crown</strong>.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-lock"></i> Why Locking Lugs Are Vital</span>
+                            At ignition (35,000 PSI), the barrel's <strong>Locking Lugs</strong> mate solidly into the slide's ejection-port recess—keeping the breech sealed until the bullet exits the muzzle and pressure drops safely.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-exchange-alt"></i> Contrast vs. Revolver Barrels</span>
+                            On a semi-automatic pistol, the single firing <strong>Chamber</strong> is machined integrally into the rear of the barrel itself, whereas on a revolver the chambers reside separately inside the rotating cylinder.
+                        </div>
+                    </div>
                 </figcaption>
             </figure>
 
@@ -310,6 +365,29 @@ const LESSONS_DATA = [
                     <li><strong>Forward Stroke — FEEDING &amp; CHAMBERING:</strong> Driven forward by the compressed recoil spring, strips and feeds the top cartridge from the magazine up the feed ramp into the barrel chamber, locking into battery.</li>
                 </ol>
             </div>
+
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les02_slide_cycling_functions.jpg" alt="High-speed indoor range close-up capturing a 9mm semi-automatic pistol slide reciprocating rearward mid-cycle as an empty brass case ejects into the air and the next cartridge rises to feed" loading="lazy">
+                </div>
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-sync"></i> CYCLE MECHANICS 2.3</span>
+                        <span class="armed-scenario-title">The 3 Sequential Functions of a Reciprocating Semi-Automatic Slide</span>
+                    </div>
+                    <p class="armed-scenario-desc"><strong>High-Speed Cycle Capture:</strong> Frozen milliseconds after discharge on an indoor firing line, the steel slide travels briskly to its rear stop—spinning the empty spent brass casing clear of the ejection port while resetting the internal striker and exposing the next live 9mm round atop the magazine.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-backward"></i> Rearward Travel (Functions 1 &amp; 2)</span>
+                            <strong>(1) Extracts &amp; Ejects</strong> the fired case via the extractor claw and ejector; <strong>(2) Cocks</strong> the external hammer or resets/cocks the internal firing pin / striker.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-forward"></i> Forward Return Stroke (Function 3)</span>
+                            <strong>(3) Feeds &amp; Chambers</strong> the top cartridge from the magazine into battery under full recoil-spring force—never 'ride' or slow the slide forward with your hand when racking!
+                        </div>
+                    </div>
+                </figcaption>
+            </figure>
         `,
         scenarioSimulation: {
             title: "Tactical Scenario: Racking the Slide While Riding It Forward",
@@ -332,7 +410,7 @@ const LESSONS_DATA = [
                     feedback: "INCORRECT. Semi-automatic barrels feature both an integral chamber and locking lugs that lock into the slide."
                 }
             ],
-            illustration: "assets/slide_26_semiauto_parts3.jpg"
+            illustration: null
         },
         checkOnLearning: [
             {
@@ -426,6 +504,29 @@ const LESSONS_DATA = [
                 <li><strong>3. DOUBLE-ACTION-ONLY (DAO):</strong> <strong>Every pull of the trigger both cocks and releases the hammer</strong> with a consistent long trigger stroke, and the firearm <strong>CANNOT be fired in Single-Action mode</strong> (hammer spur is bobbed/internal or un-cockable). Many security agencies favor DAO or consistent striker systems so every shot feels identical under stress.</li>
             </ul>
 
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les03_revolver_vs_semiauto_actions.jpg" alt="Dark armorer bench comparison of a stainless-steel 4-inch Double-Action .38 Special revolver beside a black 9mm semi-automatic pistol and detached box magazine" loading="lazy">
+                </div>
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-balance-scale"></i> PLATFORM COMPARISON 3.1</span>
+                        <span class="armed-scenario-title">Duty Handgun Platforms — Revolving-Cylinder Revolver vs. Magazine-Fed Semi-Auto</span>
+                    </div>
+                    <p class="armed-scenario-desc"><strong>Side-by-Side Comparison:</strong> Resting unloaded on a gunsmith bench, a stainless 4-inch Double-Action duty revolver (left) contrasts directly against a polymer-framed 9mm semi-automatic service pistol with detached box magazine (right).</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-hammer"></i> SA vs. DA vs. DAO Trigger Mechanics</span>
+                            <strong>Single-Action (SA):</strong> Releases an already-cocked hammer (1 job). <strong>Double-Action (DA):</strong> Both cocks AND releases the hammer (2 jobs). <strong>DAO:</strong> Cocks &amp; releases on every shot and cannot fire in SA.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-certificate"></i> IDFPR Qualification Endorsement</span>
+                            Under <strong>68 Ill. Adm. Code 1240.510</strong>, armed officers must understand the exact action type and safe manual of arms for every handgun category authorized on their agency Tan Card.
+                        </div>
+                    </div>
+                </figcaption>
+            </figure>
+
             <h3 id="sec3-2">2. Revolver Components</h3>
             <p>Every revolver is organized into three major component groups—<strong>Frame</strong>, <strong>Barrel</strong>, and <strong>Action</strong>—plus its revolving <strong>Cylinder</strong>:</p>
             <ul>
@@ -438,35 +539,28 @@ const LESSONS_DATA = [
                 <li><strong>Front Sight &amp; Rear Sight:</strong> Iron aiming references mounted atop the barrel muzzle and topstrap of the frame.</li>
             </ul>
 
-            <div class="armed-slide-grid">
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_18_revolver_parts1.jpg" alt="Revolver Major Groups: Barrel, Frame, Action">
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les03_revolver_anatomy_controls.jpg" alt="Macro studio photograph of a stainless-steel 6-shot Double-Action duty revolver with its cylinder swung open showing all six empty chambers, ejector rod, cylinder release latch, hammer spur, sights, frame, and grip" loading="lazy">
+                </div>
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-cogs"></i> ARMORER REFERENCE 3.2</span>
+                        <span class="armed-scenario-title">Revolver Major Groups &amp; Operating Controls (Cylinder Swung Open)</span>
                     </div>
-                    <figcaption>
-                        <strong>Revolver Components (Part 1) &bull; Major Groups</strong>
-                        Barrel, Frame, and internal Action contained within the frame.
-                    </figcaption>
-                </figure>
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_19_revolver_parts2.jpg" alt="Revolver Sight and Grip Components">
+                    <p class="armed-scenario-desc"><strong>Complete Revolver Anatomy:</strong> With its 6-chamber steel <strong>Cylinder</strong> swung open on the crane, this stainless Double-Action revolver clearly exposes its structural <strong>Frame</strong> (housing the internal <strong>Action</strong>), fixed pinned <strong>Barrel</strong>, iron sights, and rubber <strong>Grip Panels</strong>.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-sync-alt"></i> Cylinder Release Latch &amp; Ejector Rod</span>
+                            Actuating the left-side <strong>Cylinder Release Latch</strong> unlocks the cylinder to swing out; pressing the front <strong>Ejector Rod</strong> rearward pushes the extractor star to clear all six chambers simultaneously.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-exclamation-triangle"></i> Defensive Trigger Safety Rule</span>
+                            Never manually thumb-cock the <strong>Hammer Spur</strong> into hair-trigger Single-Action mode while holding a suspect at gunpoint—always utilize the deliberate, smooth Double-Action stroke in defensive encounters.
+                        </div>
                     </div>
-                    <figcaption>
-                        <strong>Revolver Components (Part 2) &bull; Sights &amp; Grip Frame</strong>
-                        Front sight, rear sight, trigger guard, front strap, backstrap, and grip panels.
-                    </figcaption>
-                </figure>
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_20_revolver_parts3.jpg" alt="Revolver Operating Controls">
-                    </div>
-                    <figcaption>
-                        <strong>Revolver Components (Part 3) &bull; Operating Controls</strong>
-                        Cylinder, ejector rod, cylinder release latch, hammer, hammer spur, and trigger.
-                    </figcaption>
-                </figure>
-            </div>
+                </figcaption>
+            </figure>
 
             <h3 id="sec3-3">3. Parts of a Revolver Barrel &amp; Rifling</h3>
             <p>Notice an important mechanical distinction on a revolver: <strong>on a revolver, the firing chambers are bored into the revolving cylinder rather than integrally into the rear of the barrel</strong>. As the bullet exits the cylinder chamber, it jumps the tiny cylinder gap into the forcing cone of the barrel, travels down the rifled bore, and exits the <strong>muzzle</strong>.</p>
@@ -475,26 +569,28 @@ const LESSONS_DATA = [
                 <p><strong>Rifling</strong> consists of <strong>spiraling raised ridges (LANDS) and recessed channels (GROOVES)</strong> machined inside the barrel bore. As expanding gas drives the bullet through the bore, the lands engrave into the bullet jacket and impart rapid gyroscopic <strong>spin</strong>—just like a tightly thrown football spiral—stabilizing the bullet nose-forward in flight for accuracy. (In forensic ballistics, pistol caliber diameter is measured across opposing lands, and rifling striations leave unique microscopic markings on every fired bullet.)</p>
             </div>
 
-            <div class="armed-slide-grid">
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_21_revolver_barrel.jpg" alt="Parts of a Revolver Barrel">
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les03_barrel_rifling_lands_grooves.jpg" alt="Macro gunsmith bore-light inspection of a steel handgun barrel muzzle crown revealing mirror-bright spiraling raised lands and recessed grooves beside an engraved copper-jacketed projectile" loading="lazy">
+                </div>
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-bullseye"></i> INTERNAL BALLISTICS 3.3</span>
+                        <span class="armed-scenario-title">Barrel Rifling Physics — Spiraling Raised Lands &amp; Recessed Grooves</span>
                     </div>
-                    <figcaption>
-                        <strong>Revolver Barrel &amp; Cylinder Alignment</strong>
-                        Cylinder chamber, barrel bore with rifling, front sight, and muzzle.
-                    </figcaption>
-                </figure>
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_22_rifling.jpg" alt="Barrel Rifling Lands and Grooves">
+                    <p class="armed-scenario-desc"><strong>Bore-Light Inspection:</strong> Warm fiber-optic light shone from the breech end illuminates the precision-machined interior of an unloaded steel barrel—revealing twisting <strong>raised Lands</strong> and <strong>cut Grooves</strong> alongside a copper-jacketed hollow-point projectile bearing matching rifling striations.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-atom"></i> Gyroscopic Spin Stabilization</span>
+                            As expanding gas drives the bullet down the bore, the raised <strong>Lands</strong> bite into the copper jacket and impart rapid gyroscopic spin—preventing end-over-end tumbling ('keyholing') in flight.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-ruler"></i> Caliber Measurement &amp; Crown Care</span>
+                            Bore caliber is measured across opposing raised lands, and the recessed <strong>Muzzle Crown</strong> is the last steel surface touching the bullet—protect it from drops or steel cleaning-rod gouges.
+                        </div>
                     </div>
-                    <figcaption>
-                        <strong>Internal Ballistics &bull; Barrel Rifling</strong>
-                        Spiraling raised Lands and cut Grooves engrave the bullet to impart stabilizing spin through the bore.
-                    </figcaption>
-                </figure>
-            </div>
+                </figcaption>
+            </figure>
         `,
         scenarioSimulation: {
             title: "Tactical Scenario: Inspecting an Agency-Issued Duty Revolver",
@@ -517,7 +613,7 @@ const LESSONS_DATA = [
                     feedback: "INCORRECT. Firing more than one round per single function of the trigger defines an illegal/regulated machine gun, not a DAO handgun."
                 }
             ],
-            illustration: "assets/slide_20_revolver_parts3.jpg"
+            illustration: null
         },
         checkOnLearning: [
             {
@@ -619,26 +715,28 @@ const LESSONS_DATA = [
                 <li><strong>Heel-to-Heel Contact:</strong> Rotate your support wrist slightly forward (camming the wrist) and bring the <strong>heel (meat) of the support hand firmly into the exposed grip panel against the heel of the shooting hand</strong>. Friction between palm skin and textured grip panels dramatically improves recoil control.</li>
             </ul>
 
-            <div class="armed-slide-grid">
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_09_grip_part1.jpg" alt="Assuming a Two-Handed Grip Step 1">
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les04_two_handed_master_grip.jpg" alt="Close-up indoor range view of an armed security officer's hands forming a high-tang 360-degree two-handed pistol grip with heel-to-heel palm contact and zero open grip gap" loading="lazy">
+                </div>
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-hand-rock"></i> GRIP BIOMECHANICS 4.1</span>
+                        <span class="armed-scenario-title">Building the 360-Degree Two-Handed Master Grip (Shooting + Support Hand)</span>
                     </div>
-                    <figcaption>
-                        <strong>Step 1 &bull; Shooting-Hand Master Grip</strong>
-                        Web ("V") high on the backstrap; grip with base of thumb and lower three fingers; trigger finger indexed along frame.
-                    </figcaption>
-                </figure>
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_10_grip_part2.jpg" alt="Assuming a Two-Handed Grip Step 2">
+                    <p class="armed-scenario-desc"><strong>Firing-Line Demonstration:</strong> Viewed from the support side, the officer's shooting-hand web ('V') sits as high as possible beneath the beavertail tang while the support hand wraps its four fingers tightly under the trigger guard and locks the meaty heel of the support palm flush into the exposed grip panel.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-compress-arrows-alt"></i> Shooting Hand vs. Support Hand Roles</span>
+                            <strong>Shooting Hand:</strong> High on backstrap, straight front-to-back pressure with lower three fingers, leaving the index finger free to press smoothly. <strong>Support Hand:</strong> Cammed slightly forward for firm 360-degree friction contact.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-chart-line"></i> Eliminating Muzzle Flip</span>
+                            Sealing every square millimeter of open grip texture below the slide lowers the bore axis relative to your wrists so the sights snap straight back onto target after recoil.
+                        </div>
                     </div>
-                    <figcaption>
-                        <strong>Step 2 &bull; Support-Hand Integration</strong>
-                        Wrap support-hand fingers over shooting-hand fingers and press heel of support hand firmly against heel of shooting hand.
-                    </figcaption>
-                </figure>
-            </div>
+                </figcaption>
+            </figure>
 
             <h3 id="sec4-3">3. Thumb Position — The Two-Handed Grip</h3>
             <p>Because revolvers and semi-automatic pistols vent gas and cycle moving steel differently, thumb placement MUST match the platform:</p>
@@ -650,13 +748,26 @@ const LESSONS_DATA = [
                 </ul>
             </div>
 
-            <figure class="armed-slide-figure">
-                <div class="armed-slide-img-wrap">
-                    <img src="assets/slide_11_thumb_position.jpg" alt="Thumb Position Two-Handed Grip Revolver vs Semi-Automatic">
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les04_revolver_vs_semiauto_thumbs.jpg" alt="Side-by-side dark studio comparison of Revolver thumb placement tucked safely behind the cylinder latch (left) versus Semi-Automatic thumbs-forward placement along the polymer frame beneath the slide (right)" loading="lazy">
                 </div>
-                <figcaption>
-                    <strong>Academy Technical Reference &bull; Revolver vs. Semi-Automatic Thumb Position</strong>
-                    Left: Revolver (support-hand thumb lies atop shooting-hand thumb). Right: Semi-Automatic (support-hand thumb rests under shooting-hand thumb).
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-thumbs-up"></i> CRITICAL SAFETY 4.2</span>
+                        <span class="armed-scenario-title">Platform-Specific Thumb Position — Revolver vs. Semi-Automatic Pistol</span>
+                    </div>
+                    <p class="armed-scenario-desc"><strong>Side-by-Side Platform Comparison:</strong> Because revolvers vent lateral gas at the cylinder face while semi-automatics cycle a steel slide rearward, your support-hand thumb MUST adapt immediately when switching platforms.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-fire"></i> Left Panel — Revolver Thumb Rule</span>
+                            On a <strong>Revolver</strong>, curl the <strong>support-hand thumb ATOP / behind the shooting-hand thumb</strong> well behind the cylinder—NEVER extend thumbs forward beside the barrel-cylinder gap where superheated high-pressure gas blasts sideways!
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-arrows-alt-h"></i> Right Panel — Semi-Auto Thumb Rule</span>
+                            On a <strong>Semi-Automatic</strong>, place the <strong>support-hand thumb UNDER the shooting-hand thumb</strong> pointing forward along the frame below the slide—NEVER cross thumbs behind the rear of the reciprocating slide ('slide bite').
+                        </div>
+                    </div>
                 </figcaption>
             </figure>
 
@@ -669,13 +780,26 @@ const LESSONS_DATA = [
                 <li><strong>Upper Body Alignment:</strong> Upper and lower body balanced, with the <strong>upper body facing the target and leaning aggressively forward at the waist</strong> ("nose over toes").</li>
             </ul>
 
-            <figure class="armed-slide-figure">
-                <div class="armed-slide-img-wrap">
-                    <img src="assets/slide_12_tactical_stance.jpg" alt="Tactical Shooting Stance Diagram">
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les04_athletic_tactical_stance.jpg" alt="Full-body indoor range view of a uniformed armed security officer in an athletic tactical shooting stance with shoulder-width feet, flexed knees, weight on balls of feet, and aggressive forward waist lean" loading="lazy">
                 </div>
-                <figcaption>
-                    <strong>Academy Technical Reference &bull; Proper Shooting Stance</strong>
-                    Feet shoulder-width apart, knees slightly bent, weight on the balls of the feet, upper body facing target and leaning aggressively forward at the waist.
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-running"></i> SHOOTING PLATFORM 4.3</span>
+                        <span class="armed-scenario-title">The Athletic Tactical Stance — Balanced, Mobile &amp; 'Nose Over Toes'</span>
+                    </div>
+                    <p class="armed-scenario-desc"><strong>Full-Body Alignment:</strong> Positioned on an indoor qualification lane, a uniformed armed officer builds a rock-solid recoil chassis from the ground up: feet shoulder-width apart, knees unlocked as shock absorbers, hips squared, and torso leaning aggressively forward from the waist.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-weight-hanging"></i> Forward Weight on Balls of Feet</span>
+                            Keep 60–65% of body weight forward on the <strong>balls of your feet</strong> ('nose over toes'). Leaning backward on locked knees and heels guarantees recoil or physical contact will knock you off balance.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-directions"></i> 360-Degree Tactical Mobility</span>
+                            An athletic boxer/martial-arts base lets you absorb rapid strings of fire cleanly AND pivot or move laterally behind cover in any direction without crossing your feet.
+                        </div>
+                    </div>
                 </figcaption>
             </figure>
         `,
@@ -700,7 +824,7 @@ const LESSONS_DATA = [
                     feedback: "INCORRECT. Both improper thumb placement and leaning backward on your heels compromise safety and recoil control."
                 }
             ],
-            illustration: "assets/slide_11_thumb_position.jpg"
+            illustration: null
         },
         checkOnLearning: [
             {
@@ -799,13 +923,26 @@ const LESSONS_DATA = [
                 <p style="margin-top:8px;margin-bottom:0;"><em>Clearing a Revolver:</em> Point in a safe direction, finger off trigger, actuate the cylinder release latch, swing the cylinder out, tilt muzzle slightly upward/safe while pressing the ejector rod to dump all cartridges, and visually count every empty chamber in the cylinder.</p>
             </div>
 
-            <figure class="armed-slide-figure">
-                <div class="armed-slide-img-wrap">
-                    <img src="assets/slide_30_clearing_pistol.jpg" alt="3-Step Sequence for Clearing a Semi-Automatic Pistol">
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les05_clearing_pistol_sequence.jpg" alt="Indoor range bench close-up showing a 9mm semi-automatic pistol pointed downrange with its magazine already removed on the mat, slide locked open, and a penlight illuminating the verified empty chamber" loading="lazy">
                 </div>
-                <figcaption>
-                    <strong>Academy Technical Reference &bull; Clearing a Semi-Automatic Pistol</strong>
-                    Left: (1) Remove Magazine first. Center: (2) Rack slide to extract chambered round. Right: (3) Visually ensure chamber is clear.
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-check-circle"></i> CLEARING SEQUENCE 5.1</span>
+                        <span class="armed-scenario-title">Mandatory 3-Step Pistol Clearing — Magazine Out FIRST, Slide Locked SECOND, Verify THIRD</span>
+                    </div>
+                    <p class="armed-scenario-desc"><strong>Bench Verification:</strong> Pointed safely downrange with finger indexed along the frame, the officer has <strong>removed the box magazine FIRST</strong> (resting visibly on the mat), locked the slide open to the rear to extract any chambered round, and illuminates the empty steel chamber and magwell.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-exclamation-triangle"></i> Why Sequence Order Is Life-or-Death</span>
+                            If you rack the slide FIRST while a loaded magazine is still seated—and THEN drop the magazine—you just fed a <strong>live cartridge into the chamber</strong> of a pistol you mistakenly think is unloaded!
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-eye"></i> Visual AND Physical Inspection</span>
+                            Never rely on memory or a quick glance: look directly into the barrel chamber AND down the magazine well, and confirm physically with your finger whenever lighting is dim.
+                        </div>
+                    </div>
                 </figcaption>
             </figure>
 
@@ -827,26 +964,28 @@ const LESSONS_DATA = [
                 <li><strong>EMERGENCY RELOAD (Speed / Combat Reload):</strong> Executed immediately when your pistol runs dry (slide locked back) or ammunition is critically depleted under active threat—<strong>dropping the empty (or partially empty) magazine straight to the ground WITHOUT retaining it</strong>, inserting a fresh full magazine inside your Workspace, and releasing/racking the slide forward to return fire immediately.</li>
             </ul>
 
-            <div class="armed-slide-grid">
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_32_workspace_reload.jpg" alt="Loading and Reloading from the Workspace">
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les05_high_workspace_reload.jpg" alt="Uniformed armed security officer on an indoor range performing a high-workspace magazine reload at chin/upper-chest height while keeping eyes oriented downrange" loading="lazy">
+                </div>
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-sync-alt"></i> WORKSPACE MANIPULATION 5.2</span>
+                        <span class="armed-scenario-title">High-Workspace Loading &amp; Reloading — Eyes Up on the Threat Environment</span>
                     </div>
-                    <figcaption>
-                        <strong>Academy Technical Reference &bull; Loading &amp; Reloading in the Workspace</strong>
-                        Keep the pistol up in your upper-chest Workspace so peripheral vision guides the magazine while eyes stay toward the threat.
-                    </figcaption>
-                </figure>
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_34_disassembly_cleaning.jpg" alt="Pistol Disassembly and Cleaning">
+                    <p class="armed-scenario-desc"><strong>Tactical Ergonomics:</strong> Rather than dropping the pistol to waist height and staring down at the floor, the officer brings the slide-locked-open 9mm pistol 12 inches in front of his chin inside his <strong>High Workspace</strong>, guiding a fresh magazine smoothly into the angled grip well.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-bolt"></i> Emergency vs. Tactical Reload</span>
+                            <strong>Emergency Reload:</strong> Slide locked open on empty—drop empty mag straight to the deck without retaining it and reload fast. <strong>Tactical Reload:</strong> Behind cover during a lull—swap in a full mag and <strong>retain</strong> the partial mag.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-eye"></i> Peripheral Awareness Advantage</span>
+                            Working at chin/upper-chest level keeps downrange threats inside your field of view, preserves upright posture and balance, and aligns forearm angles naturally with the magazine well.
+                        </div>
                     </div>
-                    <figcaption>
-                        <strong>Academy Technical Reference &bull; Safe Pistol Disassembly &amp; Cleaning</strong>
-                        Ensure pistol is 100% clear with zero live ammo in the room before following the manufacturer's disassembly procedure.
-                    </figcaption>
-                </figure>
-            </div>
+                </figcaption>
+            </figure>
 
             <h3 id="sec5-4">4. Pistol Disassembly &amp; Cleaning</h3>
             <p>Sweat, lint, rain, carbon fouling, and unburned powder accumulate inside a duty firearm every week, even if unfired. Before cleaning:</p>
@@ -855,6 +994,29 @@ const LESSONS_DATA = [
                 <li><strong>Manufacturer Field-Strip Only:</strong> Follow the exact field-strip procedure in the owner's manual for your specific firearm (slide, barrel, recoil spring assembly, frame). Never detail-strip internal sear/trigger pins unless certified as an armorer.</li>
                 <li><strong>Solvent &amp; Light Lubrication:</strong> Scrub bore and breechface from chamber-to-muzzle where possible, wipe dry, apply only light drops of firearm oil to frame/slide rails and barrel hood friction points (excess oil attracts grit and can contaminate primers!), reassemble, and function-check unloaded.</li>
             </ul>
+
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les05_field_strip_disassembly_cleaning.jpg" alt="Armorer maintenance mat with zero live ammunition showing a field-stripped 9mm pistol separated into frame, slide, barrel, and recoil spring beside a bore brush and patches as gloved hands clean the feed ramp" loading="lazy">
+                </div>
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-tools"></i> MAINTENANCE PROTOCOL 5.3</span>
+                        <span class="armed-scenario-title">Sterile-Bench Field-Stripping, Inspection &amp; Light Lubrication</span>
+                    </div>
+                    <p class="armed-scenario-desc"><strong>Preventative Care:</strong> On a clean armorer mat completely free of live ammunition, a field-stripped 9mm duty pistol is separated into its four user-serviceable assemblies—<strong>Frame, Slide, Barrel, and Captive Recoil Spring</strong>—while gloved hands remove carbon fouling from the barrel feed ramp.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-ban"></i> Zero-Ammo Disassembly Mandate</span>
+                            Many striker-fired pistols require pressing the trigger during takedown—making it mandatory to remove all live ammo from the room and triple-check an empty chamber BEFORE touching the takedown lever.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-tint-slash"></i> Sparing Oil Application</span>
+                            Apply tiny pin-drops of firearm lubricant strictly to metal-on-metal slide rails and barrel locking surfaces; keep oil completely out of the striker channel and away from duty ammunition primers.
+                        </div>
+                    </div>
+                </figcaption>
+            </figure>
         `,
         scenarioSimulation: {
             title: "Tactical Scenario: Slide Locks Open Mid-Engagement vs. Lull Behind Cover",
@@ -877,7 +1039,7 @@ const LESSONS_DATA = [
                     feedback: "INCORRECT. Never discard or abandon a duty firearm."
                 }
             ],
-            illustration: "assets/slide_32_workspace_reload.jpg"
+            illustration: null
         },
         checkOnLearning: [
             {
@@ -978,26 +1140,28 @@ const LESSONS_DATA = [
                 <li><strong>CENTERFIRE CARTRIDGE (e.g., 9mm Luger, .38 Special, .40 S&amp;W, .45 ACP):</strong> Priming compound is housed inside a separate replaceable <strong>metal cup (primer) seated in the dead center of the thick case head</strong>. Centerfire cartridges are the mandatory standard for defensive and security duty firearms.</li>
             </ul>
 
-            <div class="armed-slide-grid">
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_40_cartridge_components.jpg" alt="4 Components of a Cartridge">
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les06_cartridge_cutaway_rimfire_centerfire.jpg" alt="Macro studio cutaway of a 9mm Luger cartridge exposing bullet, smokeless powder granules, brass case, and primer cup alongside upright .22 LR rimfire and 9mm center-fire case heads" loading="lazy">
+                </div>
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-microscope"></i> AMMUNITION ANATOMY 6.1</span>
+                        <span class="armed-scenario-title">The 4 Metallic Cartridge Components &amp; Rimfire vs. Center-Fire Primers</span>
                     </div>
-                    <figcaption>
-                        <strong>Cartridge Anatomy &bull; The 4 Components</strong>
-                        Bullet (projectile), Powder Charge, Case, and Primer containing priming compound.
-                    </figcaption>
-                </figure>
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_41_rimfire_centerfire.jpg" alt="Rimfire vs Centerfire Cartridges">
+                    <p class="armed-scenario-desc"><strong>Cutaway Cross-Section:</strong> A precision-sectioned 9mm Luger cartridge reveals all four components in exact alignment—copper-jacketed <strong>Bullet</strong> (left), granular smokeless <strong>Powder Charge</strong> (center), machined brass <strong>Case</strong>, and rear <strong>Primer</strong> cup/anvil—paired above with a smooth <code>.22 LR</code> <strong>Rimfire</strong> head versus a central-cup <code>9mm</code> <strong>Center-Fire</strong> head.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-layer-group"></i> Cartridge vs. Bullet Terminology</span>
+                            Never call an entire loaded round a 'bullet' on a police report—the <strong>Bullet</strong> is strictly the forward projectile, whereas the complete 4-part unit is a <strong>Cartridge (Round)</strong>.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-dot-circle"></i> Why Security Duty Uses Center-Fire</span>
+                            <strong>Center-Fire</strong> cartridges house priming compound inside a thick, sealed central metal cup shielded from rim dents and moisture—delivering far superior ignition reliability over thin-rimmed <strong>Rimfire</strong> ammo.
+                        </div>
                     </div>
-                    <figcaption>
-                        <strong>Ignition Systems &bull; Rimfire vs. Centerfire</strong>
-                        Rimfire places priming compound inside the case rim; Centerfire seats a dedicated metal primer cup in the center of the case head.
-                    </figcaption>
-                </figure>
-            </div>
+                </figcaption>
+            </figure>
 
             <h3 id="sec6-2">2. Cartridge Firing Sequence</h3>
             <p>From the instant a round sits in battery to the audible gunshot report, six physical steps occur in milliseconds:</p>
@@ -1010,13 +1174,26 @@ const LESSONS_DATA = [
                 <li><strong>Step 6:</strong> The <strong>bullet exits the muzzle</strong>, and escaping uncorked superheated high-pressure gas creates muzzle flash and the sonic pressure wave (<strong>"BANG"</strong>).</li>
             </ol>
 
-            <figure class="armed-slide-figure">
-                <div class="armed-slide-img-wrap">
-                    <img src="assets/slide_42_firing_sequence.jpg" alt="6-Step Cartridge Firing Sequence">
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les06_firing_sequence_ballistics.jpg" alt="High-speed indoor range side-profile macro photograph capturing a copper-jacketed 9mm projectile exiting the pistol muzzle propelled by incandescent expanding propellant gases" loading="lazy">
                 </div>
-                <figcaption>
-                    <strong>Academy Technical Reference &bull; 6-Step Cartridge Firing Sequence</strong>
-                    Chambered cartridge &rarr; Firing pin strikes primer &rarr; Flame ignites powder &rarr; Gas pressure builds &rarr; Bullet driven through bore &rarr; Bullet exits muzzle ("Bang").
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-fire-alt"></i> INTERNAL BALLISTICS 6.2</span>
+                        <span class="armed-scenario-title">The 6-Step Cartridge Firing Sequence — From Primer Strike to Supersonic Muzzle Exit</span>
+                    </div>
+                    <p class="armed-scenario-desc"><strong>Millisecond Ballistics:</strong> Captured via high-speed photography at the instant of muzzle exit, rapid deflagration (controlled burning) of the smokeless powder charge inside the sealed brass case generates ~35,000 PSI of expanding gas, driving the spin-stabilized copper projectile downrange followed by incandescent muzzle flash and the sonic report.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-list-ol"></i> Steps 1 to 3 — Chemical Ignition</span>
+                            <strong>(1)</strong> Round seated in chamber &rarr; <strong>(2)</strong> Firing pin crushes primer cup/compound &rarr; <strong>(3)</strong> Primer flame shoots through the flash hole to ignite the main smokeless powder charge.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-rocket"></i> Steps 4 to 6 — Gas Propulsion</span>
+                            <strong>(4)</strong> Burning powder builds high-pressure gas &rarr; <strong>(5)</strong> Gas unseats and accelerates bullet through rifled bore &rarr; <strong>(6)</strong> Bullet exits muzzle with flash and report ('BANG').
+                        </div>
+                    </div>
                 </figcaption>
             </figure>
 
@@ -1034,26 +1211,28 @@ const LESSONS_DATA = [
                 <p>Cartridges marked <strong><code>+P</code></strong> or <strong><code>+P+</code></strong> on the casehead and box are loaded to <strong>higher-than-standard SAAMI internal chamber pressure</strong> (<code>+P+</code> exceeds even SAAMI <code>+P</code> specs). Because <code>+P</code> and <code>+P+</code> cartridges have the <strong>exact same external dimensions</strong> as standard-pressure cartridges, they WILL physically chamber in pistols not rated for them—risking catastrophic frame/barrel failure and shooter injury. <strong>Use +P or +P+ ammunition ONLY in firearms explicitly certified for it by the firearm manufacturer!</strong></p>
             </div>
 
-            <div class="armed-slide-grid">
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_43_cartridge_designation.jpg" alt="Cartridge Designation Locations">
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les06_caliber_designation_plus_p.jpg" alt="Armorer bench macro photograph showing 9x19 stamped on a pistol barrel hood alongside upright 9mm LUGER and 9mm LUGER +P cartridge headstamps and a factory 9mm LUGER ammunition carton" loading="lazy">
+                </div>
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-search-plus"></i> CALIBER VERIFICATION 6.3</span>
+                        <span class="armed-scenario-title">3-Point Caliber Matching (Barrel, Casehead &amp; Box) &amp; +P / +P+ Pressure Limits</span>
                     </div>
-                    <figcaption>
-                        <strong>Cartridge Identification &bull; 3 Verification Points</strong>
-                        Always match the designation stamped on the Pistol, the Cartridge Casehead, and the Factory Ammunition Box.
-                    </figcaption>
-                </figure>
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_44_plus_p_cartridges.jpg" alt="+P and +P+ Overpressure Cartridges">
+                    <p class="armed-scenario-desc"><strong>Pre-Shift Ammunition Audit:</strong> Before loading magazines, verify exact agreement across all three markings shown here: <code>9x19</code> roll-marked on the steel pistol barrel hood, <code>9mm LUGER</code> stamped on the brass cartridge headstamp, and the original factory ammunition box.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-random"></i> Equivalent Names vs. Dangerous Mismatches</span>
+                            <code>9mm Luger = 9mm Parabellum = 9x19mm</code> (identical). Never confuse them with <code>.380 Auto (9x17mm)</code> or <code>9mm Makarov (9x18mm)</code>, which can cause dangerous chamber failures!
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-tachometer-alt"></i> +P and +P+ Overpressure Rule</span>
+                            <code>+P</code> and <code>+P+</code> rounds share identical external dimensions and WILL chamber in any 9mm pistol, but generate higher peak pressures—fire them <strong>ONLY</strong> if certified by your pistol's manufacturer.
+                        </div>
                     </div>
-                    <figcaption>
-                        <strong>Overpressure Ammunition &bull; +P and +P+</strong>
-                        Same external dimensions as standard cartridges, loaded to higher internal pressure—use ONLY in manufacturer-certified firearms.
-                    </figcaption>
-                </figure>
-            </div>
+                </figcaption>
+            </figure>
 
             <p><strong>Ammunition Storage Rules:</strong> (1) Store in a <strong>cool, dry place</strong>; (2) Keep in the <strong>original factory box</strong> so caliber, bullet weight, and lot number remain clearly identifiable; (3) Lock away from <strong>children and unauthorized persons</strong>; and (4) <strong>NEVER expose ammunition to water, cleaning solvents, or petroleum/penetrating oils</strong>, which seep into primers/powder and cause misfires, hangfires, or squib loads.</p>
         `,
@@ -1078,7 +1257,7 @@ const LESSONS_DATA = [
                     feedback: "INCORRECT. Solvents and petroleum oils penetrate primer seals, causing dead primers (misfires) or incomplete ignition (squib loads)."
                 }
             ],
-            illustration: "assets/slide_44_plus_p_cartridges.jpg"
+            illustration: null
         },
         checkOnLearning: [
             {
@@ -1289,13 +1468,26 @@ const LESSONS_DATA = [
                 <li><strong>3. DOUBLE FEED:</strong> Occurs when the slide attempts to strip and feed a new live cartridge from the magazine into a <strong>chamber that is ALREADY occupied</strong> by an unextracted case or round—wedging the slide partially open under spring tension.</li>
             </ul>
 
-            <figure class="armed-slide-figure">
-                <div class="armed-slide-img-wrap">
-                    <img src="assets/slide_58_double_feed.jpg" alt="Double Feed Malfunction Diagram">
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les07_double_feed_malfunction.jpg" alt="Macro close-up into the jammed ejection port of a 9mm semi-automatic pistol showing a brass case still occupying the barrel chamber while a second live copper-jacketed round from the magazine wedges nose-up behind it" loading="lazy">
                 </div>
-                <figcaption>
-                    <strong>Mechanical Malfunction &bull; Double Feed</strong>
-                    A live cartridge from the magazine jams up against an already-occupied chamber, locking the action until cleared.
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-exclamation-circle"></i> MECHANICAL STOPPAGE 7.4</span>
+                        <span class="armed-scenario-title">Double Feed Diagnosis &amp; Remediation — Live Cartridge Jammed Behind an Occupied Chamber</span>
+                    </div>
+                    <p class="armed-scenario-desc"><strong>Ejection-Port Inspection:</strong> Looking directly into the locked-up breech of a 9mm duty pistol, an unextracted brass case still occupies the barrel chamber while the forward-moving slide has stripped a second live copper-nosed round from the magazine and wedged it tightly against the rear of the blocked chamber.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-times-circle"></i> Why 'Tap, Rack' Cannot Fix a Double Feed</span>
+                            Because the chamber is already physically plugged and spring pressure pins the magazine follower, slapping and racking the slide merely rams the second live round harder into the occupied chamber.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-redo-alt"></i> Mandatory Double-Feed Clearing Sequence</span>
+                            <strong>(1)</strong> Lock slide open to relieve spring tension, <strong>(2)</strong> Depress mag release &amp; strip magazine out forcefully, <strong>(3)</strong> Rack slide multiple times to clear the chamber, and <strong>(4)</strong> Insert a fresh magazine and rack.
+                        </div>
+                    </div>
                 </figcaption>
             </figure>
 
@@ -1410,7 +1602,7 @@ const LESSONS_DATA = [
                 <div class="narration-body-text">
                     <p>When a right-handed student shoots their first 10-round target at Eagle Sports Range and sees every bullet hole clustered down in the bottom-left corner of the paper, their first reaction is almost always: <em>"Instructor Young, I think the sights on this pistol are bent!"</em> Then I pick up that exact same pistol, press five smooth rounds dead into the center X-ring, and hand it back with a smile.</p>
                     <p>Why did those rounds dive low-left? Because the human eye and brain hate recoil! Right before the gun goes bang, an untrained shooter shifts their eyes off the front sight out onto the distant paper target, holds their breath until they shake, and then slaps or jerks the trigger while clenching all four lower fingers in anticipation of the blast—dipping the muzzle downward and left at the exact millisecond of ignition.</p>
-                    <p>Every great marksman—from Olympic bullseye champions to SWAT instructors—performs the exact same <strong>Five Fundamentals</strong> on every shot: Aiming, Hold Control, Breath Control, Trigger Control, and Follow-Through. And if you remember one secret above all else on qualification day, make it Slide 73 of our curriculum: <strong>The TWO Most Important Shooting Fundamentals are AIMING (Sight Alignment &amp; Sight Picture) and TRIGGER CONTROL</strong>. Keep your eyeball locked razor-sharp on that front sight post and press the trigger straight rearward without disturbing the sights, and passing 35 out of 50 becomes effortless.</p>
+                    <p>Every great marksman—from Olympic bullseye champions to SWAT instructors—performs the exact same <strong>Five Fundamentals</strong> on every shot: Aiming, Hold Control, Breath Control, Trigger Control, and Follow-Through. And if you remember one secret above all else on qualification day, make it this core rule of our curriculum: <strong>The TWO Most Important Shooting Fundamentals are AIMING (Sight Alignment &amp; Sight Picture) and TRIGGER CONTROL</strong>. Keep your eyeball locked razor-sharp on that front sight post and press the trigger straight rearward without disturbing the sights, and passing 35 out of 50 becomes effortless.</p>
                 </div>
                 <div class="narration-footer-takeaway">
                     <strong><i class="fas fa-lightbulb" style="color:var(--brand-green);"></i> CRITICAL ON-THE-JOB MEMORY ANCHOR:</strong>
@@ -1438,44 +1630,51 @@ const LESSONS_DATA = [
                 </ul>
             </div>
 
-            <div class="armed-slide-grid">
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_64_sight_alignment.jpg" alt="Sight Alignment Equal Height Equal Light">
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les08_sight_alignment_front_focus.jpg" alt="Shooter's-eye first-person POV looking down 9mm pistol sights at an indoor silhouette target showing razor-sharp focus on the front sight blade aligned Equal Height, Equal Light inside a soft rear notch" loading="lazy">
+                </div>
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-eye"></i> MARKSMANSHIP FUNDAMENTAL 8.1</span>
+                        <span class="armed-scenario-title">Sight Alignment ('Equal Height, Equal Light'), Center-Hold Sight Picture &amp; Front Sight Focus</span>
                     </div>
-                    <figcaption>
-                        <strong>Aiming (Part 1) &bull; Sight Alignment</strong>
-                        "Equal Height, Equal Light" — front sight top flush with rear sight top and centered with equal light on both sides.
-                    </figcaption>
-                </figure>
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_65_sight_picture.jpg" alt="Sight Picture Six O'Clock Hold vs Center Hold">
+                    <p class="armed-scenario-desc"><strong>Shooter's-Eye Optical View:</strong> Captured exactly as your dominant eye must see iron sights on qualification day, the serrated black <strong>Front Sight Blade</strong> stands in razor-sharp focus—flush across the top of the rear notch (<strong>Equal Height</strong>) with identical daylight bars on each side (<strong>Equal Light</strong>)—centered on the B-27 chest scoring rings.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-crosshairs"></i> Single-Plane Human Eye Physics</span>
+                            Your eye lens physically cannot focus on three distances at once. Keep <strong>100% sharp visual focus on the Front Sight</strong>, allowing both the close rear sight and distant paper target to appear slightly soft.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-bullseye"></i> Center Hold vs. Six O'Clock Hold</span>
+                            Duty defensive shooting uses a <strong>Center Hold</strong> (aligned sights bisecting the center of the scoring zone) so point-of-aim matches point-of-impact across 5, 7, and 10 yards.
+                        </div>
                     </div>
-                    <figcaption>
-                        <strong>Aiming (Part 2) &bull; Sight Picture</strong>
-                        Placing aligned sights onto the target using either a Six O'Clock Hold or a Center Hold.
-                    </figcaption>
-                </figure>
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_66_sight_errors.jpg" alt="Errors in Sight Alignment and Sight Picture">
+                </figcaption>
+            </figure>
+
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les08_angular_sight_error_physics.jpg" alt="Firearms instructor and uniformed trainee at an indoor range bench comparing tight center X-ring target hits against wide angular edge misses while pointing to the unloaded pistol's front and rear sights" loading="lazy">
+                </div>
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-drafting-compass"></i> ANGULAR GEOMETRY 8.2</span>
+                        <span class="armed-scenario-title">Why Sight Alignment Is More Critical Than Sight Picture — Angular Error Multiplication</span>
                     </div>
-                    <figcaption>
-                        <strong>Aiming (Part 3) &bull; Sight Errors Comparison</strong>
-                        Sight Alignment errors produce severe angular misses downrange; Sight Alignment is MORE critical than Sight Picture.
-                    </figcaption>
-                </figure>
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_67_front_sight_focus.jpg" alt="Front Sight Focus Diagram">
+                    <p class="armed-scenario-desc"><strong>Diagnostic Target Review:</strong> At the stall bench with the pistol unloaded and locked open downrange, an instructor compares tight X-ring hits against wide peripheral flyers—demonstrating how letting the front sight drift inside the rear notch sends rounds completely off the silhouette at 10 yards.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-arrows-alt"></i> Parallel Sight-Picture Drift (Minor)</span>
+                            If your sights stay aligned ('Equal Height, Equal Light') while your whole hold drifts 1 inch off bullseye center, your bullet lands only <strong>1 parallel inch</strong> off center at any distance.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-angle-double-right"></i> Angular Sight-Alignment Error (Severe)</span>
+                            Even a 1/10-inch tilt of the front sight inside the rear notch creates an expanding cone angle that misses by <strong>6+ inches at 10 yards and over 15 inches at 25 yards</strong>!
+                        </div>
                     </div>
-                    <figcaption>
-                        <strong>Aiming (Part 4) &bull; Front Sight Focus</strong>
-                        Keep sharp visual focus on the Front Sight—leaving the target and rear sight slightly fuzzy.
-                    </figcaption>
-                </figure>
-            </div>
+                </figcaption>
+            </figure>
 
             <h3 id="sec8-2">2. Hold Control (Arc of Movement) &amp; Breath Control</h3>
             <ul>
@@ -1483,26 +1682,28 @@ const LESSONS_DATA = [
                 <li><strong>FUNDAMENTAL #3 — BREATH CONTROL:</strong> Rising and falling chest respiration moves your shoulders and extended sights vertically off target. Take a normal breath prior to each precision shot, exhale naturally to your <strong>Natural Respiratory Pause</strong> (the relaxed 2–4 second pause at the bottom of a normal exhale before oxygen hunger sets in), and break the shot cleanly during that pause. Never hold your breath for 12+ seconds—oxygen deprivation triggers muscle tremors and blurred vision!</li>
             </ul>
 
-            <div class="armed-slide-grid">
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_69_arc_of_movement.jpg" alt="Hold Control and Arc of Movement">
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les08_hold_and_breath_control.jpg" alt="Uniformed armed security officer on an indoor range locked into a calm, steady extended two-handed hold during the Natural Respiratory Pause to minimize their Arc of Movement" loading="lazy">
+                </div>
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-lungs"></i> HOLD &amp; BREATH CONTROL 8.3</span>
+                        <span class="armed-scenario-title">Managing Your Arc of Movement &amp; Firing at the Natural Respiratory Pause</span>
                     </div>
-                    <figcaption>
-                        <strong>Fundamental #2 &bull; Hold Control &amp; Arc of Movement</strong>
-                        Unavoidable sight wobble while extended on target; proper grip and practice shrink your Arc of Movement.
-                    </figcaption>
-                </figure>
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_70_breath_control.jpg" alt="Breath Control Natural Respiratory Pause">
+                    <p class="armed-scenario-desc"><strong>Firing-Line Composure:</strong> Extending into a locked-wrist two-handed hold downrange, the officer settles his shoulders at the calm bottom of a normal exhalation—accepting his tiny natural sight float inside the X-ring rather than yanking the trigger to 'ambush' the bullseye.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-wave-square"></i> Accepting &amp; Shrinking Arc of Movement</span>
+                            Every human shooter has an unavoidable sight wobble (<strong>Arc of Movement</strong>). Trust your steady grip pressure and press the trigger smoothly while the front sight floats inside the center ring.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-wind"></i> The Natural Respiratory Pause Window</span>
+                            Inhale normally, exhale naturally to the relaxed <strong>2–4 second Natural Respiratory Pause</strong>, and break the shot cleanly—never hold your breath past 8–10 seconds where oxygen drop causes tremors.
+                        </div>
                     </div>
-                    <figcaption>
-                        <strong>Fundamental #3 &bull; Breath Control</strong>
-                        Inhale, exhale naturally, and fire the shot smoothly during the calm Natural Respiratory Pause.
-                    </figcaption>
-                </figure>
-            </div>
+                </figcaption>
+            </figure>
 
             <h3 id="sec8-3">3. Trigger Control, Follow-Through &amp; Most Important Shooting Fundamentals</h3>
             <ul>
@@ -1545,7 +1746,7 @@ const LESSONS_DATA = [
                 </div>
                 <figcaption class="armed-scenario-body">
                     <div class="armed-scenario-header">
-                        <span class="armed-scenario-badge"><i class="fas fa-bullseye"></i> HOME TRAINING PROTOCOL 8.1</span>
+                        <span class="armed-scenario-badge"><i class="fas fa-bullseye"></i> HOME TRAINING PROTOCOL 8.4</span>
                         <span class="armed-scenario-title">Sterile-Room Dry-Fire Setup &amp; The Front-Sight Coin-Balance Trigger Drill</span>
                     </div>
                     <p class="armed-scenario-desc"><strong>At-Home Training Breakdown:</strong> Inside a dedicated basement corner with zero live ammunition in the room (only high-visibility neon-orange inert snap caps on the table), a trainee aims at a small paster dot taped to a solid masonry foundation wall while balancing a copper penny flat behind the front sight—proving a 100% motionless, jerk-free trigger press through the <em>"Click"</em>.</p>
@@ -1635,7 +1836,7 @@ const LESSONS_DATA = [
                     feedback: "INCORRECT. Focusing on the rear sight instead of the front sight causes severe sight-alignment angular errors."
                 }
             ],
-            illustration: "assets/slide_67_front_sight_focus.jpg"
+            illustration: null
         },
         checkOnLearning: [
             {
@@ -2053,26 +2254,51 @@ const LESSONS_DATA = [
 
             <p><strong>Optional Rifle / Shotgun Endorsement Qualification Standards (50 Rounds — Minimum 35 / 50 Inside Scoring Area):</strong> 10 rounds at <strong>10 Yards</strong>, 10 rounds at <strong>20 Yards</strong>, 10 rounds at <strong>30 Yards</strong>, 10 rounds at <strong>40 Yards</strong>, and 10 rounds at <strong>50 Yards</strong>.</p>
 
-            <div class="armed-slide-grid">
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_81_pistol_qualification.jpg" alt="Official 50-Round Pistol Qualification Standards">
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les10_pistol_50rd_qualification.jpg" alt="Three uniformed armed security candidates in numbered indoor range stalls firing the 50-round Illinois pistol qualification course at silhouette targets under Range Instructor supervision" loading="lazy">
+                </div>
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-bullseye"></i> LIVE-FIRE QUALIFICATION 10.1</span>
+                        <span class="armed-scenario-title">Official 50-Round Illinois Pistol Qualification — 5, 7 &amp; 10 Yards (35/50 Passing)</span>
                     </div>
-                    <figcaption>
-                        <strong>Official Pistol Qualification &bull; 35/50 Passing Standard</strong>
-                        5 yds (10 Two-Hand, 10 Right-Hand, 10 Left-Hand), 7 yds (10 Two-Hand), and 10 yds (10 Two-Hand).
-                    </figcaption>
-                </figure>
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_82_rifle_shotgun_qualification.jpg" alt="Official Rifle and Shotgun Qualification Standards">
+                    <p class="armed-scenario-desc"><strong>Eagle Sports Range Line:</strong> Supervised behind the firing line by a certified Firearms Instructor, uniformed armed security candidates fire controlled 10-round strings at official silhouette targets across the five statutory stages of the 50-round qualification course.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-layer-group"></i> 50-Round Stage Breakdown to Memorize</span>
+                            <strong>5 Yards:</strong> 10 Two-Handed + 10 Right-Hand Only + 10 Left-Hand Only (30 rds). <strong>7 Yards:</strong> 10 Two-Handed. <strong>10 Yards:</strong> 10 Two-Handed. Minimum passing score: <strong>35 / 50 (70%)</strong>.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-hand-paper"></i> Firing-Line Stoppage Discipline</span>
+                            If any malfunction or question occurs during a string: <strong>Stop shooting, keep muzzle pointed downrange, finger off trigger, raise non-shooting hand</strong>, and wait for the Instructor.
+                        </div>
                     </div>
-                    <figcaption>
-                        <strong>Official Rifle / Shotgun Qualification &bull; 35/50 Passing Standard</strong>
-                        10 rounds each at 10 yards, 20 yards, 30 yards, 40 yards, and 50 yards (50 rounds total).
-                    </figcaption>
-                </figure>
-            </div>
+                </figcaption>
+            </figure>
+
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les10_longgun_50rd_qualification.jpg" alt="Uniformed armed security officer shouldering a patrol carbine on a supervised indoor qualification range aimed at progressive 10-to-50-yard silhouette targets" loading="lazy">
+                </div>
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-crosshairs"></i> OPTIONAL ENDORSEMENT 10.2</span>
+                        <span class="armed-scenario-title">Optional 50-Round Rifle / Shotgun Qualification Standard — 10 to 50 Yards (35/50 Passing)</span>
+                    </div>
+                    <p class="armed-scenario-desc"><strong>Long-Gun Endorsement Course:</strong> For agency contracts authorizing patrol rifle or shotgun deployment under 68 Ill. Adm. Code 1240.510, an officer fires a separate 50-round progressive distance qualification under direct instructor command.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-ruler-horizontal"></i> Progressive 10-to-50-Yard Course</span>
+                            Fires <strong>10 rounds each at 10 yds, 20 yds, 30 yds, 40 yds, and 50 yds</strong> (50 total rounds), requiring the same <strong>35 / 50 (70%)</strong> minimum hits inside the target scoring area.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-id-badge"></i> Platform-Specific Tan Card Endorsement</span>
+                            Under IDFPR regulations, an armed officer may carry on duty <strong>only</strong> the specific firearm categories (handgun, rifle, and/or shotgun) recorded on their Form IL486-1138 range qualification.
+                        </div>
+                    </div>
+                </figcaption>
+            </figure>
 
             <h3 id="sec10-4">4. What Comes After Certification: Post-Course Readiness &amp; Lifelong Armed Mastery</h3>
             <p>Earning your 28-Hour Armed Security Certificate (Form IL486-1138) and receiving your IDFPR Firearm Control Card ("Tan Card") is the <strong>starting line—never the finish line—of carrying a firearm in public</strong>. Shooting 35 out of 50 rounds on a calm, brightly lit indoor firing line proves baseline mechanical competency; surviving and making legally, tactically, and morally sound decisions on a chaotic real-world post demands continuous lifelong discipline across six essential areas:</p>
@@ -2083,7 +2309,7 @@ const LESSONS_DATA = [
                 </div>
                 <figcaption class="armed-scenario-body">
                     <div class="armed-scenario-header">
-                        <span class="armed-scenario-badge"><i class="fas fa-medal"></i> CAPSTONE READINESS 10.1</span>
+                        <span class="armed-scenario-badge"><i class="fas fa-medal"></i> CAPSTONE READINESS 10.3</span>
                         <span class="armed-scenario-title">Beyond the 50-Round Qualification — Sustaining Tactical, Ethical &amp; Legal Excellence</span>
                     </div>
                     <p class="armed-scenario-desc"><strong>Lifelong Professional Standard:</strong> Between annual IDFPR requalifications, a dedicated armed security officer works with an instructor in a tactical training bay—auditing Level-3 holster retention, numbered duty magazines, and belt-mounted trauma gear while running timed, elevated-heart-rate decision drills from behind cover.</p>
@@ -2182,7 +2408,7 @@ const LESSONS_DATA = [
                     feedback: "INCORRECT. Eye and ear protection must NEVER be removed inside an active firing bay."
                 }
             ],
-            illustration: "assets/slide_81_pistol_qualification.jpg"
+            illustration: null
         },
         checkOnLearning: [
             {
@@ -2246,7 +2472,7 @@ const EXAM_QUESTIONS = [
         correctAnswer: "True",
         illustration: {
             type: "image",
-            src: "assets/slide_05_four_safety_rules.jpg",
+            src: "assets/armed_les01_four_safety_rules.jpg",
             caption: "Academy Safety Standard: 4 Rules for Safe Gun Handling."
         },
         explanation: "TRUE. Rule #2 requires keeping your index finger straight along the frame, outside and away from the trigger guard, until your sights are aligned on target and you have decided to shoot."
@@ -2260,7 +2486,7 @@ const EXAM_QUESTIONS = [
         correctAnswer: "False",
         illustration: {
             type: "image",
-            src: "assets/slide_30_clearing_pistol.jpg",
+            src: "assets/armed_les05_clearing_pistol_sequence.jpg",
             caption: "Clearing Protocol: Removing the magazine does NOT remove a live cartridge already seated inside the barrel chamber."
         },
         explanation: "FALSE. Removing the magazine only removes the source of reserve ammunition; a live cartridge can still remain inside the chamber and fire if the trigger is pulled. You must rack/lock the slide open AND visually/physically inspect the chamber."
@@ -2274,7 +2500,7 @@ const EXAM_QUESTIONS = [
         correctAnswer: "True",
         illustration: {
             type: "image",
-            src: "assets/slide_11_thumb_position.jpg",
+            src: "assets/armed_les04_revolver_vs_semiauto_thumbs.jpg",
             caption: "Platform Grip Safety: Revolver vs. Semi-Automatic thumb placement."
         },
         explanation: "TRUE. On a revolver, placing the support-hand thumb atop the shooting-hand thumb keeps both thumbs safely behind the barrel-cylinder gap, where superheated high-pressure gas escapes sideways upon firing."
@@ -2288,7 +2514,7 @@ const EXAM_QUESTIONS = [
         correctAnswer: "False",
         illustration: {
             type: "image",
-            src: "assets/slide_44_plus_p_cartridges.jpg",
+            src: "assets/armed_les06_caliber_designation_plus_p.jpg",
             caption: "Overpressure Warning: +P and +P+ loads must ONLY be fired in pistols certified for higher pressure."
         },
         explanation: "FALSE. Although +P and +P+ cartridges share standard external dimensions and will physically chamber, they generate higher internal pressures and must ONLY be used in firearms explicitly certified for them by the manufacturer."
@@ -2302,7 +2528,7 @@ const EXAM_QUESTIONS = [
         correctAnswer: "True",
         illustration: {
             type: "image",
-            src: "assets/slide_66_sight_errors.jpg",
+            src: "assets/armed_les08_angular_sight_error_physics.jpg",
             caption: "Angular Error Physics: Sight Alignment error multiplies rapidly as target distance increases."
         },
         explanation: "TRUE. A parallel Sight Picture error offsets impact only by that exact parallel amount, whereas an angular Sight Alignment error multiplies dramatically with every yard of distance downrange."
@@ -2369,7 +2595,7 @@ const EXAM_QUESTIONS = [
         correctAnswer: "Index finger placed straight alongside the frame of the pistol, above and away from the trigger guard",
         illustration: {
             type: "image",
-            src: "assets/slide_08_trigger_finger.jpg",
+            src: "assets/armed_les01_trigger_finger_index.jpg",
             caption: "Safe Trigger Finger Indexing: Flat along the frame, high above the trigger guard."
         },
         explanation: "Keeping the index finger flat along the frame above the trigger guard prevents involuntary startle-reflex or stumble discharges."
@@ -2388,7 +2614,7 @@ const EXAM_QUESTIONS = [
         correctAnswer: "Under the shooting-hand thumb along the side of the frame (clear of the reciprocating slide)",
         illustration: {
             type: "image",
-            src: "assets/slide_11_thumb_position.jpg",
+            src: "assets/armed_les04_revolver_vs_semiauto_thumbs.jpg",
             caption: "Semi-Auto Grip: Support-hand thumb rests under the shooting-hand thumb."
         },
         explanation: "On a semi-automatic pistol, placing the support-hand thumb under the shooting-hand thumb points both thumbs safely forward below the slide and prevents painful 'slide bite'."
@@ -2407,7 +2633,7 @@ const EXAM_QUESTIONS = [
         correctAnswer: "Feet shoulder-width apart, knees slightly bent, upper body facing target and leaning aggressively forward at the waist, with body weight on the balls of the feet",
         illustration: {
             type: "image",
-            src: "assets/slide_12_tactical_stance.jpg",
+            src: "assets/armed_les04_athletic_tactical_stance.jpg",
             caption: "Balanced & Mobile Platform: Aggressive forward lean with weight on the balls of the feet."
         },
         explanation: "A stable, mobile stance keeps feet shoulder-width apart, knees slightly flexed, weight forward on the balls of the feet, and the upper body leaning aggressively forward at the waist to absorb recoil."
@@ -2454,7 +2680,7 @@ const EXAM_QUESTIONS = [
         correctAnswer: "The Cylinder",
         illustration: {
             type: "image",
-            src: "assets/slide_20_revolver_parts3.jpg",
+            src: "assets/armed_les03_revolver_anatomy_controls.jpg",
             caption: "Revolver Components: Cylinder, Ejector Rod, Cylinder Release Latch, Hammer, and Trigger."
         },
         explanation: "Unlike a semi-automatic pistol (whose single chamber is machined into the barrel), a revolver's firing chambers are bored into its rotating cylinder."
@@ -2473,7 +2699,7 @@ const EXAM_QUESTIONS = [
         correctAnswer: "Rifling (Lands and Grooves) — they engrave the bullet and give it stabilizing spin as it travels through the bore",
         illustration: {
             type: "image",
-            src: "assets/slide_22_rifling.jpg",
+            src: "assets/armed_les03_barrel_rifling_lands_grooves.jpg",
             caption: "Barrel Rifling: Spiraling Lands (raised) and Grooves (recessed) spin-stabilize the bullet."
         },
         explanation: "Rifling consists of spiraling raised Lands and cut Grooves that engrave the projectile and impart gyroscopic spin for accurate flight."
@@ -2492,7 +2718,7 @@ const EXAM_QUESTIONS = [
         correctAnswer: "Chamber, Locking Lugs, Rifling, and Muzzle",
         illustration: {
             type: "image",
-            src: "assets/slide_27_semiauto_barrel.jpg",
+            src: "assets/armed_les02_semiauto_barrel_locking_lugs.jpg",
             caption: "Semi-Automatic Barrel Anatomy: Chamber, Locking Lugs, Rifling, and Muzzle."
         },
         explanation: "A semi-automatic barrel incorporates the integral Chamber, Locking Lugs, Rifled Bore, and Muzzle."
@@ -2527,7 +2753,7 @@ const EXAM_QUESTIONS = [
         correctAnswer: "1. Remove the magazine FIRST, 2. Rack/lock the slide open to extract any round from the chamber SECOND, 3. Visually (and physically) ensure the chamber is clear THIRD",
         illustration: {
             type: "image",
-            src: "assets/slide_30_clearing_pistol.jpg",
+            src: "assets/armed_les05_clearing_pistol_sequence.jpg",
             caption: "Mandatory Clearing Order: Remove Magazine -> Extract Round -> Visually Ensure Chamber Clear."
         },
         explanation: "Racking the slide before removing a loaded magazine chambers another live round! Always remove the magazine FIRST, extract/lock the slide SECOND, and visually/physically verify an empty chamber THIRD."
@@ -2546,7 +2772,7 @@ const EXAM_QUESTIONS = [
         correctAnswer: "Inside your 'Workspace' (upper chest/chin height just below eye level)",
         illustration: {
             type: "image",
-            src: "assets/slide_32_workspace_reload.jpg",
+            src: "assets/armed_les05_high_workspace_reload.jpg",
             caption: "Workspace Manipulation: Keep the pistol high in your chest/chin workspace while reloading."
         },
         explanation: "Loading and reloading in your upper-chest Workspace lets peripheral vision guide the magazine while your eyes stay upright scanning for threats."
@@ -2579,7 +2805,7 @@ const EXAM_QUESTIONS = [
         correctAnswer: "Remove all live ammunition from the cleaning area AND clear the pistol completely (verify empty magazine well and empty chamber) before starting disassembly",
         illustration: {
             type: "image",
-            src: "assets/slide_34_disassembly_cleaning.jpg",
+            src: "assets/armed_les05_field_strip_disassembly_cleaning.jpg",
             caption: "Disassembly Safety: Ensure pistol is 100% clear before touching takedown controls."
         },
         explanation: "Never begin disassembly until live ammo is removed from the workspace and the firearm is verified 100% clear, following the manufacturer's specific procedure."
@@ -2612,7 +2838,7 @@ const EXAM_QUESTIONS = [
         correctAnswer: "Case, Primer (priming compound), Powder Charge, and Bullet",
         illustration: {
             type: "image",
-            src: "assets/slide_40_cartridge_components.jpg",
+            src: "assets/armed_les06_cartridge_cutaway_rimfire_centerfire.jpg",
             caption: "Cartridge Components: Bullet, Powder Charge, Case, and Primer."
         },
         explanation: "A metallic cartridge comprises four components: Case, Primer, Powder Charge, and Bullet."
@@ -2631,7 +2857,7 @@ const EXAM_QUESTIONS = [
         correctAnswer: "Rimfire cartridges hold priming compound inside the rim of the case head, whereas Centerfire cartridges house priming compound in a metal primer cup in the center of the case head",
         illustration: {
             type: "image",
-            src: "assets/slide_41_rimfire_centerfire.jpg",
+            src: "assets/armed_les06_cartridge_cutaway_rimfire_centerfire.jpg",
             caption: "Rimfire vs. Centerfire primer construction."
         },
         explanation: "Centerfire duty cartridges locate a dedicated metal primer cup in the center of the case head, delivering superior reliability and reloadable brass strength compared to rimfire."
@@ -2650,7 +2876,7 @@ const EXAM_QUESTIONS = [
         correctAnswer: "High-pressure expanding gas generated by the rapid burning of the powder charge after the primer flame ignites it",
         illustration: {
             type: "image",
-            src: "assets/slide_42_firing_sequence.jpg",
+            src: "assets/armed_les06_firing_sequence_ballistics.jpg",
             caption: "Internal Ballistics: Rapidly burning smokeless powder generates high-pressure gas that drives the bullet."
         },
         explanation: "Firing pin strikes primer -> primer flame ignites powder charge -> burning powder generates high-pressure gas -> expanding gas drives bullet through the bore and exits muzzle ('Bang')."
@@ -2669,7 +2895,7 @@ const EXAM_QUESTIONS = [
         correctAnswer: "Match the designation across all three places: stamped on the Pistol (barrel/slide), stamped on the Cartridge Casehead, and printed on the Factory Ammunition Box",
         illustration: {
             type: "image",
-            src: "assets/slide_43_cartridge_designation.jpg",
+            src: "assets/armed_les06_caliber_designation_plus_p.jpg",
             caption: "Triple Verification: Pistol barrel/hood stamp, Cartridge casehead, and Factory box."
         },
         explanation: "Always verify caliber compatibility on the pistol barrel/slide, cartridge casehead, and factory ammunition box."
@@ -2798,7 +3024,7 @@ const EXAM_QUESTIONS = [
         correctAnswer: "When a live cartridge attempts to feed into an ALREADY occupied chamber; clear the pistol completely (lock slide open / strip magazine with force if needed, rack slide to clear chamber) and insert a new magazine",
         illustration: {
             type: "image",
-            src: "assets/slide_58_double_feed.jpg",
+            src: "assets/armed_les07_double_feed_malfunction.jpg",
             caption: "Double Feed Stoppage: Live cartridge jammed behind an already occupied chamber."
         },
         explanation: "Because the chamber is already blocked, tapping and racking cannot clear a Double Feed—you must lock the slide/remove the magazine, clear the chamber completely, and insert a fresh magazine."
@@ -2833,7 +3059,7 @@ const EXAM_QUESTIONS = [
         correctAnswer: "Sight Alignment and Sight Picture — 'Equal Height, Equal Light'",
         illustration: {
             type: "image",
-            src: "assets/slide_64_sight_alignment.jpg",
+            src: "assets/armed_les08_sight_alignment_front_focus.jpg",
             caption: "Sight Alignment: Top of front sight flush with rear sight ('Equal Height') and centered ('Equal Light')."
         },
         explanation: "Aiming comprises Sight Alignment ('Equal Height, Equal Light' between front and rear sights) and Sight Picture (placing aligned sights in proper relationship with the target)."
@@ -2852,7 +3078,7 @@ const EXAM_QUESTIONS = [
         correctAnswer: "Sharply on the FRONT SIGHT (leaving the target and rear sight slightly fuzzy)",
         illustration: {
             type: "image",
-            src: "assets/slide_67_front_sight_focus.jpg",
+            src: "assets/armed_les08_sight_alignment_front_focus.jpg",
             caption: "Front Sight Focus: Crisp front sight post, slightly soft target and rear sight."
         },
         explanation: "Human eye optics can focus sharply at only one distance at a time; focusing sharply on the Front Sight ensures precise Sight Alignment."
@@ -2871,7 +3097,7 @@ const EXAM_QUESTIONS = [
         correctAnswer: "The unavoidable natural motion/wobble of a pistol held extended in a shooting position—minimized by proper grip/hold control and decreased through consistent practice",
         illustration: {
             type: "image",
-            src: "assets/slide_69_arc_of_movement.jpg",
+            src: "assets/armed_les08_hold_and_breath_control.jpg",
             caption: "Hold Control: Managing and shrinking your natural Arc of Movement."
         },
         explanation: "Every shooter has an unavoidable Arc of Movement when holding a pistol on target; a firm, proper grip and consistent practice shrink that arc."
@@ -2890,7 +3116,7 @@ const EXAM_QUESTIONS = [
         correctAnswer: "At the Natural Respiratory Pause (after taking a breath and exhaling naturally to the calm resting pause)",
         illustration: {
             type: "image",
-            src: "assets/slide_70_breath_control.jpg",
+            src: "assets/armed_les08_hold_and_breath_control.jpg",
             caption: "Breath Control: Fire smoothly during the calm Natural Respiratory Pause."
         },
         explanation: "Breaking the shot during the Natural Respiratory Pause eliminates vertical chest movement without inducing oxygen-starvation muscle tremors."
@@ -3042,7 +3268,7 @@ const EXAM_QUESTIONS = [
         correctAnswer: "Score at least 35/50 rounds (70%) inside the scoring area across: 5 yards (10 rounds two-hand, 10 rounds right-hand, 10 rounds left-hand), 7 yards (10 rounds two-hand), and 10 yards (10 rounds two-hand)",
         illustration: {
             type: "image",
-            src: "assets/slide_81_pistol_qualification.jpg",
+            src: "assets/armed_les10_pistol_50rd_qualification.jpg",
             caption: "Official Pistol Qualification Standard: 35/50 (70%) across 5, 7, and 10 yards."
         },
         explanation: "Pistol Qualification requires 35/50 (70%) inside the scoring area: 5 yds (10 two-hand, 10 right-hand, 10 left-hand), 7 yds (10 two-hand), and 10 yds (10 two-hand)."
