@@ -205,18 +205,18 @@ const LESSONS_DATA = [
     {
         id: 2,
         number: "Lesson 2",
-        title: "Assuming a Two-Handed Grip, Thumb Position & Stance",
+        title: "Semi-Automatic Pistol Components, Parts of a Semi-Automatic Pistol Barrel & Functions of a Semi-Automatic Slide",
         duration: "2 Hours",
-        icon: "hand-paper",
-        summary: "Building a repeatable high-tang two-handed pistol grip, critical thumb placement differences between revolvers and semi-automatic pistols to prevent cylinder-gap and slide-bite injuries, and the balanced, mobile tactical stance.",
+        icon: "sliders-h",
+        summary: "Detailed anatomy of modern duty semi-automatic pistols (slide, frame, barrel, ejection port, slide stop, magazine release, takedown lever, safety, beavertail), integral barrel chamber & locking lugs, and the 3 mechanical functions of the reciprocating slide.",
         content: `
             <div class="lesson-learning-objectives">
                 <h4><i class="fas fa-bullseye"></i> Learning Objectives</h4>
                 <ul>
-                    <li>Establish a high, firm shooting-hand master grip with straight-to-the-rear grip pressure.</li>
-                    <li>Integrate the support hand with 360-degree heel-to-heel contact to eliminate open gaps on the grip panels.</li>
-                    <li>Execute the exact thumb placement difference between a <strong>Revolver</strong> (support thumb atop shooting thumb) and a <strong>Semi-Automatic Pistol</strong> (support thumb under shooting thumb).</li>
-                    <li>Assume an athletic, balanced tactical stance with weight forward on the balls of the feet to absorb recoil.</li>
+                    <li>Identify all major assemblies and external controls on a duty semi-automatic pistol.</li>
+                    <li>Contrast semi-automatic barrel construction (integral <strong>chamber</strong> and <strong>locking lugs</strong>) against revolver barrels.</li>
+                    <li>Recite the <strong>3 mechanical functions of a semi-automatic slide</strong> during every firing cycle.</li>
+                    <li>Understand why magazine removal alone NEVER guarantees an empty chamber on a semi-automatic pistol.</li>
                 </ul>
             </div>
 
@@ -224,166 +224,161 @@ const LESSONS_DATA = [
                 <div class="narration-header">
                     <div class="narrator-meta">
                         <span class="narrator-badge"><i class="fas fa-microphone-alt"></i> FIELD INSTRUCTOR NARRATION &amp; CASE STUDY</span>
-                        <h3 class="narration-title">Why Bad Thumb Placement Draws Blood on the Firing Line</h3>
+                        <h3 class="narration-title">Mastering the Machine That Protects Your Life</h3>
                         <span class="narrator-byline"><i class="fas fa-user-shield"></i> Lead Instructor Charles Young &bull; Platforms Training Academy &bull; 3 Min Read</span>
                     </div>
                 </div>
                 <div class="narration-body-text">
-                    <p>Every weekend at Eagle Sports Range in Oak Forest, I can tell within three seconds of watching a student grip an unloaded pistol whether they paid attention in Lesson 2—or whether they learned their grip from Hollywood movies.</p>
-                    <p>Two mistakes injure untrained shooters faster than anything else. First, on a semi-automatic pistol, a student crosses their support-hand thumb high over the back of the grip behind the slide. The instant that 9mm fires, the steel slide slams rearward at vicious velocity, slicing two parallel railroad tracks across the knuckle of their thumb—classic "slide bite"—while simultaneously inducing a malfunction by slowing down the reciprocating slide.</p>
-                    <p>Second, a student who trained only on semi-autos picks up a .38 Special or .357 Magnum revolver and points both thumbs far forward alongside the cylinder. When a revolver fires, superheated high-pressure gas blasts sideways out of the microscopic barrel-cylinder gap like a cutting torch, searing any thumb extended next to that gap.</p>
-                    <p>Grip and stance are your recoil-management chassis. When the "V" web of your shooting hand sits high up into the backstrap/beavertail, the heel of your support hand locks flush into the exposed grip panel, your thumbs sit in the proper platform-specific configuration, and your upper body leans aggressively forward from the waist with weight on the balls of your feet, the pistol tracks flat and returns right back to your sight picture for follow-up shots.</p>
+                    <p>Over 90% of Illinois armed security officers qualify with and carry a modern 9mm semi-automatic pistol—whether a Glock 17/19, Smith &amp; Wesson M&amp;P, SIG Sauer P320, or Springfield XD. Yet if you ask an untrained shooter what actually happens in the 60 milliseconds after they press the trigger, most have no idea.</p>
+                    <p>Understanding how your slide, locking lugs, extractor, ejector, magazine spring, and slide stop work together is not trivia for gunsmiths—it is how you diagnose and fix a stoppage in the middle of a lethal-force fight without looking down in confusion. For example, when your slide locks open to the rear during a string of fire, is your gun jammed, or did the empty magazine follower push up the <strong>slide stop</strong> to tell you it's time for an emergency reload? Conversely, if your high thumb accidentally rides on top of that slide stop lever during recoil, your pistol will fail to lock back on an empty magazine—leaving you pressing a dead trigger when you need a reload most.</p>
+                    <p>Study the diagrams in this module until you can point to every lever, port, and lug blindfolded. On range day, when I say "lock your slide to the rear and show me clear," your hands will move with calm, professional certainty.</p>
                 </div>
                 <div class="narration-footer-takeaway">
                     <strong><i class="fas fa-lightbulb" style="color:var(--brand-green);"></i> CRITICAL ON-THE-JOB MEMORY ANCHOR:</strong>
-                    Revolver = Support-hand thumb lies ATOP shooting-hand thumb (away from cylinder gap). Semi-Automatic = Support-hand thumb lies UNDER shooting-hand thumb (thumbs forward, clear of reciprocating slide).
+                    Every time a semi-auto fires, the reciprocating slide performs 3 jobs: (1) Extracts &amp; ejects the spent case, (2) Cocks the hammer or striker/firing pin, and (3) Feeds the top cartridge from the magazine into the chamber.
                 </div>
             </div>
 
-            <h3 id="sec2-1">1. Assuming a Two-Handed Grip — Shooting Hand</h3>
-            <p>A consistent two-handed grip starts the moment your shooting hand makes contact with the holstered or cleared pistol:</p>
+            <h3 id="sec2-1">1. Semi-Automatic Pistol Components</h3>
+            <p>A semi-automatic ("autoloading") pistol harnesses recoil energy to cycle the action automatically for each shot, firing <strong>one round per single press of the trigger</strong>:</p>
             <ul>
-                <li><strong>High Backstrap Placement:</strong> Place the <strong>"V" (web) between the thumb and forefinger</strong> of your shooting hand as <strong>high as possible on the pistol backstrap</strong> (directly beneath the beavertail or frame tang). Leaving a gap below the tang increases muzzle flip because the bore axis sits higher above your wrist pivot.</li>
-                <li><strong>Lower Three Fingers &amp; Base of Thumb:</strong> Grip the pistol firmly using the base of your thumb and your <strong>lower three fingers</strong> (middle, ring, and little fingers) wrapped straight around the front strap.</li>
-                <li><strong>Straight Rearward Pressure:</strong> Apply grip pressure <strong>straight to the rear</strong> (front-to-back), keeping your trigger index finger indexed straight along the frame.</li>
-            </ul>
-
-            <h3 id="sec2-2">2. Assuming a Two-Handed Grip — Support Hand</h3>
-            <p>Once the shooting hand is anchored high on the backstrap, bring your support (non-shooting) hand up to complete 360-degree contact:</p>
-            <ul>
-                <li><strong>Wrap Support Fingers:</strong> Wrap the four fingers of your support hand firmly over the knuckles of your shooting-hand lower three fingers, snugging right underneath the trigger guard.</li>
-                <li><strong>Heel-to-Heel Contact:</strong> Rotate your support wrist slightly forward (camming the wrist) and bring the <strong>heel (meat) of the support hand firmly into the exposed grip panel against the heel of the shooting hand</strong>. Friction between palm skin and textured grip panels dramatically improves recoil control.</li>
+                <li><strong>Frame (Receiver):</strong> Lower polymer or metal chassis housing the trigger group, grip panels/front strap/backstrap, <strong>beavertail</strong> (rear frame tang protecting the hand from slide bite), trigger guard, and magazine well.</li>
+                <li><strong>Action (Slide &amp; Internal Parts):</strong> The reciprocating steel <strong>slide</strong> riding on frame rails, containing the firing pin/striker, extractor, recoil spring assembly, and <strong>ejection port</strong>.</li>
+                <li><strong>Barrel (Inside of Slide):</strong> Houses the integral chamber, locking lugs, rifled bore, and muzzle.</li>
+                <li><strong>Magazine &amp; Magazine Release:</strong> Removable spring-loaded box storing cartridges vertically; pressing the <strong>magazine release</strong> button drops the magazine out of the grip well.</li>
+                <li><strong>Slide Stop (Slide Lock Lever):</strong> Pushed upward automatically by the magazine follower after the last round is fired to lock the slide open; also used manually to lock the slide rearward when clearing the pistol.</li>
+                <li><strong>Takedown Lever:</strong> Mechanical latch rotated or pulled down—ONLY after verifying the pistol is completely unloaded—to field-strip the slide assembly from the frame for cleaning.</li>
+                <li><strong>Safety (Thumb / Grip / Trigger Safety):</strong> Mechanical block designed to inhibit unintended firing (note: mechanical safeties supplement—never replace—Rule #1 and Rule #2!).</li>
             </ul>
 
             <div class="armed-slide-grid">
                 <figure class="armed-slide-figure">
                     <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_09_grip_part1.jpg" alt="Assuming a Two-Handed Grip Step 1">
+                        <img src="assets/slide_24_semiauto_parts1.jpg" alt="Semi-Automatic Pistol Major Groups">
                     </div>
                     <figcaption>
-                        <strong>Step 1 &bull; Shooting-Hand Master Grip</strong>
-                        Web ("V") high on the backstrap; grip with base of thumb and lower three fingers; trigger finger indexed along frame.
+                        <strong>Semi-Auto Anatomy (Part 1) &bull; Major Assemblies</strong>
+                        Action (slide &amp; internal parts), Barrel (inside slide), Frame, and protective Beavertail.
                     </figcaption>
                 </figure>
                 <figure class="armed-slide-figure">
                     <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_10_grip_part2.jpg" alt="Assuming a Two-Handed Grip Step 2">
+                        <img src="assets/slide_25_semiauto_parts2.jpg" alt="Semi-Automatic Pistol Sights, Grip & Ejection Port">
                     </div>
                     <figcaption>
-                        <strong>Step 2 &bull; Support-Hand Integration</strong>
-                        Wrap support-hand fingers over shooting-hand fingers and press heel of support hand firmly against heel of shooting hand.
+                        <strong>Semi-Auto Anatomy (Part 2) &bull; Sights, Ejection Port &amp; Grip</strong>
+                        Front sight, rear sight, ejection port, trigger guard, front strap, backstrap, and grip panels.
+                    </figcaption>
+                </figure>
+                <figure class="armed-slide-figure">
+                    <div class="armed-slide-img-wrap">
+                        <img src="assets/slide_26_semiauto_parts3.jpg" alt="Semi-Automatic Pistol Operating Controls">
+                    </div>
+                    <figcaption>
+                        <strong>Semi-Auto Anatomy (Part 3) &bull; Controls &amp; Magazine</strong>
+                        Slide, slide stop, takedown lever, safety, hammer/spur, trigger, magazine release, and magazine.
                     </figcaption>
                 </figure>
             </div>
 
-            <h3 id="sec2-3">3. Thumb Position — The Two-Handed Grip</h3>
-            <p>Because revolvers and semi-automatic pistols vent gas and cycle moving steel differently, thumb placement MUST match the platform:</p>
-            <div class="callout tip">
-                <strong>MANDATORY PLATFORM THUMB PLACEMENT RULES:</strong>
-                <ul>
-                    <li><strong>REVOLVER:</strong> The <strong>support-hand thumb lies ATOP (curled down over) the shooting-hand thumb</strong> on the side/rear of the grip. <em>Why?</em> Never extend thumbs forward near the front of a revolver cylinder where high-pressure hot gas escapes sideways from the barrel-cylinder gap!</li>
-                    <li><strong>SEMI-AUTOMATIC PISTOL:</strong> The <strong>support-hand thumb is placed UNDER the shooting-hand thumb</strong>, pointing forward along the frame below the slide ("thumbs-forward" grip). <em>Why?</em> Never cross either thumb behind the rear of the slide where the reciprocating slide will lacerate your thumb ("slide bite"), and avoid pressing down or up on the slide stop lever!</li>
-                </ul>
+            <h3 id="sec2-2">2. Parts of a Semi-Automatic Pistol Barrel &amp; Rifling</h3>
+            <p>Unlike a revolver (where chambers sit inside the cylinder), a semi-automatic pistol barrel contains four critical integrated features:</p>
+            <ol>
+                <li><strong>Chamber:</strong> The enlarged rear section of the barrel machined to the exact dimensions of a single cartridge where ignition occurs.</li>
+                <li><strong>Locking Lugs / Chamber Hood:</strong> Precision steel lugs on the barrel that lock into matching recesses inside the slide (or ejection port) at the moment of firing, keeping the breech safely locked until chamber pressure drops to a safe level.</li>
+                <li><strong>Rifling:</strong> Spiraling lands and grooves inside the bore that spin-stabilize the projectile.</li>
+                <li><strong>Muzzle:</strong> The forward exit crown of the barrel—the final point of contact with the bullet, which must be protected from dents or nicks to preserve accuracy.</li>
+            </ol>
+
+            <figure class="armed-slide-figure">
+                <div class="armed-slide-img-wrap">
+                    <img src="assets/slide_27_semiauto_barrel.jpg" alt="Parts of a Semi-Automatic Pistol Barrel">
+                </div>
+                <figcaption>
+                    <strong>Academy Technical Reference &bull; Semi-Automatic Barrel Components</strong>
+                    Integral Chamber, Locking Lugs, internal Rifling, and Muzzle crown.
+                </figcaption>
+            </figure>
+
+            <h3 id="sec2-3">3. Functions of a Semi-Automatic Slide</h3>
+            <div class="callout warning">
+                <strong>MEMORIZE THE 3 FUNCTIONS OF A SEMI-AUTOMATIC SLIDE:</strong>
+                <p>When a cartridge fires (or when the shooter manually racks the slide completely to the rear and releases it), the slide performs three sequential mechanical functions:</p>
+                <ol>
+                    <li><strong>Rearward Stroke — EXTRACTING &amp; EJECTING:</strong> Extracts the fired (or chambered) case from the chamber via the extractor claw and ejects it clear of the pistol through the ejection port.</li>
+                    <li><strong>Rearward Stroke — COCKING:</strong> Cocks the external hammer or resets/cocks the internal firing pin / striker mechanism.</li>
+                    <li><strong>Forward Stroke — FEEDING &amp; CHAMBERING:</strong> Driven forward by the compressed recoil spring, strips and feeds the top cartridge from the magazine up the feed ramp into the barrel chamber, locking into battery.</li>
+                </ol>
             </div>
-
-            <figure class="armed-slide-figure">
-                <div class="armed-slide-img-wrap">
-                    <img src="assets/slide_11_thumb_position.jpg" alt="Thumb Position Two-Handed Grip Revolver vs Semi-Automatic">
-                </div>
-                <figcaption>
-                    <strong>Academy Technical Reference &bull; Revolver vs. Semi-Automatic Thumb Position</strong>
-                    Left: Revolver (support-hand thumb lies atop shooting-hand thumb). Right: Semi-Automatic (support-hand thumb rests under shooting-hand thumb).
-                </figcaption>
-            </figure>
-
-            <h3 id="sec2-4">4. Stance</h3>
-            <p>Your shooting stance must serve as a <strong>stable yet mobile platform</strong> capable of absorbing recoil and allowing rapid 360-degree movement toward cover:</p>
-            <ul>
-                <li><strong>Foot Placement:</strong> Feet positioned approximately <strong>shoulder-width apart</strong> (either squared or half-step staggered with support foot slightly forward).</li>
-                <li><strong>Knee Flexion:</strong> <strong>Knees slightly bent</strong> (athletic shock absorbers—never lock your knees).</li>
-                <li><strong>Weight Distribution:</strong> Body weight resting forward on the <strong>balls of the feet</strong> (never leaning back on your heels, where recoil or a physical shove will knock you off balance).</li>
-                <li><strong>Upper Body Alignment:</strong> Upper and lower body balanced, with the <strong>upper body facing the target and leaning aggressively forward at the waist</strong> ("nose over toes").</li>
-            </ul>
-
-            <figure class="armed-slide-figure">
-                <div class="armed-slide-img-wrap">
-                    <img src="assets/slide_12_tactical_stance.jpg" alt="Tactical Shooting Stance Diagram">
-                </div>
-                <figcaption>
-                    <strong>Academy Technical Reference &bull; Proper Shooting Stance</strong>
-                    Feet shoulder-width apart, knees slightly bent, weight on the balls of the feet, upper body facing target and leaning aggressively forward at the waist.
-                </figcaption>
-            </figure>
         `,
         scenarioSimulation: {
-            title: "Tactical Scenario: Qualifying with Both Duty Semi-Auto and Backup Revolver",
-            setup: "During armed security pre-qualification dry practice, you transition from a 9mm semi-automatic duty pistol to a .38 Special revolver. You notice your partner extending their support thumb straight forward alongside the front seam of the revolver's cylinder.",
-            question: "Why must you immediately coach your partner to change their thumb position on the revolver?",
+            title: "Tactical Scenario: Racking the Slide While Riding It Forward",
+            setup: "On the range, a fellow student inserts a loaded 10-round magazine into their semi-automatic pistol, pulls the slide back halfway, and keeps their hand gripping the slide to 'ease it gently forward' instead of pulling all the way back and releasing it cleanly. The pistol stops out of battery.",
+            question: "Based on the 3 functions of a semi-automatic slide, why did easing ('riding') the slide forward cause a stoppage?",
             options: [
                 {
-                    text: "Extending the support thumb beside a revolver's barrel-cylinder gap exposes the thumb to superheated, high-pressure propellant gases; on a revolver, the support-hand thumb must lie ATOP the shooting-hand thumb.",
+                    text: "The compressed recoil spring needs its full forward velocity—unimpeded by the shooter's hand—to strip the top cartridge from the magazine, feed it up the ramp into the chamber, and lock the barrel locking lugs into battery.",
                     correct: true,
-                    feedback: "CORRECT! On a revolver, hot high-pressure gases escape laterally through the cylinder-barrel gap upon firing. Locking the support-hand thumb atop the shooting-hand thumb keeps digits safely behind the cylinder face."
+                    feedback: "CORRECT! Pull the slide briskly all the way to its rear stop and release it cleanly ('slingshot' or overhand release) so the recoil spring drives the slide forward with full force to feed and lock into battery."
                 },
                 {
-                    text: "Because on a revolver, the entire top barrel slides backward three inches during recoil.",
+                    text: "Semi-automatic slides only move forward when you pull the trigger twice rapidly.",
                     correct: false,
-                    feedback: "INCORRECT. Revolvers have fixed barrels that do not reciprocate rearward; semi-automatic pistols have reciprocating slides."
+                    feedback: "INCORRECT. Pulling the trigger never closes an out-of-battery slide; the recoil spring drives the slide forward."
                 },
                 {
-                    text: "Thumb placement makes zero difference on any handgun as long as you lean backward on your heels.",
+                    text: "Because semi-automatic barrels do not have chambers or locking lugs.",
                     correct: false,
-                    feedback: "INCORRECT. Both improper thumb placement and leaning backward on your heels compromise safety and recoil control."
+                    feedback: "INCORRECT. Semi-automatic barrels feature both an integral chamber and locking lugs that lock into the slide."
                 }
             ],
-            illustration: "assets/slide_11_thumb_position.jpg"
+            illustration: "assets/slide_26_semiauto_parts3.jpg"
         },
         checkOnLearning: [
             {
                 id: "c2_1",
-                question: "When establishing a two-handed grip on a SEMI-AUTOMATIC pistol, where should the support-hand thumb be positioned?",
+                question: "Which of the following accurately lists all THREE mechanical functions performed by a semi-automatic pistol slide during cycling?",
                 options: [
-                    "Crossed tightly behind the rear of the slide",
-                    "Under the shooting-hand thumb, pointing forward along the frame",
-                    "Hooked inside the trigger guard next to the index finger",
-                    "Wrapped over the top of the ejection port"
+                    "Spinning the cylinder, cooling the barrel, and engaging the thumb safety",
+                    "Extracting & ejecting the fired case, cocking the hammer or firing pin, and feeding the top cartridge from the magazine into the chamber",
+                    "Weighing the magazine, adjusting the rear sight, and polishing the feed ramp",
+                    "Releasing the magazine onto the floor after every shot"
                 ],
-                correctAnswer: "Under the shooting-hand thumb, pointing forward along the frame",
+                correctAnswer: "Extracting & ejecting the fired case, cocking the hammer or firing pin, and feeding the top cartridge from the magazine into the chamber",
                 remediationTarget: "sec2-3",
-                explanation: "On a semi-automatic pistol, the support-hand thumb rests UNDER the shooting-hand thumb along the frame so neither thumb is struck by the rearward-moving slide."
+                explanation: "During rearward and forward travel, the slide (1) extracts and ejects the case, (2) cocks the hammer or firing pin, and (3) feeds the top cartridge from the magazine into the chamber."
             },
             {
                 id: "c2_2",
-                question: "Where should the shooter's body weight rest when assuming a proper shooting stance?",
+                question: "Which barrel feature is found on a locked-breech semi-automatic pistol barrel to lock the barrel and slide together during peak firing pressure?",
                 options: [
-                    "Back on the heels with knees locked straight",
-                    "Entirely on the outside edge of the right foot",
-                    "On the balls of the feet, with knees slightly bent and upper body leaning aggressively forward at the waist",
-                    "Flat-footed while leaning backward from the shoulders"
+                    "Ejector Rod",
+                    "Cylinder Release Latch",
+                    "Locking Lugs",
+                    "Grip Panels"
                 ],
-                correctAnswer: "On the balls of the feet, with knees slightly bent and upper body leaning aggressively forward at the waist",
-                remediationTarget: "sec2-4",
-                explanation: "A proper stance places feet shoulder-width apart, knees slightly bent, body weight on the balls of the feet, and the upper body facing the target leaning aggressively forward at the waist."
+                correctAnswer: "Locking Lugs",
+                remediationTarget: "sec2-2",
+                explanation: "Semi-automatic barrels feature an integral chamber, locking lugs, rifling, and muzzle. The locking lugs mate with the slide until pressure drops safely."
             },
             {
                 id: "c2_3",
-                question: "When gripping a pistol with the shooting hand, how is the 'V' between the thumb and forefinger positioned?",
+                question: "What protects the web of the shooter's hand from being pinched or cut by the rearward-moving slide on a semi-automatic pistol?",
                 options: [
-                    "Halfway down the grip so two inches of backstrap remain visible above the hand",
-                    "Placed high on the pistol backstrap, gripping with the base of the thumb and lower three fingers with pressure straight to the rear",
-                    "Offset to the left side of the trigger guard",
-                    "Pinching only the bottom magazine baseplate"
+                    "The Front Sight",
+                    "The Beavertail (rear frame tang)",
+                    "The Magazine Baseplate",
+                    "The Muzzle Crown"
                 ],
-                correctAnswer: "Placed high on the pistol backstrap, gripping with the base of the thumb and lower three fingers with pressure straight to the rear",
+                correctAnswer: "The Beavertail (rear frame tang)",
                 remediationTarget: "sec2-1",
-                explanation: "Placing the web ('V') high on the backstrap reduces muzzle flip and aligns the pistol with the forearm bones."
+                explanation: "The beavertail extends rearward at the top of the backstrap, allowing a high grip while shielding the web of the hand from the reciprocating slide."
             }
         ],
         takeaways: [
-            "Place shooting-hand 'V' high on the backstrap; apply grip pressure straight to the rear.",
-            "Eliminate grip gaps: press heel of support hand firmly against heel of shooting hand.",
-            "Revolver: support thumb ATOP shooting thumb. Semi-Auto: support thumb UNDER shooting thumb.",
-            "Stance: feet shoulder-width, knees slightly bent, weight on balls of feet, aggressive forward waist lean."
+            "Master every semi-auto control: Slide, Ejection Port, Slide Stop, Magazine Release, Takedown Lever, Safety.",
+            "Semi-auto barrel = integral Chamber + Locking Lugs + Rifling + Muzzle.",
+            "3 Slide Functions: (1) Extract & Eject case, (2) Cock hammer/firing pin, (3) Feed top round into chamber."
         ]
     },
     {
@@ -574,18 +569,18 @@ const LESSONS_DATA = [
     {
         id: 4,
         number: "Lesson 4",
-        title: "Semi-Automatic Pistol Components, Parts of a Semi-Automatic Pistol Barrel & Functions of a Semi-Automatic Slide",
+        title: "Assuming a Two-Handed Grip, Thumb Position & Stance",
         duration: "2 Hours",
-        icon: "sliders-h",
-        summary: "Detailed anatomy of modern duty semi-automatic pistols (slide, frame, barrel, ejection port, slide stop, magazine release, takedown lever, safety, beavertail), integral barrel chamber & locking lugs, and the 3 mechanical functions of the reciprocating slide.",
+        icon: "hand-paper",
+        summary: "Building a repeatable high-tang two-handed pistol grip, critical thumb placement differences between revolvers and semi-automatic pistols to prevent cylinder-gap and slide-bite injuries, and the balanced, mobile tactical stance.",
         content: `
             <div class="lesson-learning-objectives">
                 <h4><i class="fas fa-bullseye"></i> Learning Objectives</h4>
                 <ul>
-                    <li>Identify all major assemblies and external controls on a duty semi-automatic pistol.</li>
-                    <li>Contrast semi-automatic barrel construction (integral <strong>chamber</strong> and <strong>locking lugs</strong>) against revolver barrels.</li>
-                    <li>Recite the <strong>3 mechanical functions of a semi-automatic slide</strong> during every firing cycle.</li>
-                    <li>Understand why magazine removal alone NEVER guarantees an empty chamber on a semi-automatic pistol.</li>
+                    <li>Establish a high, firm shooting-hand master grip with straight-to-the-rear grip pressure.</li>
+                    <li>Integrate the support hand with 360-degree heel-to-heel contact to eliminate open gaps on the grip panels.</li>
+                    <li>Execute the exact thumb placement difference between a <strong>Revolver</strong> (support thumb atop shooting thumb) and a <strong>Semi-Automatic Pistol</strong> (support thumb under shooting thumb).</li>
+                    <li>Assume an athletic, balanced tactical stance with weight forward on the balls of the feet to absorb recoil.</li>
                 </ul>
             </div>
 
@@ -593,161 +588,166 @@ const LESSONS_DATA = [
                 <div class="narration-header">
                     <div class="narrator-meta">
                         <span class="narrator-badge"><i class="fas fa-microphone-alt"></i> FIELD INSTRUCTOR NARRATION &amp; CASE STUDY</span>
-                        <h3 class="narration-title">Mastering the Machine That Protects Your Life</h3>
+                        <h3 class="narration-title">Why Bad Thumb Placement Draws Blood on the Firing Line</h3>
                         <span class="narrator-byline"><i class="fas fa-user-shield"></i> Lead Instructor Charles Young &bull; Platforms Training Academy &bull; 3 Min Read</span>
                     </div>
                 </div>
                 <div class="narration-body-text">
-                    <p>Over 90% of Illinois armed security officers qualify with and carry a modern 9mm semi-automatic pistol—whether a Glock 17/19, Smith &amp; Wesson M&amp;P, SIG Sauer P320, or Springfield XD. Yet if you ask an untrained shooter what actually happens in the 60 milliseconds after they press the trigger, most have no idea.</p>
-                    <p>Understanding how your slide, locking lugs, extractor, ejector, magazine spring, and slide stop work together is not trivia for gunsmiths—it is how you diagnose and fix a stoppage in the middle of a lethal-force fight without looking down in confusion. For example, when your slide locks open to the rear during a string of fire, is your gun jammed, or did the empty magazine follower push up the <strong>slide stop</strong> to tell you it's time for an emergency reload? Conversely, if your high thumb accidentally rides on top of that slide stop lever during recoil, your pistol will fail to lock back on an empty magazine—leaving you pressing a dead trigger when you need a reload most.</p>
-                    <p>Study the diagrams in this module until you can point to every lever, port, and lug blindfolded. On range day, when I say "lock your slide to the rear and show me clear," your hands will move with calm, professional certainty.</p>
+                    <p>Every weekend at Eagle Sports Range in Oak Forest, I can tell within three seconds of watching a student grip an unloaded pistol whether they paid attention in Lesson 4—or whether they learned their grip from Hollywood movies.</p>
+                    <p>Two mistakes injure untrained shooters faster than anything else. First, on a semi-automatic pistol, a student crosses their support-hand thumb high over the back of the grip behind the slide. The instant that 9mm fires, the steel slide slams rearward at vicious velocity, slicing two parallel railroad tracks across the knuckle of their thumb—classic "slide bite"—while simultaneously inducing a malfunction by slowing down the reciprocating slide.</p>
+                    <p>Second, a student who trained only on semi-autos picks up a .38 Special or .357 Magnum revolver and points both thumbs far forward alongside the cylinder. When a revolver fires, superheated high-pressure gas blasts sideways out of the microscopic barrel-cylinder gap like a cutting torch, searing any thumb extended next to that gap.</p>
+                    <p>Grip and stance are your recoil-management chassis. When the "V" web of your shooting hand sits high up into the backstrap/beavertail, the heel of your support hand locks flush into the exposed grip panel, your thumbs sit in the proper platform-specific configuration, and your upper body leans aggressively forward from the waist with weight on the balls of your feet, the pistol tracks flat and returns right back to your sight picture for follow-up shots.</p>
                 </div>
                 <div class="narration-footer-takeaway">
                     <strong><i class="fas fa-lightbulb" style="color:var(--brand-green);"></i> CRITICAL ON-THE-JOB MEMORY ANCHOR:</strong>
-                    Every time a semi-auto fires, the reciprocating slide performs 3 jobs: (1) Extracts &amp; ejects the spent case, (2) Cocks the hammer or striker/firing pin, and (3) Feeds the top cartridge from the magazine into the chamber.
+                    Revolver = Support-hand thumb lies ATOP shooting-hand thumb (away from cylinder gap). Semi-Automatic = Support-hand thumb lies UNDER shooting-hand thumb (thumbs forward, clear of reciprocating slide).
                 </div>
             </div>
 
-            <h3 id="sec4-1">1. Semi-Automatic Pistol Components</h3>
-            <p>A semi-automatic ("autoloading") pistol harnesses recoil energy to cycle the action automatically for each shot, firing <strong>one round per single press of the trigger</strong>:</p>
+            <h3 id="sec4-1">1. Assuming a Two-Handed Grip — Shooting Hand</h3>
+            <p>A consistent two-handed grip starts the moment your shooting hand makes contact with the holstered or cleared pistol:</p>
             <ul>
-                <li><strong>Frame (Receiver):</strong> Lower polymer or metal chassis housing the trigger group, grip panels/front strap/backstrap, <strong>beavertail</strong> (rear frame tang protecting the hand from slide bite), trigger guard, and magazine well.</li>
-                <li><strong>Action (Slide &amp; Internal Parts):</strong> The reciprocating steel <strong>slide</strong> riding on frame rails, containing the firing pin/striker, extractor, recoil spring assembly, and <strong>ejection port</strong>.</li>
-                <li><strong>Barrel (Inside of Slide):</strong> Houses the integral chamber, locking lugs, rifled bore, and muzzle.</li>
-                <li><strong>Magazine &amp; Magazine Release:</strong> Removable spring-loaded box storing cartridges vertically; pressing the <strong>magazine release</strong> button drops the magazine out of the grip well.</li>
-                <li><strong>Slide Stop (Slide Lock Lever):</strong> Pushed upward automatically by the magazine follower after the last round is fired to lock the slide open; also used manually to lock the slide rearward when clearing the pistol.</li>
-                <li><strong>Takedown Lever:</strong> Mechanical latch rotated or pulled down—ONLY after verifying the pistol is completely unloaded—to field-strip the slide assembly from the frame for cleaning.</li>
-                <li><strong>Safety (Thumb / Grip / Trigger Safety):</strong> Mechanical block designed to inhibit unintended firing (note: mechanical safeties supplement—never replace—Rule #1 and Rule #2!).</li>
+                <li><strong>High Backstrap Placement:</strong> Place the <strong>"V" (web) between the thumb and forefinger</strong> of your shooting hand as <strong>high as possible on the pistol backstrap</strong> (directly beneath the beavertail or frame tang). Leaving a gap below the tang increases muzzle flip because the bore axis sits higher above your wrist pivot.</li>
+                <li><strong>Lower Three Fingers &amp; Base of Thumb:</strong> Grip the pistol firmly using the base of your thumb and your <strong>lower three fingers</strong> (middle, ring, and little fingers) wrapped straight around the front strap.</li>
+                <li><strong>Straight Rearward Pressure:</strong> Apply grip pressure <strong>straight to the rear</strong> (front-to-back), keeping your trigger index finger indexed straight along the frame.</li>
+            </ul>
+
+            <h3 id="sec4-2">2. Assuming a Two-Handed Grip — Support Hand</h3>
+            <p>Once the shooting hand is anchored high on the backstrap, bring your support (non-shooting) hand up to complete 360-degree contact:</p>
+            <ul>
+                <li><strong>Wrap Support Fingers:</strong> Wrap the four fingers of your support hand firmly over the knuckles of your shooting-hand lower three fingers, snugging right underneath the trigger guard.</li>
+                <li><strong>Heel-to-Heel Contact:</strong> Rotate your support wrist slightly forward (camming the wrist) and bring the <strong>heel (meat) of the support hand firmly into the exposed grip panel against the heel of the shooting hand</strong>. Friction between palm skin and textured grip panels dramatically improves recoil control.</li>
             </ul>
 
             <div class="armed-slide-grid">
                 <figure class="armed-slide-figure">
                     <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_24_semiauto_parts1.jpg" alt="Semi-Automatic Pistol Major Groups">
+                        <img src="assets/slide_09_grip_part1.jpg" alt="Assuming a Two-Handed Grip Step 1">
                     </div>
                     <figcaption>
-                        <strong>Semi-Auto Anatomy (Part 1) &bull; Major Assemblies</strong>
-                        Action (slide &amp; internal parts), Barrel (inside slide), Frame, and protective Beavertail.
+                        <strong>Step 1 &bull; Shooting-Hand Master Grip</strong>
+                        Web ("V") high on the backstrap; grip with base of thumb and lower three fingers; trigger finger indexed along frame.
                     </figcaption>
                 </figure>
                 <figure class="armed-slide-figure">
                     <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_25_semiauto_parts2.jpg" alt="Semi-Automatic Pistol Sights, Grip & Ejection Port">
+                        <img src="assets/slide_10_grip_part2.jpg" alt="Assuming a Two-Handed Grip Step 2">
                     </div>
                     <figcaption>
-                        <strong>Semi-Auto Anatomy (Part 2) &bull; Sights, Ejection Port &amp; Grip</strong>
-                        Front sight, rear sight, ejection port, trigger guard, front strap, backstrap, and grip panels.
-                    </figcaption>
-                </figure>
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_26_semiauto_parts3.jpg" alt="Semi-Automatic Pistol Operating Controls">
-                    </div>
-                    <figcaption>
-                        <strong>Semi-Auto Anatomy (Part 3) &bull; Controls &amp; Magazine</strong>
-                        Slide, slide stop, takedown lever, safety, hammer/spur, trigger, magazine release, and magazine.
+                        <strong>Step 2 &bull; Support-Hand Integration</strong>
+                        Wrap support-hand fingers over shooting-hand fingers and press heel of support hand firmly against heel of shooting hand.
                     </figcaption>
                 </figure>
             </div>
 
-            <h3 id="sec4-2">2. Parts of a Semi-Automatic Pistol Barrel &amp; Rifling</h3>
-            <p>Unlike a revolver (where chambers sit inside the cylinder), a semi-automatic pistol barrel contains four critical integrated features:</p>
-            <ol>
-                <li><strong>Chamber:</strong> The enlarged rear section of the barrel machined to the exact dimensions of a single cartridge where ignition occurs.</li>
-                <li><strong>Locking Lugs / Chamber Hood:</strong> Precision steel lugs on the barrel that lock into matching recesses inside the slide (or ejection port) at the moment of firing, keeping the breech safely locked until chamber pressure drops to a safe level.</li>
-                <li><strong>Rifling:</strong> Spiraling lands and grooves inside the bore that spin-stabilize the projectile.</li>
-                <li><strong>Muzzle:</strong> The forward exit crown of the barrel—the final point of contact with the bullet, which must be protected from dents or nicks to preserve accuracy.</li>
-            </ol>
+            <h3 id="sec4-3">3. Thumb Position — The Two-Handed Grip</h3>
+            <p>Because revolvers and semi-automatic pistols vent gas and cycle moving steel differently, thumb placement MUST match the platform:</p>
+            <div class="callout tip">
+                <strong>MANDATORY PLATFORM THUMB PLACEMENT RULES:</strong>
+                <ul>
+                    <li><strong>REVOLVER:</strong> The <strong>support-hand thumb lies ATOP (curled down over) the shooting-hand thumb</strong> on the side/rear of the grip. <em>Why?</em> Never extend thumbs forward near the front of a revolver cylinder where high-pressure hot gas escapes sideways from the barrel-cylinder gap!</li>
+                    <li><strong>SEMI-AUTOMATIC PISTOL:</strong> The <strong>support-hand thumb is placed UNDER the shooting-hand thumb</strong>, pointing forward along the frame below the slide ("thumbs-forward" grip). <em>Why?</em> Never cross either thumb behind the rear of the slide where the reciprocating slide will lacerate your thumb ("slide bite"), and avoid pressing down or up on the slide stop lever!</li>
+                </ul>
+            </div>
 
             <figure class="armed-slide-figure">
                 <div class="armed-slide-img-wrap">
-                    <img src="assets/slide_27_semiauto_barrel.jpg" alt="Parts of a Semi-Automatic Pistol Barrel">
+                    <img src="assets/slide_11_thumb_position.jpg" alt="Thumb Position Two-Handed Grip Revolver vs Semi-Automatic">
                 </div>
                 <figcaption>
-                    <strong>Academy Technical Reference &bull; Semi-Automatic Barrel Components</strong>
-                    Integral Chamber, Locking Lugs, internal Rifling, and Muzzle crown.
+                    <strong>Academy Technical Reference &bull; Revolver vs. Semi-Automatic Thumb Position</strong>
+                    Left: Revolver (support-hand thumb lies atop shooting-hand thumb). Right: Semi-Automatic (support-hand thumb rests under shooting-hand thumb).
                 </figcaption>
             </figure>
 
-            <h3 id="sec4-3">3. Functions of a Semi-Automatic Slide</h3>
-            <div class="callout warning">
-                <strong>MEMORIZE THE 3 FUNCTIONS OF A SEMI-AUTOMATIC SLIDE:</strong>
-                <p>When a cartridge fires (or when the shooter manually racks the slide completely to the rear and releases it), the slide performs three sequential mechanical functions:</p>
-                <ol>
-                    <li><strong>Rearward Stroke — EXTRACTING &amp; EJECTING:</strong> Extracts the fired (or chambered) case from the chamber via the extractor claw and ejects it clear of the pistol through the ejection port.</li>
-                    <li><strong>Rearward Stroke — COCKING:</strong> Cocks the external hammer or resets/cocks the internal firing pin / striker mechanism.</li>
-                    <li><strong>Forward Stroke — FEEDING &amp; CHAMBERING:</strong> Driven forward by the compressed recoil spring, strips and feeds the top cartridge from the magazine up the feed ramp into the barrel chamber, locking into battery.</li>
-                </ol>
-            </div>
+            <h3 id="sec4-4">4. Stance</h3>
+            <p>Your shooting stance must serve as a <strong>stable yet mobile platform</strong> capable of absorbing recoil and allowing rapid 360-degree movement toward cover:</p>
+            <ul>
+                <li><strong>Foot Placement:</strong> Feet positioned approximately <strong>shoulder-width apart</strong> (either squared or half-step staggered with support foot slightly forward).</li>
+                <li><strong>Knee Flexion:</strong> <strong>Knees slightly bent</strong> (athletic shock absorbers—never lock your knees).</li>
+                <li><strong>Weight Distribution:</strong> Body weight resting forward on the <strong>balls of the feet</strong> (never leaning back on your heels, where recoil or a physical shove will knock you off balance).</li>
+                <li><strong>Upper Body Alignment:</strong> Upper and lower body balanced, with the <strong>upper body facing the target and leaning aggressively forward at the waist</strong> ("nose over toes").</li>
+            </ul>
+
+            <figure class="armed-slide-figure">
+                <div class="armed-slide-img-wrap">
+                    <img src="assets/slide_12_tactical_stance.jpg" alt="Tactical Shooting Stance Diagram">
+                </div>
+                <figcaption>
+                    <strong>Academy Technical Reference &bull; Proper Shooting Stance</strong>
+                    Feet shoulder-width apart, knees slightly bent, weight on the balls of the feet, upper body facing target and leaning aggressively forward at the waist.
+                </figcaption>
+            </figure>
         `,
         scenarioSimulation: {
-            title: "Tactical Scenario: Racking the Slide While Riding It Forward",
-            setup: "On the range, a fellow student inserts a loaded 10-round magazine into their semi-automatic pistol, pulls the slide back halfway, and keeps their hand gripping the slide to 'ease it gently forward' instead of pulling all the way back and releasing it cleanly. The pistol stops out of battery.",
-            question: "Based on the 3 functions of a semi-automatic slide, why did easing ('riding') the slide forward cause a stoppage?",
+            title: "Tactical Scenario: Qualifying with Both Duty Semi-Auto and Backup Revolver",
+            setup: "During armed security pre-qualification dry practice, you transition from a 9mm semi-automatic duty pistol to a .38 Special revolver. You notice your partner extending their support thumb straight forward alongside the front seam of the revolver's cylinder.",
+            question: "Why must you immediately coach your partner to change their thumb position on the revolver?",
             options: [
                 {
-                    text: "The compressed recoil spring needs its full forward velocity—unimpeded by the shooter's hand—to strip the top cartridge from the magazine, feed it up the ramp into the chamber, and lock the barrel locking lugs into battery.",
+                    text: "Extending the support thumb beside a revolver's barrel-cylinder gap exposes the thumb to superheated, high-pressure propellant gases; on a revolver, the support-hand thumb must lie ATOP the shooting-hand thumb.",
                     correct: true,
-                    feedback: "CORRECT! Pull the slide briskly all the way to its rear stop and release it cleanly ('slingshot' or overhand release) so the recoil spring drives the slide forward with full force to feed and lock into battery."
+                    feedback: "CORRECT! On a revolver, hot high-pressure gases escape laterally through the cylinder-barrel gap upon firing. Locking the support-hand thumb atop the shooting-hand thumb keeps digits safely behind the cylinder face."
                 },
                 {
-                    text: "Semi-automatic slides only move forward when you pull the trigger twice rapidly.",
+                    text: "Because on a revolver, the entire top barrel slides backward three inches during recoil.",
                     correct: false,
-                    feedback: "INCORRECT. Pulling the trigger never closes an out-of-battery slide; the recoil spring drives the slide forward."
+                    feedback: "INCORRECT. Revolvers have fixed barrels that do not reciprocate rearward; semi-automatic pistols have reciprocating slides."
                 },
                 {
-                    text: "Because semi-automatic barrels do not have chambers or locking lugs.",
+                    text: "Thumb placement makes zero difference on any handgun as long as you lean backward on your heels.",
                     correct: false,
-                    feedback: "INCORRECT. Semi-automatic barrels feature both an integral chamber and locking lugs that lock into the slide."
+                    feedback: "INCORRECT. Both improper thumb placement and leaning backward on your heels compromise safety and recoil control."
                 }
             ],
-            illustration: "assets/slide_26_semiauto_parts3.jpg"
+            illustration: "assets/slide_11_thumb_position.jpg"
         },
         checkOnLearning: [
             {
                 id: "c4_1",
-                question: "Which of the following accurately lists all THREE mechanical functions performed by a semi-automatic pistol slide during cycling?",
+                question: "When establishing a two-handed grip on a SEMI-AUTOMATIC pistol, where should the support-hand thumb be positioned?",
                 options: [
-                    "Spinning the cylinder, cooling the barrel, and engaging the thumb safety",
-                    "Extracting & ejecting the fired case, cocking the hammer or firing pin, and feeding the top cartridge from the magazine into the chamber",
-                    "Weighing the magazine, adjusting the rear sight, and polishing the feed ramp",
-                    "Releasing the magazine onto the floor after every shot"
+                    "Crossed tightly behind the rear of the slide",
+                    "Under the shooting-hand thumb, pointing forward along the frame",
+                    "Hooked inside the trigger guard next to the index finger",
+                    "Wrapped over the top of the ejection port"
                 ],
-                correctAnswer: "Extracting & ejecting the fired case, cocking the hammer or firing pin, and feeding the top cartridge from the magazine into the chamber",
+                correctAnswer: "Under the shooting-hand thumb, pointing forward along the frame",
                 remediationTarget: "sec4-3",
-                explanation: "During rearward and forward travel, the slide (1) extracts and ejects the case, (2) cocks the hammer or firing pin, and (3) feeds the top cartridge from the magazine into the chamber."
+                explanation: "On a semi-automatic pistol, the support-hand thumb rests UNDER the shooting-hand thumb along the frame so neither thumb is struck by the rearward-moving slide."
             },
             {
                 id: "c4_2",
-                question: "Which barrel feature is found on a locked-breech semi-automatic pistol barrel to lock the barrel and slide together during peak firing pressure?",
+                question: "Where should the shooter's body weight rest when assuming a proper shooting stance?",
                 options: [
-                    "Ejector Rod",
-                    "Cylinder Release Latch",
-                    "Locking Lugs",
-                    "Grip Panels"
+                    "Back on the heels with knees locked straight",
+                    "Entirely on the outside edge of the right foot",
+                    "On the balls of the feet, with knees slightly bent and upper body leaning aggressively forward at the waist",
+                    "Flat-footed while leaning backward from the shoulders"
                 ],
-                correctAnswer: "Locking Lugs",
-                remediationTarget: "sec4-2",
-                explanation: "Semi-automatic barrels feature an integral chamber, locking lugs, rifling, and muzzle. The locking lugs mate with the slide until pressure drops safely."
+                correctAnswer: "On the balls of the feet, with knees slightly bent and upper body leaning aggressively forward at the waist",
+                remediationTarget: "sec4-4",
+                explanation: "A proper stance places feet shoulder-width apart, knees slightly bent, body weight on the balls of the feet, and the upper body facing the target leaning aggressively forward at the waist."
             },
             {
                 id: "c4_3",
-                question: "What protects the web of the shooter's hand from being pinched or cut by the rearward-moving slide on a semi-automatic pistol?",
+                question: "When gripping a pistol with the shooting hand, how is the 'V' between the thumb and forefinger positioned?",
                 options: [
-                    "The Front Sight",
-                    "The Beavertail (rear frame tang)",
-                    "The Magazine Baseplate",
-                    "The Muzzle Crown"
+                    "Halfway down the grip so two inches of backstrap remain visible above the hand",
+                    "Placed high on the pistol backstrap, gripping with the base of the thumb and lower three fingers with pressure straight to the rear",
+                    "Offset to the left side of the trigger guard",
+                    "Pinching only the bottom magazine baseplate"
                 ],
-                correctAnswer: "The Beavertail (rear frame tang)",
+                correctAnswer: "Placed high on the pistol backstrap, gripping with the base of the thumb and lower three fingers with pressure straight to the rear",
                 remediationTarget: "sec4-1",
-                explanation: "The beavertail extends rearward at the top of the backstrap, allowing a high grip while shielding the web of the hand from the reciprocating slide."
+                explanation: "Placing the web ('V') high on the backstrap reduces muzzle flip and aligns the pistol with the forearm bones."
             }
         ],
         takeaways: [
-            "Master every semi-auto control: Slide, Ejection Port, Slide Stop, Magazine Release, Takedown Lever, Safety.",
-            "Semi-auto barrel = integral Chamber + Locking Lugs + Rifling + Muzzle.",
-            "3 Slide Functions: (1) Extract & Eject case, (2) Cock hammer/firing pin, (3) Feed top round into chamber."
+            "Place shooting-hand 'V' high on the backstrap; apply grip pressure straight to the rear.",
+            "Eliminate grip gaps: press heel of support hand firmly against heel of shooting hand.",
+            "Revolver: support thumb ATOP shooting thumb. Semi-Auto: support thumb UNDER shooting thumb.",
+            "Stance: feet shoulder-width, knees slightly bent, weight on balls of feet, aggressive forward waist lean."
         ]
     },
     {
@@ -1166,43 +1166,120 @@ const LESSONS_DATA = [
                 </div>
             </div>
 
-            <h3 id="sec7-1">1. Cartridge Malfunctions: Misfire, Hangfire &amp; Squib Load</h3>
-            <p>Ammunition malfunctions originate inside the cartridge components rather than the pistol's feeding cycle:</p>
+            <h3 id="sec7-1">1. Cartridge Malfunctions: Misfire vs. Hangfire (In-Depth Analysis) &amp; Squib Load</h3>
+            <p>Ammunition malfunctions originate inside the chemical ignition chain of the cartridge rather than the pistol's mechanical feeding cycle. Every armed officer must master the exact mechanical, chemical, and tactical difference between a <strong>Misfire</strong>, a <strong>Hangfire</strong>, and a <strong>Squib Load</strong>:</p>
+
+            <h4>A. Misfire vs. Hangfire — Why They Look Identical at Trigger Press</h4>
+            <p>At the exact millisecond you press the trigger and hear an unexpected <em>"Click"</em> with zero recoil, <strong>a Misfire and a Hangfire look, sound, and feel 100% identical</strong>—yet one is an inert cartridge and the other is a live round smoldering toward full 35,000+ PSI detonation:</p>
             <ul>
-                <li><strong>1. MISFIRE:</strong> Complete <strong>failure of a cartridge to ignite</strong> after the primer or case rim is struck by the firing pin (you press the trigger, hear <em>click</em>, and nothing fires). <em>Causes:</em> Either a defect in the cartridge (dead/contaminated primer) OR a defect in the pistol (broken/fouled firing pin or weak mainspring).</li>
-                <li><strong>2. HANGFIRE:</strong> A <strong>perceptible delay in the ignition of a cartridge</strong> after the primer or case rim has been struck by the firing pin—often lasting several seconds due to degraded/moist priming compound or propellant.
+                <li><strong>1. MISFIRE (Complete Failure to Ignite):</strong> Complete failure of a chambered cartridge to fire after the primer cup (center-fire) or case rim (rimfire) is struck by the firing pin or striker. Zero combustion ever takes place.
+                    <ul>
+                        <li><strong>Ammunition-Side Root Causes:</strong> Missing or manufacturing-defective priming compound pellet; <strong>penetrating gun oil or aerosol cleaning solvent</strong> wicking past the primer cup seal and chemically neutralizing the primer compound (which is why duty ammunition must never be sprayed with gun oil!); crushed or improperly seated primer anvil; or moisture corrosion from improper storage.</li>
+                        <li><strong>Pistol-Side Root Causes ("Light Primer Strike"):</strong> Carbon sludge, brass shavings, or heavy grease/oil inside the striker channel cushioning the firing pin; a chipped, peened, or broken firing-pin tip; a weakened mainspring/striker spring; or a slide resting slightly out of full battery lockup.</li>
+                        <li><strong>Post-Wait Diagnostic Inspection:</strong> Once the mandatory 30-second wait expires and the round is safely ejected onto the bench, inspect the brass base: a <strong>deep, centered firing-pin dimple</strong> confirms a dead/defective cartridge primer (dispose safely in the range's red misfire/dud container—never ordinary trash), whereas a <strong>shallow, off-center, or missing dent</strong> warns of a mechanical pistol problem requiring armorer servicing.</li>
+                    </ul>
+                </li>
+                <li><strong>2. HANGFIRE (Delayed Cartridge Ignition — The Smoldering Fuse):</strong> A <strong>perceptible time delay</strong>—lasting anywhere from a fraction of a second up to several seconds—between the firing pin striking the primer and full detonation of the main propellant charge.
+                    <ul>
+                        <li><strong>Internal Chemical Physics:</strong> Moisture-degraded priming compound, clumped/aged smokeless powder, or a partially fouled flash hole causes the primer spark to <strong>smolder slowly through the flash hole like a fuse</strong> before suddenly flashing the main propellant bed to peak operating pressure.</li>
+                        <li><strong>Two Catastrophic Dangers of Reacting Prematurely on the Range:</strong>
+                            <ol>
+                                <li><em>Wandering Muzzle Negligent Discharge:</em> Untrained shooters startled by a <em>"Click"</em> frequently drop their wrists, turn toward the instructor, or tilt the pistol sideways toward a neighboring stall right as the delayed cartridge fires down the barrel.</li>
+                                <li><em>Out-of-Battery Case Rupture Explosion:</em> If a shooter immediately racks the slide open at 1–2 seconds just as the smoldering powder detonates <strong>outside the steel chamber wall</strong>, the thin unsupported brass case explodes violently out the open ejection port—driving molten brass fragments, burning powder, and magazine shrapnel into the shooter's face, eyes, and support hand.</li>
+                            </ol>
+                        </li>
+                    </ul>
                     <div class="callout warning">
-                        <strong>THE MANDATORY 30-SECOND HANGFIRE RULE:</strong> When a cartridge fails to fire immediately in a non-lethal training environment, you CANNOT initially tell whether it is a harmless Misfire or a ticking Hangfire! Because opening the slide or laying the gun on the bench during a delayed ignition could cause an out-of-battery explosion or negligent injury, <strong>keep the pistol pointed in a safe direction downrange for AT LEAST 30 SECONDS before opening the action to remove the cartridge!</strong>
+                        <strong>THE MANDATORY 30-SECOND HANGFIRE RULE (TRAINING vs. LETHAL DEFENSE):</strong>
+                        <p>During all non-lethal training, qualification, and range practice, whenever a cartridge fails to fire upon trigger press, you MUST treat every <em>"Click"</em> as a live Hangfire: <strong>maintain a firm two-handed grip, index your trigger finger straight along the frame outside the trigger guard, and keep the muzzle pointed straight downrange at the backstop for AT LEAST 30 FULL SECONDS before opening the action!</strong> <em>(At Eagle Sports Range, keep the muzzle pointed downrange and raise your non-shooting hand for the Range Safety Officer. Note: Only during an active, real-world imminent deadly-force encounter under 720 ILCS 5/7-1—where waiting 30 seconds would cost human life—do you transition immediately to cover and execute immediate-action "Tap, Rack" to chamber a fresh round.)</em></p>
                     </div>
                 </li>
-                <li><strong>3. SQUIB LOAD:</strong> A cartridge that develops <strong>less than normal pressure upon ignition</strong> (e.g., missing or contaminated powder charge where only the primer fires), causing the <strong>bullet to fail to exit the muzzle and lodge inside the barrel bore</strong>!
+            </ul>
+
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les07_misfire_primer_strike.jpg" alt="Macro inspection of an ejected unfired 9mm Luger cartridge showing a clear central firing-pin dimple on the primer cup beside a cleared pistol" loading="lazy">
+                </div>
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-search"></i> MALFUNCTION DIAGNOSIS 7.1</span>
+                        <span class="armed-scenario-title">Misfire Primer Forensics — Dead Cartridge Primer vs. Mechanical Light Strike</span>
+                    </div>
+                    <p class="armed-scenario-desc"><strong>Diagnostic Breakdown:</strong> After holding the pistol pointed safely downrange for a full 30 seconds and locking the slide open to eject the non-firing 9mm cartridge, a gloved instructor illuminates the case head with a penlight. The intact unfired round displays a crisp, deep, centered firing-pin dimple in the silver primer cup—proving the pistol's striker functioned properly, while dead or oil-contaminated priming compound caused a true <strong>Misfire</strong>.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-cogs"></i> Cartridge vs. Pistol Root Causes</span>
+                            <strong>Deep Centered Dent:</strong> Inert, moisture-damaged, or oil-contaminated primer (ammunition failure). <strong>Shallow or Absent Dent:</strong> Gummed striker channel, broken firing-pin tip, weak striker spring, or out-of-battery slide (firearm failure).
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-shield-alt"></i> Duty Ammunition &amp; Disposal Rules</span>
+                            Never spray CLP or gun oil directly onto loaded magazines or holstered duty rounds, rotate carry ammunition periodically, and deposit ejected misfired rounds exclusively into the range's designated misfire/dud container.
+                        </div>
+                    </div>
+                </figcaption>
+            </figure>
+
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les07_hangfire_30sec_hold.jpg" alt="Armed security trainee on an indoor firing range holding steady two-handed downrange aim with straight indexed trigger finger while a Range Safety Officer times 30 seconds on a stopwatch" loading="lazy">
+                </div>
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-stopwatch"></i> RANGE PROTOCOL 7.2</span>
+                        <span class="armed-scenario-title">Hangfire Discipline — Enforcing the Mandatory 30-Second Safe-Direction Hold</span>
+                    </div>
+                    <p class="armed-scenario-desc"><strong>Scenario Breakdown:</strong> Inside an indoor qualification stall, an armed security trainee experiences a sudden <em>"Click"</em> with no discharge. Rather than pulling back the slide or turning toward the bench, the trainee locks into a steady two-handed grip aimed squarely at the downrange silhouette with trigger finger indexed straight outside the guard while the Range Safety Officer verifies a full <strong>30-second countdown</strong> on a stopwatch.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-exclamation-triangle"></i> Why 30 Seconds Saves Eyes &amp; Hands</span>
+                            If a smoldering hangfire ignites 2 to 10 seconds late, keeping the breech locked and muzzle downrange sends the bullet safely into the backstop instead of exploding an unsupported brass case out an open ejection port.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-clipboard-check"></i> Eagle Sports Range Qualification Procedure</span>
+                            During live-fire qualification: (1) Keep muzzle pointed downrange, (2) Index finger straight off the trigger, (3) Wait at least 30 full seconds (raising your support hand when safe to alert the RSO) before clearing the chamber.
+                        </div>
+                    </div>
+                </figcaption>
+            </figure>
+
+            <h4>B. Squib Load — Under-Pressure Bore Obstruction &amp; Catastrophic Barrel Rupture Hazard</h4>
+            <ul>
+                <li><strong>3. SQUIB LOAD (Projectile Wedged Inside the Barrel Bore):</strong> A dangerous cartridge malfunction in which ignition develops <strong>drastically less than normal chamber pressure</strong>—most commonly because a factory or reloaded cartridge lacks a main smokeless powder charge (so <strong>only the primer detonates</strong> at ~300–800 PSI instead of 35,000 PSI) or the powder was severely contaminated. That weak primer pop unseats the copper-jacketed bullet from the brass case and <strong>drives it 1 to 3 inches into the rifled barrel bore, wedging it solid like a steel plug</strong>!
                     <ul>
-                        <li><strong>3 Warning Signs of a Squib Load:</strong> (1) <strong>Reduced Noise</strong> (a quiet "pop" or "pfft" instead of a sharp "bang"), (2) <strong>Reduced Muzzle Flash</strong>, and (3) <strong>Reduced Recoil</strong> (slide often fails to cycle).</li>
-                        <li><strong>Mandatory Action:</strong> <strong>STOP FIRING IMMEDIATELY!</strong> Never "Tap, Rack" a suspected squib! Clear the firearm completely (remove magazine, lock slide open, verify empty chamber) and inspect the barrel bore from the chamber end (or insert a cleaning rod) to verify no bullet is obstructing the bore.</li>
+                        <li><strong>The 3 Unmistakable Sensory Warning Signs:</strong>
+                            <ol>
+                                <li><strong>Reduced Noise:</strong> A faint, muffled <em>"pop"</em>, <em>"pfft"</em>, or <em>"click-hiss"</em> instead of a sharp supersonic crack (easily missed if neighboring lanes are firing loudly—stay tuned to YOUR gun!).</li>
+                                <li><strong>Reduced / Absent Muzzle Flash:</strong> Little or no forward flash, often accompanied by dark wisps of primer smoke curling backward out of the ejection port because the plugged barrel blocks forward gas exit.</li>
+                                <li><strong>Reduced / Zero Recoil:</strong> Virtually no upward muzzle flip in your wrists, and on a semi-automatic pistol the slide frequently fails to cycle fully or eject the spent case.</li>
+                            </ol>
+                        </li>
+                        <li><strong>Mandatory Life-Safety Protocol:</strong> <strong>STOP FIRING IMMEDIATELY! NEVER perform "Tap, Rack" after a suspected squib!</strong> Firing a second live 35,000 PSI round into an obstructed barrel traps colliding shockwaves exceeding 100,000+ PSI—bulging, splitting, or shattering the barrel and frame in your hands. Remove the magazine, lock the slide open, verify the chamber is completely empty, field-strip the barrel (or insert a brass range rod from the <strong>chamber end</strong>—never look down the muzzle of an assembled pistol!), and confirm unobstructed daylight through the bore before resuming fire.</li>
                     </ul>
                 </li>
             </ul>
 
-            <div class="armed-slide-grid">
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_50_hangfire.jpg" alt="Hangfire 30-Second Safe Direction Rule">
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les07_squib_load_bore_obstruction.jpg" alt="Gunsmith cutaway steel 9mm pistol barrel on an armorer mat showing a copper-jacketed 9mm projectile wedged halfway inside the spiral-rifled bore beside a brass clearing rod" loading="lazy">
+                </div>
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-skull-crossbones"></i> CRITICAL HAZARD 7.3</span>
+                        <span class="armed-scenario-title">Squib Load Anatomy — Projectile Lodged Inside the Rifled Barrel Bore</span>
                     </div>
-                    <figcaption>
-                        <strong>Cartridge Malfunction &bull; Hangfire Protocol</strong>
-                        Perceptible ignition delay after firing pin strike—keep muzzle pointed downrange for at least 30 seconds before opening the action.
-                    </figcaption>
-                </figure>
-                <figure class="armed-slide-figure">
-                    <div class="armed-slide-img-wrap">
-                        <img src="assets/slide_52_squib_load.jpg" alt="Squib Load Bullet Lodged in Bore">
+                    <p class="armed-scenario-desc"><strong>Armorer Cutaway Breakdown:</strong> This precision-milled 9mm steel training barrel reveals what happens internally during a <strong>Squib Load</strong>: without main powder pressure, primer gas alone drove the copper-jacketed projectile out of the case mouth and wedged it tightly halfway down the spiral lands and grooves—completely sealing the bore.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-bell"></i> Three Sensory Triggers to Cease Fire</span>
+                            Memorize for your written exam and firing line: <strong>(1) Reduced Noise</strong> (quiet pop), <strong>(2) Reduced Muzzle Flash</strong>, and <strong>(3) Reduced Recoil</strong>. Any one of these demands an immediate cease-fire and bore check.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-tools"></i> Safe Clearing &amp; Rod Extraction</span>
+                            Drop magazine &rarr; lock slide open &rarr; verify empty chamber &rarr; remove barrel (or pass a solid brass clearing rod from the chamber end) to verify the bore is clear. Lodged squib bullets must be driven out gently by an armorer/RSO with a brass rod before firing again.
+                        </div>
                     </div>
-                    <figcaption>
-                        <strong>Cartridge Malfunction &bull; Squib Load Obstruction</strong>
-                        Under-pressure ignition leaves a bullet wedged inside the bore—firing a second round behind it causes catastrophic barrel rupture!
-                    </figcaption>
-                </figure>
-            </div>
+                </figcaption>
+            </figure>
 
             <h3 id="sec7-2">2. Pistol Malfunctions: Failure to Feed, Failure to Extract &amp; Double Feed</h3>
             <p>Mechanical cycle malfunctions interrupt one of the slide's 3 mechanical functions:</p>
@@ -1253,7 +1330,7 @@ const LESSONS_DATA = [
                     feedback: "INCORRECT. NEVER point a firearm at your face or look into the muzzle of an uncleared firearm (violates Rule #1)."
                 }
             ],
-            illustration: "assets/slide_52_squib_load.jpg"
+            illustration: null
         },
         checkOnLearning: [
             {
@@ -1555,32 +1632,71 @@ const LESSONS_DATA = [
             </div>
 
             <h3 id="sec9-1">1. Illinois Statutory Standard for Deadly Force (720 ILCS 5/7-1 &amp; 5/2-8)</h3>
-            <p>As a licensed armed security officer in Illinois, you possess <strong>no special police immunity</strong>—your authority to use force is governed strictly by Article 7 of the Illinois Criminal Code of 2012:</p>
+            <p>As a licensed armed security officer in Illinois, you possess <strong>no sovereign police qualified immunity</strong>—every time you place your hand on your firearm, your actions are judged strictly under Article 7 of the Illinois Criminal Code of 2012:</p>
             <ul>
-                <li><strong>Use of Force in Defense of Person (720 ILCS 5/7-1(a)):</strong> A person is justified in the use of force which is intended or likely to cause <strong>death or great bodily harm ONLY if they reasonably believe</strong> that such force is necessary to prevent:
+                <li><strong>Use of Force in Defense of Person (720 ILCS 5/7-1(a)):</strong> A person is justified in the use of force which is intended or likely to cause <strong>death or great bodily harm ONLY if they reasonably believe</strong> that such force is immediately necessary to prevent:
                     <ol>
                         <li><strong>Imminent death or great bodily harm</strong> to themselves or another person; OR</li>
-                        <li>The commission of a <strong>Forcible Felony</strong>.</li>
+                        <li>The active commission of a <strong>Forcible Felony</strong>.</li>
                     </ol>
                 </li>
-                <li><strong>What Is a "Forcible Felony"? (720 ILCS 5/2-8):</strong> Defined specifically by statute as treason, first-degree murder, second-degree murder, predatory criminal sexual assault of a child, aggravated criminal sexual assault, criminal sexual assault, robbery, burglary, residential burglary, aggravated arson, arson, aggravated kidnaping, kidnaping, aggravated battery resulting in great bodily harm or permanent disability/disfigurement, and <em>"any other felony which involves the use or threat of physical force or violence against any individual."</em></li>
-                <li><strong>Defense of Other Property (720 ILCS 5/7-3):</strong> Deadly force may <strong>NEVER</strong> be used solely to prevent trespass or theft/interference with personal/commercial property unless a Forcible Felony involving threat of violence to a person is actively occurring.</li>
+                <li><strong>What Is a "Forcible Felony"? (720 ILCS 5/2-8):</strong> Defined specifically by Illinois statute as treason, first-degree murder, second-degree murder, predatory criminal sexual assault of a child, aggravated criminal sexual assault, criminal sexual assault, robbery, burglary, residential burglary, aggravated arson, arson, aggravated kidnaping, kidnaping, aggravated battery resulting in great bodily harm or permanent disability/disfigurement, and <em>"any other felony which involves the use or threat of physical force or violence against any individual."</em> <em>(Critical Legal Note: Under Illinois appellate precedent, a commercial property break-in that poses zero threat of violence to any human being does NOT justify shooting a non-violent intruder!)</em></li>
+            </ul>
+
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les09_forcible_felony_defense.jpg" alt="Uniformed armed security officer using a marble pillar for cover with trigger-finger discipline while commanding a masked intruder armed with a machete away from a cornered civilian employee" loading="lazy">
+                </div>
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-gavel"></i> APPLIED SCENARIO 9.1</span>
+                        <span class="armed-scenario-title">Justified Lethal-Force Threshold — Imminent Death, Great Bodily Harm &amp; Forcible Felony (720 ILCS 5/7-1)</span>
+                    </div>
+                    <p class="armed-scenario-desc"><strong>Field Scenario:</strong> At 9:40 PM inside a commercial financial lobby, a masked intruder forces entry brandishing an 18-inch steel machete, grabs a closing-shift employee by the shoulder against a locked teller window, and raises the blade to strike. Positioned behind a solid marble structural column with a clear masonry wall backstop behind the attacker, the uniformed armed security officer draws her 9mm duty pistol, maintains strict trigger-finger indexing while issuing an urgent verbal command (<em>"Security! Drop the blade now!"</em>), and is legally prepared to fire if the attacker continues his lethal swing.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-balance-scale"></i> Why 720 ILCS 5/7-1 &amp; 5/2-8 Are Satisfied</span>
+                            All 3 AOJ pillars exist right now: <strong>Ability</strong> (lethal edged weapon), <strong>Opportunity</strong> (arm's-reach distance to victim with no barrier), and <strong>Jeopardy</strong> (raised blade during an Armed Robbery / Aggravated Kidnaping Forcible Felony threatening imminent death or great bodily harm to an innocent person).
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-crosshairs"></i> Tactical &amp; De-Escalation Discipline</span>
+                            Use hard structural cover, verify Rule #4 (solid backstop with no innocent bystanders behind the threat), give a clear verbal warning if time permits, and remember: the instant the suspect drops the machete and surrenders, your justification to shoot ends immediately.
+                        </div>
+                    </div>
+                </figcaption>
+            </figure>
+
+            <ul>
+                <li><strong>Defense of Other Property (720 ILCS 5/7-3):</strong> Deadly force may <strong>NEVER</strong> be used solely to prevent trespass, vandalism, or theft/interference with commercial or personal property unless an active violent Forcible Felony threatening human life or great bodily harm is occurring right now.</li>
                 <li><strong>Strict Prohibitions — Warning Shots, Fleeing Suspects &amp; Initial Aggressors (720 ILCS 5/7-4):</strong>
                     <ul>
-                        <li><strong>NO Warning Shots:</strong> Firing a "warning shot" into the air or pavement constitutes reckless/aggravated discharge of a firearm and proves deadly force wasn't strictly necessary on a target.</li>
-                        <li><strong>NO Shooting Non-Dangerous Fleeing Suspects:</strong> Once a threat ceases, surrenders, drops the weapon, or flees without presenting an imminent lethal danger to anyone, deadly force MUST stop immediately.</li>
-                        <li><strong>Totality of Force Continuum:</strong> Always use verbal de-escalation, presence, distance, and non-lethal options whenever safe; deadly force is the absolute last resort.</li>
+                        <li><strong>NO Warning Shots:</strong> Firing a "warning shot" into the air, ceiling, or asphalt constitutes felony Reckless Discharge or Aggravated Discharge of a Firearm (720 ILCS 5/24-1.2 &amp; 24-1.5), risks killing innocent bystanders blocks away, and legally undercuts any claim that lethal force on target was unavoidable.</li>
+                        <li><strong>NO Shooting Non-Dangerous Fleeing Suspects:</strong> Once a suspect drops their weapon, turns their back, or flees in a vehicle or on foot without posing an imminent deadly threat to anyone, deadly force MUST cease immediately.</li>
+                        <li><strong>Initial Aggressor Forfeiture (720 ILCS 5/7-4):</strong> An armed guard who unlawfully provokes a fight or escalates a verbal argument into physical combat forfeits self-defense justification unless facing disproportionate lethal force with all avenues of escape exhausted or after complete good-faith withdrawal.</li>
                     </ul>
                 </li>
             </ul>
 
-            <figure class="armed-slide-figure">
-                <div class="armed-slide-img-wrap" style="background:#0f172a;">
-                    <img src="../assets/use_of_force.png" alt="Objective Reasonableness Use of Force Continuum">
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les09_fleeing_thief_holstered.jpg" alt="Uniformed armed security officer behind a yellow parking bollard keeping his 9mm pistol securely holstered while transmitting suspect details on his shoulder radio as an unarmed thief sprints away with a cardboard box" loading="lazy">
                 </div>
-                <figcaption>
-                    <strong>Illinois Use-of-Force Escalation &amp; De-Escalation Framework</strong>
-                    Force must remain objectively proportional to the subject's threat—escalating to deadly force ONLY against imminent death, great bodily harm, or violent forcible felony.
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-ban"></i> APPLIED SCENARIO 9.2</span>
+                        <span class="armed-scenario-title">Fleeing Property Thief — Holstered Restraint, Zero Warning Shots &amp; 911 Relay (720 ILCS 5/7-3)</span>
+                    </div>
+                    <p class="armed-scenario-desc"><strong>Field Scenario:</strong> At dusk outside a retail electronics plaza, a suspect snatches a $1,200 boxed unit near the exit and sprints empty-handed across an open parking lot toward a waiting sedan, back turned, threatening nobody. Rather than chasing into an ambush, drawing his pistol, or firing at the getaway car's tires, the armed security officer positions behind a steel-core bollard, <strong>keeps his 9mm locked in its retention holster with his shooting hand clear of the grip</strong>, and broadcasts the suspect's clothing, direction of travel, and license plate to 911 dispatch.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-gavel"></i> Illinois Statutory Prohibition (720 ILCS 5/7-3)</span>
+                            Insured merchandise is never worth a human life or a prison sentence. Drawing or firing at a non-threatening fleeing thief or departing vehicle constitutes <strong>Class 1 Felony Aggravated Discharge of a Firearm</strong> (4–15 years IDOC) or First/Second-Degree Murder if anyone is struck.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-broadcast-tower"></i> Professional Armed Officer Response</span>
+                            Never step in front of a moving getaway vehicle to manufacture jeopardy (<em>People v. Dillard</em>). Stay behind cover, keep your firearm holstered, lock down store CCTV timestamps, and serve as an accurate, composed witness for responding police.
+                        </div>
+                    </div>
                 </figcaption>
             </figure>
 
@@ -1588,21 +1704,67 @@ const LESSONS_DATA = [
             <div class="callout warning">
                 <strong>MANDATORY IDFPR ARMED SECURITY CREDENTIAL &amp; CARRY RULES:</strong>
                 <ol>
-                    <li><strong>Three Required Credentials on Your Person While Armed on Duty:</strong> To work legally as an armed security officer in Illinois, you must hold and carry on duty: (1) a valid Illinois <strong>FOID Card</strong> (if Illinois resident), (2) an active IDFPR <strong>PERC Card</strong> (20-Hr Unarmed prerequisite), and (3) an active IDFPR <strong>Firearm Control Card ("Tan Card")</strong> issued specifically under your employing licensed agency! (Note: An Illinois Concealed Carry License [CCL] does <em>NOT</em> replace a Tan Card for uniformed armed security work!)</li>
-                    <li><strong>Employer-Specific Linkage:</strong> Unlike your PERC card (which belongs to you across employers), a <strong>Tan Card is tied directly to the specific licensed Private Security Contractor Agency</strong> employing you and must be returned upon termination.</li>
-                    <li><strong>Strict On-Duty &amp; 1-Hour Transit Rule (225 ILCS 447/35-40):</strong> A Tan Card authorizes carrying your approved firearm ONLY (a) while actually engaged in the performance of official duties in uniform/post, OR (b) while commuting <strong>directly between your home and place of employment within a tight statutory window (not exceeding 1 hour each way without personal stops/errands)</strong> unless separately licensed under the Concealed Carry Act.</li>
-                    <li><strong>Annual Requalification Requirement:</strong> Armed security officers must complete annual firearm refresher/range requalification every year as required by 68 Ill. Adm. Code 1240.510 to maintain active Tan Card eligibility.</li>
+                    <li><strong>Three Required Credentials on Your Person While Armed on Duty:</strong> To work legally as an armed security officer in Illinois, you must hold and physically carry on duty: (1) a valid Illinois <strong>FOID Card</strong> (if Illinois resident), (2) an active IDFPR <strong>PERC Card</strong> (20-Hr Unarmed prerequisite), and (3) an active IDFPR <strong>Firearm Control Card ("Tan Card")</strong> issued specifically under your employing licensed agency! <em>(Crucial Rule: An Illinois Concealed Carry License [CCL] does NOT replace a Tan Card for uniformed armed security employment!)</em></li>
+                    <li><strong>Employer-Specific Linkage:</strong> Unlike your PERC card (which remains yours across employers), a <strong>Tan Card is legally bound to the specific licensed Private Security Contractor Agency</strong> employing you and must be surrendered upon separation; a new employer must apply for a new agency-linked Tan Card before posting you armed.</li>
+                    <li><strong>Strict On-Duty &amp; 1-Hour Direct Commute Rule (225 ILCS 447/35-40):</strong> A Tan Card authorizes carrying your approved duty firearm ONLY (a) while actually engaged in official security duties on your assigned post/patrol, OR (b) while commuting <strong>directly between your residence and place of employment within a maximum window not exceeding 1 hour each way without personal stops or errands</strong> (unless separately carrying concealed in civilian attire under a valid Illinois CCL where permitted by law).</li>
+                    <li><strong>Caliber Qualification &amp; Annual Requalification:</strong> You may carry only the firearm platform/caliber authorized by your agency and range qualification record (Form IL486-1138), and you must complete annual range requalification every year under 68 Ill. Adm. Code 1240.510.</li>
                 </ol>
             </div>
 
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les09_tancard_credentials_commute.jpg" alt="Uniformed armed security officer at an agency dispatch counter presenting his open credential wallet containing his Illinois FOID card, PERC card, and tan-colored Firearm Control Card to a supervisor" loading="lazy">
+                </div>
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-id-card"></i> APPLIED SCENARIO 9.3</span>
+                        <span class="armed-scenario-title">Pre-Shift "Three-Card" Audit, Agency Linkage &amp; The 1-Hour Direct Commute Limit (225 ILCS 447)</span>
+                    </div>
+                    <p class="armed-scenario-desc"><strong>Field Scenario:</strong> Before signing out post keys at 06:45 hours, a uniformed armed security officer presents his credential wallet at the agency operations desk so the shift supervisor can verify all three active cards side by side—his <strong>Illinois FOID Card</strong>, <strong>IDFPR PERC Card</strong>, and <strong>agency-specific IDFPR Firearm Control Card ("Tan Card")</strong>—matching the exact 9mm semi-automatic pistol snapped securely inside his Level-3 retention holster. When his shift ends at 15:00 hours, he drives straight home within 35 minutes before disarming and locking his pistol in his home safe prior to running evening grocery errands.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-certificate"></i> Why CCL Never Replaces a Tan Card</span>
+                            Working an armed security post with only a personal CCL—or wearing a former security company's unreturned Tan Card at a new job—violates <strong>225 ILCS 447/35-35</strong>, exposing both the guard and contractor to felony Unlawful Use of Weapons charges and IDFPR license revocation.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-route"></i> Obeying the 1-Hour Direct Transit Window</span>
+                            Under <strong>225 ILCS 447/35-40</strong>, never wear your exposed duty gun belt and security uniform into grocery stores, restaurants, bars, or personal appointments before or after work. Travel directly home-to-post and post-to-home within 1 hour, or unload and case the firearm per Illinois transport law.
+                        </div>
+                    </div>
+                </figcaption>
+            </figure>
+
             <h3 id="sec9-3">3. Critical Post-Shooting &amp; Deadly-Force Incident Protocol</h3>
-            <p>If you are ever forced to draw or discharge your duty firearm in lawful defense of human life:</p>
+            <p>Surviving a lethal-force encounter requires surviving the critical 10 minutes immediately <em>after</em> the gunfire stops, when adrenaline peaks and responding police units race toward a "shots fired" dispatch call:</p>
             <ol>
-                <li><strong>Assess Tactical Safety &amp; Re-Holster Before Police Arrive:</strong> Scan 360 degrees for secondary threats. Once the scene is safe and the threat is stopped, secure/holster your firearm BEFORE responding police officers enter the scene so you are not mistaken for an active shooter!</li>
-                <li><strong>Call 911 Immediately (Request Police AND EMS):</strong> State clearly: your location, that you are the uniformed licensed security officer on duty (give your exact clothing/uniform description), that shots were fired, medical aid is needed, and follow 911 dispatcher instructions with visible empty hands when police arrive.</li>
-                <li><strong>Preserve the Crime Scene &amp; Evidence:</strong> Do not move spent shell casings, weapons, or alter evidence unless necessary to prevent an immediate secondary injury.</li>
-                <li><strong>Brief Public-Safety Statement &amp; Legal Representation:</strong> Provide responding officers a brief "Public Safety Statement" (pointing out any suspects, direction of flight, injured persons, and direction/number of rounds fired so police can check for stray impacts), notify your agency supervisor, and exercise your constitutional right to consult agency/personal legal counsel prior to providing a formal recorded investigative statement after physiological shock subsides.</li>
+                <li><strong>Assess Tactical Safety &amp; Re-Holster BEFORE Police Arrive:</strong> Scan 360 degrees for secondary accomplices. The moment the threat is neutralized/fled and it is safe to do so, <strong>re-holster and snap retention on your duty pistol BEFORE responding police officers arrive</strong> so you are not tragically mistaken for the active shooter!</li>
+                <li><strong>Call 911 Immediately (Request Both Police AND Paramedics/EMS):</strong> State calmly: (a) exact address and entry point, (b) that you are the licensed, uniformed on-duty armed security officer, (c) your <strong>exact physical and uniform description</strong> (e.g., <em>"Male, dark navy security shirt with patches, holstered pistol on right hip, standing under front lobby canopy"</em>), and (d) that shots were fired and medical aid is needed immediately.</li>
+                <li><strong>Preserve the Crime Scene &amp; Ballistic Evidence:</strong> Cordon off the area and do <strong>NOT</strong> kick, pick up, or pocket spent brass shell casings, dropped weapons, or blood/glass evidence unless moving a hazard is strictly necessary to save a life.</li>
+                <li><strong>Deliver a Brief Public-Safety Statement, Notify Supervisor &amp; Consult Legal Counsel:</strong> Comply 100% with arriving police commands with empty, visible hands. Provide responding supervisors a concise 30-second <strong>Public Safety Statement</strong> (identifying any injured persons, suspect descriptions/flight direction, crime scene boundaries, and the direction/approximate count of rounds fired so police can check backstops for stray impacts), then request agency/personal legal counsel before giving a detailed recorded investigative interview once acute physiological stress/tunnel-vision subsides.</li>
             </ol>
+
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les09_post_incident_police_arrival.jpg" alt="Uniformed armed security officer outside a commercial building under bright canopy lights with his 9mm pistol already re-holstered, empty hands raised visibly at shoulder height as police cruisers and an ambulance arrive, and brass shell casings preserved beside a yellow cone" loading="lazy">
+                </div>
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-ambulance"></i> APPLIED SCENARIO 9.4</span>
+                        <span class="armed-scenario-title">Post-Incident Police Arrival — Re-Holstered Weapon, Empty Open Hands &amp; Preserved Ballistic Scene</span>
+                    </div>
+                    <p class="armed-scenario-desc"><strong>Field Scenario:</strong> Ninety seconds after a justified defensive shooting outside a downtown commercial entrance, municipal police cruisers and a CFD ambulance pull up to the curb with emergency lights flashing. Having already confirmed the threat ended, called 911 with his exact navy-uniform description, and dropped a yellow marker cone to keep bystanders from stepping on spent 9mm brass casings, the armed security officer stands motionless under bright canopy lighting with his <strong>pistol locked inside his belt holster and both empty hands raised openly at shoulder height, palms forward and fingers spread</strong>.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-hand-paper"></i> Preventing Mistaken-Identity Tragedy</span>
+                            Responding police know only "man with a gun, shots fired." Never stand holding an unholstered pistol when squad cars arrive, never reach toward your waist to point out your Tan Card until instructed, and obey every verbal command calmly and immediately.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-user-tie"></i> Public-Safety Facts First, Counsel Before Interrogation</span>
+                            Immediately share life-safety facts (injured victims, suspect flight direction, backstop direction of rounds fired) so officers can secure the public, then exercise your 5th/6th Amendment right to have legal counsel present before providing a formal recorded investigative statement.
+                        </div>
+                    </div>
+                </figcaption>
+            </figure>
         `,
         scenarioSimulation: {
             title: "Tactical Scenario: Retail Smash-and-Grab Fleeing Into Parking Lot",
@@ -1625,7 +1787,7 @@ const LESSONS_DATA = [
                     feedback: "INCORRECT. Even sworn police officers are barred under Tennessee v. Garner and 720 ILCS 5/7-5 from shooting unarmed non-dangerous fleeing suspects, and private security guards hold only private-person Article 7 justification."
                 }
             ],
-            illustration: "../assets/use_of_force.png"
+            illustration: null
         },
         checkOnLearning: [
             {
@@ -1972,8 +2134,8 @@ const EXAM_QUESTIONS = [
         correctAnswer: "False",
         illustration: {
             type: "image",
-            src: "../assets/use_of_force.png",
-            caption: "Illinois Deadly Force Boundary: Deadly force is NEVER permissible solely to protect property."
+            src: "assets/armed_les09_fleeing_thief_holstered.jpg",
+            caption: "Illinois Deadly Force Boundary (720 ILCS 5/7-3): Keep firearm holstered—deadly force is NEVER permissible solely to protect property or shoot a non-dangerous fleeing thief."
         },
         explanation: "FALSE. Under 720 ILCS 5/7-1 and 5/7-3, deadly force is justified ONLY when reasonably necessary to prevent imminent death, great bodily harm, or a violent forcible felony—never merely to protect property or stop a non-dangerous fleeing thief."
     },
@@ -2388,8 +2550,8 @@ const EXAM_QUESTIONS = [
         correctAnswer: "A perceptible delay in cartridge ignition after the primer is struck; keep the pistol pointed downrange in a safe direction for AT LEAST 30 SECONDS before opening the action",
         illustration: {
             type: "image",
-            src: "assets/slide_50_hangfire.jpg",
-            caption: "Hangfire Safety Protocol: Keep pointed in a safe direction for at least 30 seconds."
+            src: "assets/armed_les07_hangfire_30sec_hold.jpg",
+            caption: "Hangfire Safety Protocol: Maintain steady downrange aim with finger off trigger for at least 30 full seconds before opening the action."
         },
         explanation: "Because a misfire cannot be distinguished immediately from a delayed hangfire, keep the muzzle pointed downrange for at least 30 seconds before opening the action."
     },
@@ -2407,8 +2569,8 @@ const EXAM_QUESTIONS = [
         correctAnswer: "SQUIB LOAD (a bullet lodged inside the barrel bore due to under-pressure ignition) — STOP FIRING IMMEDIATELY, clear the firearm completely, and inspect the bore for obstructions!",
         illustration: {
             type: "image",
-            src: "assets/slide_52_squib_load.jpg",
-            caption: "Squib Load Hazard: Firing another live cartridge behind a lodged bullet ruptures the barrel!"
+            src: "assets/armed_les07_squib_load_bore_obstruction.jpg",
+            caption: "Squib Load Bore Obstruction: Under-pressure ignition wedges a projectile inside the rifled barrel—stop firing immediately and inspect the bore!"
         },
         explanation: "Reduced noise, reduced flash, and reduced recoil warn of a Squib Load with a bullet obstructing the bore. Stop firing immediately, unload/clear completely, and check the bore."
     },
@@ -2609,8 +2771,8 @@ const EXAM_QUESTIONS = [
         correctAnswer: "The officer reasonably believes such force is necessary to prevent imminent death or great bodily harm to themselves or another person, or the commission of a violent Forcible Felony",
         illustration: {
             type: "image",
-            src: "../assets/use_of_force.png",
-            caption: "720 ILCS 5/7-1: Deadly force requires imminent death, great bodily harm, or forcible felony."
+            src: "assets/armed_les09_forcible_felony_defense.jpg",
+            caption: "720 ILCS 5/7-1(a) & 5/2-8: Deadly force is justified ONLY when reasonably necessary to prevent imminent death, great bodily harm, or an active violent Forcible Felony."
         },
         explanation: "Under 720 ILCS 5/7-1, deadly force is strictly restricted to preventing imminent death, great bodily harm, or a statutory Forcible Felony (720 ILCS 5/2-8)."
     },
