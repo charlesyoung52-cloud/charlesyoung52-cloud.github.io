@@ -1589,8 +1589,8 @@ video::-webkit-media-controls-panel {
     width: 220px;
     border-bottom: 2px solid #222;
     margin-bottom: 8px;
-    font-family: 'Brush Script MT', cursive;
-    font-size: 1.8rem;
+    font-family: 'Allison', 'Segoe Script', cursive;
+    font-size: 1.45rem;
     color: #000;
 }
 
@@ -3438,22 +3438,22 @@ video::-webkit-media-controls-panel {
     cursor: not-allowed !important;
 }
 
-/* Trainee & Instructor realistic thin handwritten signature styling */
+/* Trainee & Instructor realistic handwritten pen signature styling */
 #prev-cert-sig,
 .il-hand-signature {
-    font-family: 'Sacramento', 'Alex Brush', 'Segoe Script', cursive !important;
+    font-family: 'Allison', 'Segoe Script', cursive !important;
     font-style: normal !important;
     font-weight: 400 !important;
-    font-size: 1.85rem !important;
+    font-size: 1.45rem !important;
     line-height: 1 !important;
     color: #0b1938 !important;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.2px;
 }
 
 #cert-input-signature {
-    font-family: 'Brush Script MT', 'Dancing Script', 'Times New Roman', cursive, serif !important;
-    font-style: italic !important;
-    font-size: 1.3rem !important;
+    font-family: 'Allison', 'Segoe Script', cursive !important;
+    font-style: normal !important;
+    font-size: 1.4rem !important;
 }
 
 /* Certificate Security Alert & Single-Download Callouts (Yellow Box + Darker Yellow Outline & Text) */

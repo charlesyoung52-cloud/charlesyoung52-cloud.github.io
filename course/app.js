@@ -3424,7 +3424,9 @@ class SecurityCourseApp {
 
                     this.studentCertData[item.key] = val;
                     const prevEl = document.getElementById(item.prevId);
-                    if (prevEl) prevEl.textContent = val || ' ';
+                    if (prevEl) {
+                        prevEl.textContent = (item.key === 'signature') ? (this.formatSignatureDisplay(val) || ' ') : (val || ' ');
+                    }
                     this.saveState();
                 });
             }
@@ -3452,11 +3454,25 @@ class SecurityCourseApp {
         setVal('cert-input-hair', 'prev-cert-hair', 'hair', '');
         setVal('cert-input-eyes', 'prev-cert-eyes', 'eyes', '');
         setVal('cert-input-signature', 'prev-cert-sig', 'signature', '');
+        const prevSigEl = document.getElementById('prev-cert-sig');
+        if (prevSigEl && prevSigEl.textContent) {
+            prevSigEl.textContent = this.formatSignatureDisplay(prevSigEl.textContent);
+        }
 
         const emailOnFile = (this.studentEmail || 'email on file').trim();
         document.querySelectorAll('.cert-student-email-display').forEach(el => {
             el.textContent = emailOnFile;
         });
+    }
+
+    formatSignatureDisplay(rawSig) {
+        const clean = String(rawSig || '').replace(/\s+/g, ' ').trim();
+        if (!clean) return '';
+        const lettersOnly = clean.replace(/[^A-Za-z]/g, '');
+        if (lettersOnly.length >= 2 && clean === clean.toUpperCase()) {
+            return clean.toLowerCase().replace(/\b([a-z])/g, (m) => m.toUpperCase());
+        }
+        return clean;
     }
 
     async buildUnarmedCertPdfPayload() {
@@ -3512,36 +3528,43 @@ class SecurityCourseApp {
         page.drawText(hair, { x: 392, y: height - 212, size: 10, font: helvetica, color: PDFLib.rgb(0, 0, 0) });
         page.drawText(eyes, { x: 490, y: height - 212, size: 10, font: helvetica, color: PDFLib.rgb(0, 0, 0) });
 
+        const sigDisplay = this.formatSignatureDisplay(traineeSig);
         let sigDrawn = false;
         try {
             if (document.fonts && document.fonts.load) {
-                await document.fonts.load("400 48px 'Sacramento'");
+                await document.fonts.load("400 54px 'Allison'");
             }
             const sigCanvas = document.createElement('canvas');
-            sigCanvas.width = 900;
-            sigCanvas.height = 160;
+            sigCanvas.width = 720;
+            sigCanvas.height = 120;
             const ctx = sigCanvas.getContext('2d');
-            if (ctx) {
+            if (ctx && sigDisplay) {
                 ctx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
-                ctx.font = "400 68px 'Sacramento', 'Alex Brush', cursive";
+                let fontSize = 52;
+                ctx.font = `400 ${fontSize}px 'Allison', 'Segoe Script', cursive`;
+                const measured = ctx.measureText(sigDisplay).width;
+                if (measured > 684) {
+                    fontSize = Math.max(28, Math.floor(fontSize * (684 / measured)));
+                    ctx.font = `400 ${fontSize}px 'Allison', 'Segoe Script', cursive`;
+                }
                 ctx.fillStyle = '#0b1938';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(traineeSig, 12, 85);
+                ctx.textBaseline = 'alphabetic';
+                ctx.fillText(sigDisplay, 12, 86);
                 const sigDataUrl = sigCanvas.toDataURL('image/png');
                 const sigImage = await pdfDoc.embedPng(sigDataUrl);
                 page.drawImage(sigImage, {
-                    x: 136,
-                    y: height - 290,
-                    width: 225,
-                    height: 40
+                    x: 135,
+                    y: height - 281,
+                    width: 174,
+                    height: 29
                 });
                 sigDrawn = true;
             }
         } catch (sigErr) {
             console.warn('Signature canvas fallback:', sigErr);
         }
-        if (!sigDrawn) {
-            page.drawText(traineeSig, { x: 140, y: height - 273, size: 13, font: timesItalic, color: PDFLib.rgb(0.05, 0.08, 0.15) });
+        if (!sigDrawn && sigDisplay) {
+            page.drawText(sigDisplay, { x: 140, y: height - 273, size: 10.5, font: timesItalic, color: PDFLib.rgb(0.05, 0.08, 0.15) });
         }
         page.drawText(compDate, { x: 432, y: height - 273, size: 10, font: helvetica, color: PDFLib.rgb(0, 0, 0) });
 

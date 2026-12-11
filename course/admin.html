@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Allison&family=Chakra+Petch:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-dark: #0a0b0d;
@@ -1492,7 +1492,7 @@
                 <div style="display:grid; grid-template-columns: 2fr 1fr; gap:12px;">
                     <div>
                         <label style="font-size:0.86rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">TRAINEE ELECTRONIC SIGNATURE</label>
-                        <input type="text" id="ac-signature" placeholder="John A. Doe" style="width:100%; padding:8px 10px; background:#0b0d10; border:1px solid var(--border); border-radius:4px; color:#d4af37; font-family:'Sacramento', cursive; font-size:1.35rem;">
+                        <input type="text" id="ac-signature" placeholder="John A. Doe" style="width:100%; padding:8px 10px; background:#0b0d10; border:1px solid var(--border); border-radius:4px; color:#d4af37; font-family:'Allison', 'Segoe Script', cursive; font-size:1.3rem;">
                     </div>
                     <div>
                         <label style="font-size:0.86rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">TRAINEE SIGNATURE DATE</label>
@@ -1701,7 +1701,7 @@
                 <div style="display:grid; grid-template-columns: 1.6fr 0.8fr 0.8fr; gap:12px; margin-bottom:12px;">
                     <div>
                         <label style="font-size:0.84rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">TRAINEE ELECTRONIC SIGNATURE *</label>
-                        <input type="text" id="uc-signature" placeholder="Full Legal Name" style="width:100%; padding:7px 10px; background:#0b0d10; border:1px solid var(--border); border-radius:4px; color:#d4af37; font-family:'Sacramento', cursive; font-size:1.35rem;">
+                        <input type="text" id="uc-signature" placeholder="Full Legal Name" style="width:100%; padding:7px 10px; background:#0b0d10; border:1px solid var(--border); border-radius:4px; color:#d4af37; font-family:'Allison', 'Segoe Script', cursive; font-size:1.3rem;">
                     </div>
                     <div>
                         <label style="font-size:0.84rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px;">DATE TRAINING COMPLETED *</label>
@@ -4365,18 +4365,38 @@ function ptaVerifyAdminCredential(inputVal) {
             return certData;
         }
 
-        function renderSignatureToPngDataUrl(sigText) {
-            if (!sigText) return null;
+        function formatSignatureDisplay(rawSig) {
+            const clean = String(rawSig || '').replace(/\s+/g, ' ').trim();
+            if (!clean) return '';
+            const lettersOnly = clean.replace(/[^A-Za-z]/g, '');
+            if (lettersOnly.length >= 2 && clean === clean.toUpperCase()) {
+                return clean.toLowerCase().replace(/\b([a-z])/g, (m) => m.toUpperCase());
+            }
+            return clean;
+        }
+
+        async function renderSignatureToPngDataUrl(sigText) {
+            const formatted = formatSignatureDisplay(sigText);
+            if (!formatted) return null;
             try {
+                if (document.fonts && document.fonts.load) {
+                    await document.fonts.load("400 54px 'Allison'");
+                }
                 const canvas = document.createElement('canvas');
-                canvas.width = 600;
-                canvas.height = 110;
+                canvas.width = 720;
+                canvas.height = 120;
                 const ctx = canvas.getContext('2d');
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-                ctx.fillStyle = '#0a192f';
-                ctx.font = "52px 'Sacramento', 'Brush Script MT', cursive";
-                ctx.textBaseline = 'middle';
-                ctx.fillText(sigText, 14, 58);
+                let fontSize = 52;
+                ctx.font = `400 ${fontSize}px 'Allison', 'Segoe Script', cursive`;
+                const measured = ctx.measureText(formatted).width;
+                if (measured > 684) {
+                    fontSize = Math.max(28, Math.floor(fontSize * (684 / measured)));
+                    ctx.font = `400 ${fontSize}px 'Allison', 'Segoe Script', cursive`;
+                }
+                ctx.fillStyle = '#0b1938';
+                ctx.textBaseline = 'alphabetic';
+                ctx.fillText(formatted, 12, 86);
                 return canvas.toDataURL('image/png');
             } catch (e) {
                 return null;
@@ -4437,22 +4457,22 @@ function ptaVerifyAdminCredential(inputVal) {
             drawField(certData.eyes, 500, 334, 9.5, helveticaFont);
 
             // Trainee Signature & Trainee Date
-            const sigText = certData.signature || certData.name || '';
-            const sigPngUrl = renderSignatureToPngDataUrl(sigText);
+            const sigText = formatSignatureDisplay(certData.signature || certData.name || '');
+            const sigPngUrl = await renderSignatureToPngDataUrl(sigText);
             if (sigPngUrl) {
                 try {
                     const pngImage = await pdfDoc.embedPng(sigPngUrl);
                     page.drawImage(pngImage, {
-                        x: 95,
-                        y: height - 434,
-                        width: 220,
-                        height: 38
+                        x: 94,
+                        y: height - 431,
+                        width: 174,
+                        height: 29
                     });
                 } catch (e) {
-                    drawField(sigText, 105, 423, 13, timesItalic);
+                    drawField(sigText, 102, 423, 10.5, timesItalic);
                 }
             } else {
-                drawField(sigText, 105, 423, 13, timesItalic);
+                drawField(sigText, 102, 423, 10.5, timesItalic);
             }
             drawField(certData.trainee_date, 412, 423, 10, helveticaFont);
 
@@ -4911,17 +4931,18 @@ function ptaVerifyAdminCredential(inputVal) {
             page.drawText(hair, { x: 392, y: height - 212, size: 10, font: helvetica, color: PDFLib.rgb(0, 0, 0) });
             page.drawText(eyes, { x: 490, y: height - 212, size: 10, font: helvetica, color: PDFLib.rgb(0, 0, 0) });
 
-            const sigPngUrl = renderSignatureToPngDataUrl(traineeSig);
+            const sigTextUnarmed = formatSignatureDisplay(traineeSig);
+            const sigPngUrl = await renderSignatureToPngDataUrl(sigTextUnarmed);
             let sigDrawn = false;
             if (sigPngUrl) {
                 try {
                     const sigImage = await pdfDoc.embedPng(sigPngUrl);
-                    page.drawImage(sigImage, { x: 136, y: height - 290, width: 225, height: 40 });
+                    page.drawImage(sigImage, { x: 135, y: height - 281, width: 174, height: 29 });
                     sigDrawn = true;
                 } catch (e) {}
             }
-            if (!sigDrawn) {
-                page.drawText(traineeSig, { x: 140, y: height - 273, size: 13, font: timesItalic, color: PDFLib.rgb(0.05, 0.08, 0.15) });
+            if (!sigDrawn && sigTextUnarmed) {
+                page.drawText(sigTextUnarmed, { x: 140, y: height - 273, size: 10.5, font: timesItalic, color: PDFLib.rgb(0.05, 0.08, 0.15) });
             }
             page.drawText(compDate, { x: 432, y: height - 273, size: 10, font: helvetica, color: PDFLib.rgb(0, 0, 0) });
             page.drawText(compDate, { x: 35, y: height - 672, size: 11, font: helveticaBold, color: PDFLib.rgb(0, 0, 0) });
