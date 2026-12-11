@@ -1383,10 +1383,10 @@ const LESSONS_DATA = [
     {
         id: 8,
         number: "Lesson 8",
-        title: "Fundamentals of Pistol Shooting",
+        title: "Fundamentals of Pistol Shooting & Home Dry-Fire Mastery",
         duration: "2 Hours",
         icon: "crosshairs",
-        summary: "Mastering all 5 Pistol Shooting Fundamentals on every shot: Aiming (Sight Alignment 'Equal Height, Equal Light', Sight Picture, and Front Sight Focus), Hold Control (minimizing Arc of Movement), Breath Control (Natural Respiratory Pause), Trigger Control, and Follow-Through.",
+        summary: "Mastering all 5 Pistol Shooting Fundamentals on every shot: Aiming (Sight Alignment 'Equal Height, Equal Light', Sight Picture, and Front Sight Focus), Hold Control (minimizing Arc of Movement), Breath Control (Natural Respiratory Pause), Trigger Control, and Follow-Through—plus daily home Dry-Fire training protocols, safety steps, and drills.",
         content: `
             <div class="lesson-learning-objectives">
                 <h4><i class="fas fa-bullseye"></i> Learning Objectives</h4>
@@ -1395,6 +1395,7 @@ const LESSONS_DATA = [
                     <li>Distinguish <strong>Sight Alignment</strong> ("Equal Height, Equal Light") from <strong>Sight Picture</strong> (Center Hold vs. Six O'Clock Hold), explain why <strong>Sight Alignment is MORE critical than Sight Picture</strong>, and maintain crisp <strong>Front Sight Focus</strong>.</li>
                     <li>Minimize your natural <strong>Arc of Movement</strong> through Hold Control and fire at the <strong>Natural Respiratory Pause</strong>.</li>
                     <li>Identify the <strong>TWO Most Important Shooting Fundamentals</strong>: <strong>Aiming</strong> and <strong>Trigger Control</strong>.</li>
+                    <li>Understand what <strong>Dry-Fire Practice</strong> is, why students should perform dry-fire training as frequently as possible, and how to execute safe, structured <strong>At-Home Dry-Fire Steps &amp; Drills</strong>.</li>
                 </ul>
             </div>
 
@@ -1521,6 +1522,97 @@ const LESSONS_DATA = [
                     <li><strong>TRIGGER CONTROL</strong></li>
                 </ol>
             </div>
+
+            <h3 id="sec8-4">4. Dry-Fire Practice: What It Is, Why It Transforms Accuracy &amp; How to Practice Safely at Home</h3>
+            <p><strong>What Is Dry Firing?</strong> <strong>Dry-fire practice</strong> is the deliberate rehearsal of pistol marksmanship, grip, sight alignment, holster presentation, and trigger-control fundamentals using a <strong>triple-verified completely unloaded firearm</strong> (or bright-colored inert dummy training rounds called <em>"snap caps"</em>)—with <strong>ZERO live ammunition anywhere in the room</strong>—so that pressing the trigger produces only an audible mechanical <em>"Click"</em> with no discharge.</p>
+
+            <div class="callout tip">
+                <strong><i class="fas fa-star"></i> INSTRUCTOR MANDATE — PRACTICE DRY FIRE AS MUCH AS POSSIBLE!</strong>
+                <p style="margin-bottom:0;">Here is the open secret shared by championship marksmen, military special operations shooters, and top firearms instructors: <strong>80% to 90% of great pistol shooting is built in dry fire—NOT on a live-fire range!</strong> You should perform structured, 100%-safe dry-fire practice <strong>as often as possible</strong> (even <strong>10 to 15 focused minutes a day, 4 to 6 days per week</strong>). Two weeks of disciplined daily dry fire will improve your live-fire qualification score faster than burning through 1,000 expensive rounds of live ammunition with unexamined flinching habits!</p>
+            </div>
+
+            <h4>A. Key Benefits of Consistent Dry-Fire Practice</h4>
+            <ul>
+                <li><strong>1. Cures Recoil Anticipation &amp; the "Low-Left" Flinch:</strong> During live fire, muzzle blast, flash, and recoil hide what your hands did in the final millisecond before ignition. In dry fire, there is zero blast—allowing your eyes to see instantly if your front sight dips, twitches, or pulls left when the striker clicks, retraining your brain not to anticipate an explosion.</li>
+                <li><strong>2. Grooves the Two Most Important Fundamentals (Aiming &amp; Trigger Control):</strong> Isolates razor-sharp front sight focus ("Equal Height, Equal Light") and teaches your index finger to press straight rearward independently without clenching your lower three grip fingers.</li>
+                <li><strong>3. Builds Effortless Muscle Memory for Every Qualification Stage:</strong> Lets you safely master single-handed right-hand and left-hand holds (Stages 2 &amp; 3 at 5 yards), your Level-2/Level-3 retention holster draw stroke, and smooth workspace magazine changes using inert snap caps.</li>
+                <li><strong>4. Zero Ammunition Cost &amp; Year-Round Convenience:</strong> Costs nothing per repetition, builds endurance in your shooting shoulders to shrink your Arc of Movement, and prevents perishable skill loss between range visits. <em>(Equipment Note: Modern center-fire duty pistols such as Glock, S&amp;W M&amp;P, and SIG P320 can be dry-fired safely thousands of times; inserting inexpensive bright-orange inert <strong>snap caps</strong> cushions the firing pin and protects breechfaces—and snap caps are mandatory if ever dry-firing a .22 LR rimfire pistol so the pin never strikes the steel chamber rim.)</em></li>
+            </ul>
+
+            <figure class="armed-scenario-card">
+                <div class="armed-slide-img-wrap photo-wrap">
+                    <img src="assets/armed_les08_home_dry_fire_drill.jpg" alt="Armed security trainee conducting a safe home dry-fire coin-balance trigger-control drill aimed at a paster dot on a solid concrete basement wall with orange inert snap caps on a side table and zero live ammunition in the room" loading="lazy">
+                </div>
+                <figcaption class="armed-scenario-body">
+                    <div class="armed-scenario-header">
+                        <span class="armed-scenario-badge"><i class="fas fa-bullseye"></i> HOME TRAINING PROTOCOL 8.1</span>
+                        <span class="armed-scenario-title">Sterile-Room Dry-Fire Setup &amp; The Front-Sight Coin-Balance Trigger Drill</span>
+                    </div>
+                    <p class="armed-scenario-desc"><strong>At-Home Training Breakdown:</strong> Inside a dedicated basement corner with zero live ammunition in the room (only high-visibility neon-orange inert snap caps on the table), a trainee aims at a small paster dot taped to a solid masonry foundation wall while balancing a copper penny flat behind the front sight—proving a 100% motionless, jerk-free trigger press through the <em>"Click"</em>.</p>
+                    <div class="armed-scenario-meta-grid">
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-lock"></i> Non-Negotiable Sterile-Room Rule</span>
+                            Lock EVERY live cartridge and loaded duty magazine in a completely separate room before starting. Triple-check the chamber and magwell visually <em>and</em> physically with your finger, and aim exclusively at a bullet-resistant backstop wall.
+                        </div>
+                        <div class="armed-scenario-meta-item">
+                            <span class="armed-scenario-meta-label"><i class="fas fa-stopwatch"></i> Daily 10-Minute Habit = Range Mastery</span>
+                            Ten minutes of slow, ultra-disciplined dry-fire presses per day—demanding zero movement of the front sight blade on every click—eliminates trigger slap and makes passing your 35/50 range qualification second nature.
+                        </div>
+                    </div>
+                </figcaption>
+            </figure>
+
+            <h4>B. Mandatory 6-Step Safe At-Home Dry-Fire Protocol</h4>
+            <div class="callout warning">
+                <strong>NEVER VIOLATE THESE 6 HOME DRY-FIRE SAFETY STEPS:</strong>
+                <ol>
+                    <li><strong>1. Create a "Sterile Zero-Ammo Room":</strong> Unload your firearm and carry ALL live ammunition and loaded duty magazines into a completely separate room (locked inside your safe). <strong>Never allow a single live round in the same room where you dry fire.</strong></li>
+                    <li><strong>2. Triple-Check Empty Chamber &amp; Magwell (Visual + Physical):</strong> Confirm no magazine is inserted, lock the slide to the rear, <strong>look</strong> into the chamber and down the grip well in bright light, and <strong>physically insert your finger</strong> into both the chamber and magwell to feel empty steel.</li>
+                    <li><strong>3. Choose a True Safe Backstop Wall:</strong> Tape a small 1-to-2-inch paster dot at eye level onto a solid masonry/concrete basement wall, exterior-facing brick wall, or heavy bookshelf backstop where no family members, neighbors, pets, windows, or hallway doors exist behind it. <em>(NEVER dry-fire at a television screen, mirror, window, or thin apartment partition wall!)</em></li>
+                    <li><strong>4. Eliminate Distractions &amp; Announce Start:</strong> Close the room door so children, roommates, or pets cannot walk downrange, silence your phone, and state out loud: <em>"Firearm is verified clear. Beginning dry-fire practice."</em></li>
+                    <li><strong>5. Practice Slow, Perfect Repetitions First:</strong> Sloppy dry fire only reinforces bad habits! Watch the front sight with uncompromising honesty on every single press—if the front sight twitches even slightly when the striker clicks, slow down and diagnose your grip and finger placement.</li>
+                    <li><strong>6. Verbally Terminate the Session ("No 'One Last Click' Rule"):</strong> Nearly every home dry-fire negligent discharge occurs when a shooter finishes practicing, reloads live ammunition, and absentmindedly thinks <em>"Let me try one more press."</em> When finished, take down your dry-fire target dot, state out loud <strong>"Dry-fire session is OVER,"</strong> leave the room, and NEVER touch the trigger again once live ammunition is handled!</li>
+                </ol>
+            </div>
+
+            <h4>C. Four High-Impact Dry-Fire Drills &amp; Examples to Practice at Home</h4>
+            <div class="post-course-pillars-grid">
+                <div class="post-course-pillar-card">
+                    <h4><i class="fas fa-border-all"></i> Drill 1: The Blank "Wall Drill" (Pure Trigger Control)</h4>
+                    <p>Stand just 3 inches facing a safe blank concrete/brick wall with NO target dot on it so your eyes cannot wander downrange.</p>
+                    <ul>
+                        <li>Extend into your two-handed grip, lock sharp focus on the front sight blade ("Equal Height, Equal Light"), exhale to your Natural Respiratory Pause, and press the trigger smoothly over 3 full seconds.</li>
+                        <li><strong>Goal:</strong> Complete 15 consecutive clicks where the front sight does not budge a single hair at the break.</li>
+                    </ul>
+                </div>
+
+                <div class="post-course-pillar-card">
+                    <h4><i class="fas fa-coins"></i> Drill 2: The Coin / Empty-Casing Balance Drill</h4>
+                    <p>The ultimate instant-feedback test for trigger jerking, sympathetic lower-finger squeezing, or wrist dipping.</p>
+                    <ul>
+                        <li>Extend your triple-checked unloaded pistol on target and balance a penny (or empty spent brass case) flat atop the front of the slide right behind the front sight post.</li>
+                        <li><strong>Goal:</strong> Press the trigger straight rearward and hold through Follow-Through for 5 consecutive clicks (rack carefully between striker clicks) without dropping the penny!</li>
+                    </ul>
+                </div>
+
+                <div class="post-course-pillar-card">
+                    <h4><i class="fas fa-hand-point-right"></i> Drill 3: 5-Yard Qualification Prep (Two-Hand, Right &amp; Left Hand)</h4>
+                    <p>Directly rehearses Stages 1, 2, and 3 of your 50-round Eagle Sports Range qualification (30 of your 50 qualification rounds!).</p>
+                    <ul>
+                        <li>Tape a 1.5-inch dot at eye level 10–15 feet away on your safe backstop wall (a small dot at 12 feet simulates a full scoring center downrange).</li>
+                        <li><strong>Goal:</strong> Fire 10 slow two-handed dry presses, <strong>10 right-hand-only</strong> presses, and <strong>10 left-hand-only</strong> presses—training your support hand so Stage 3 feels effortless on range day.</li>
+                    </ul>
+                </div>
+
+                <div class="post-course-pillar-card">
+                    <h4><i class="fas fa-sync-alt"></i> Drill 4: Retention Draw &amp; Snap-Cap Workspace Reload</h4>
+                    <p>Builds clean mechanical efficiency from your duty belt without ever rushing your finger onto the trigger prematurely.</p>
+                    <ul>
+                        <li>From your rigid duty belt and Level-2/Level-3 holster, defeat retention smoothly, keep your trigger finger indexed straight along the frame until aligned on your safe target dot, and break one clean dry press.</li>
+                        <li><strong>Goal:</strong> Load bright-orange inert <strong>snap caps</strong> into two practice magazines to rehearse high-workspace emergency reloads and <em>"Tap, Rack"</em> clears safely at home.</li>
+                    </ul>
+                </div>
+            </div>
         `,
         scenarioSimulation: {
             title: "Tactical Scenario: Correcting Sight Focus & Trigger Slap at 10 Yards",
@@ -1590,7 +1682,8 @@ const LESSONS_DATA = [
             "5 Fundamentals on EVERY shot: Aiming, Hold Control, Breath Control, Trigger Control, Follow-Through.",
             "Sight Alignment ('Equal Height, Equal Light') is MORE critical than Sight Picture; keep sharp FRONT SIGHT FOCUS.",
             "Fire during the Natural Respiratory Pause; squeeze trigger straight rearward between fingertip and first joint.",
-            "The TWO Most Important Fundamentals: (1) AIMING and (2) TRIGGER CONTROL."
+            "The TWO Most Important Fundamentals: (1) AIMING and (2) TRIGGER CONTROL.",
+            "Dry-Fire Daily at Home (Zero Live Ammo in Room!): 10–15 minutes of sterile-room dry-fire drills eliminates flinching and builds 80–90% of marksmanship mastery."
         ]
     },
     {
