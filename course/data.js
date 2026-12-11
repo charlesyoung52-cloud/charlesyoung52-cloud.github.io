@@ -739,14 +739,14 @@ const LESSONS_DATA = [
             <h4>B. The 8-Step Practical Contact Model for Unarmed Guards</h4>
             <p>Whenever you initiate contact with an individual on your post, follow this standardized 8-step sequence to maintain tactical dominance and de-escalate tension:</p>
             <ol>
-                <li><strong>1. Professional Greeting:</strong> <em>"Good evening, sir / ma'am."</em> (Sets a calm, non-confrontational tone).</li>
-                <li><strong>2. Identify Yourself & Affiliation:</strong> <em>"My name is Officer Andre with Platforms Security."</em></li>
-                <li><strong>3. State the Reason for the Contact:</strong> <em>"The reason I'm speaking with you is that this loading dock is restricted to authorized personnel after 6:00 PM."</em></li>
-                <li><strong>4. Check for Justifiable Reason:</strong> <em>"Is there an emergency or deliveries scheduled that I should be aware of?"</em> (Allows them to explain their situation).</li>
-                <li><strong>5. Request Credentials / Identification:</strong> <em>"May I see your employee badge or company bill of lading, please?"</em></li>
-                <li><strong>6. Clarify Information:</strong> Review their statement calmly without interrupting.</li>
-                <li><strong>7. Deliver Professional Resolution:</strong> <em>"Thank you for clarifying. Because you don't have an after-hours pass, I need you to step outside the gate and check in with the main office tomorrow at 8:00 AM."</em></li>
-                <li><strong>8. Professional Closing:</strong> <em>"Thank you for your cooperation, sir. Have a safe night."</em></li>
+                <li><strong>Professional Greeting:</strong> <em>"Good evening, sir / ma'am."</em> (Sets a calm, non-confrontational tone).</li>
+                <li><strong>Identify Yourself & Affiliation:</strong> <em>"My name is Officer Andre with Platforms Security."</em></li>
+                <li><strong>State the Reason for the Contact:</strong> <em>"The reason I'm speaking with you is that this loading dock is restricted to authorized personnel after 6:00 PM."</em></li>
+                <li><strong>Check for Justifiable Reason:</strong> <em>"Is there an emergency or deliveries scheduled that I should be aware of?"</em> (Allows them to explain their situation).</li>
+                <li><strong>Request Credentials / Identification:</strong> <em>"May I see your employee badge or company bill of lading, please?"</em></li>
+                <li><strong>Clarify Information:</strong> Review their statement calmly without interrupting.</li>
+                <li><strong>Deliver Professional Resolution:</strong> <em>"Thank you for clarifying. Because you don't have an after-hours pass, I need you to step outside the gate and check in with the main office tomorrow at 8:00 AM."</em></li>
+                <li><strong>Professional Closing:</strong> <em>"Thank you for your cooperation, sir. Have a safe night."</em></li>
             </ol>
 
             <h4>C. The 5-Step Tactical Appeal for Non-Compliant Subjects</h4>
@@ -2027,14 +2027,14 @@ const LESSONS_DATA = [
             <h3 id="sec10-1">1. The 8 Signs of Terrorism</h3>
             <p>Security officers represent the primary frontline defense for commercial high-rises, transit hubs, and critical infrastructure. Terrorist plots rarely occur without weeks or months of logistical preparation. Pre-incident planning follows eight recognizable operational phases:</p>
             <ol>
-                <li><strong>1. Surveillance:</strong> Covertly recording floor plans, photographing security guard checkpoints, testing camera angles, mapping blind spots, and noting security patrol schedules.</li>
-                <li><strong>2. Elicitation:</strong> Attempting to question security guards, cleaning crews, or delivery personnel regarding guard shift times, alarm response delays, after-hours staffing, or executive movement patterns.</li>
-                <li><strong>3. Tests of Security:</strong> Deliberately breaching perimeter gates, driving through unauthorized zones, or abandoning harmless luggage to measure guard response time and protocols.</li>
-                <li><strong>4. Acquiring Supplies:</strong> Purchasing bulk precursor chemicals (ammonium nitrate, fuel oil), illegal weapons, commercial blasting caps, stolen police uniforms, or forged access credentials.</li>
-                <li><strong>5. Suspicious Persons Out of Place:</strong> Individuals loitering in restricted mechanical rooms, HVAC air intakes, electrical switchgear basements, or freight loading docks without legitimate work orders.</li>
-                <li><strong>6. Dry Runs / Rehearsals:</strong> Pacing approach routes, timing emergency evacuation flows, conducting vehicular run-throughs, and testing police transit response windows.</li>
-                <li><strong>7. Deploying Assets:</strong> Positioning assault weapons, staging getaway vehicles, placing secondary explosive devices, or establishing sniper hides.</li>
-                <li><strong>8. Executing Attack:</strong> The final operational approach to execute the planned violent assault.</li>
+                <li><strong>Surveillance:</strong> Covertly recording floor plans, photographing security guard checkpoints, testing camera angles, mapping blind spots, and noting security patrol schedules.</li>
+                <li><strong>Elicitation:</strong> Attempting to question security guards, cleaning crews, or delivery personnel regarding guard shift times, alarm response delays, after-hours staffing, or executive movement patterns.</li>
+                <li><strong>Tests of Security:</strong> Deliberately breaching perimeter gates, driving through unauthorized zones, or abandoning harmless luggage to measure guard response time and protocols.</li>
+                <li><strong>Acquiring Supplies:</strong> Purchasing bulk precursor chemicals (ammonium nitrate, fuel oil), illegal weapons, commercial blasting caps, stolen police uniforms, or forged access credentials.</li>
+                <li><strong>Suspicious Persons Out of Place:</strong> Individuals loitering in restricted mechanical rooms, HVAC air intakes, electrical switchgear basements, or freight loading docks without legitimate work orders.</li>
+                <li><strong>Dry Runs / Rehearsals:</strong> Pacing approach routes, timing emergency evacuation flows, conducting vehicular run-throughs, and testing police transit response windows.</li>
+                <li><strong>Deploying Assets:</strong> Positioning assault weapons, staging getaway vehicles, placing secondary explosive devices, or establishing sniper hides.</li>
+                <li><strong>Executing Attack:</strong> The final operational approach to execute the planned violent assault.</li>
             </ol>
 
             <!-- Topic 1 Real-Life Historical Case -->
