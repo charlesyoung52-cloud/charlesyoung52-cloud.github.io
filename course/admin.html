@@ -658,6 +658,7 @@
                 </div>
                 <div class="filter-tabs">
                     <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">All (<span id="count-all">0</span>)</button>
+                    <button class="filter-btn" data-filter="in_person" onclick="setFilter('in_person')" style="border-color:rgba(248,113,113,0.45); color:#fca5a5;"><i class="fas fa-calendar-day"></i> In-Person / Range (<span id="count-inperson">0</span>)</button>
                     <button class="filter-btn" data-filter="in_progress" onclick="setFilter('in_progress')">In Progress (<span id="count-progress">0</span>)</button>
                     <button class="filter-btn" data-filter="passed" onclick="setFilter('passed')">Passed Exam (<span id="count-passed">0</span>)</button>
                     <button class="filter-btn" data-filter="retake" onclick="setFilter('retake')">Needs Retake (<span id="count-retake">0</span>)</button>
@@ -3340,6 +3341,8 @@ function ptaVerifyAdminCredential(inputVal) {
 
         function updateFilterCounts() {
             document.getElementById('count-all').textContent = allStudents.length;
+            const inPersonEl = document.getElementById('count-inperson');
+            if (inPersonEl) inPersonEl.textContent = allStudents.filter(s => isInPersonStudentRow(s)).length;
             document.getElementById('count-progress').textContent = allStudents.filter(s => s.completed_modules > 0 && s.completed_modules < getStudentTotalModules(s)).length;
             document.getElementById('count-passed').textContent = allStudents.filter(s => s.has_passed).length;
             document.getElementById('count-retake').textContent = allStudents.filter(s => s.exam_attempts > 0 && !s.has_passed).length;
@@ -3366,14 +3369,64 @@ function ptaVerifyAdminCredential(inputVal) {
             return !instrDone;
         }
 
+        function isInPersonStudentRow(s) {
+            if (!s) return false;
+            const isArmed = isArmedStudentRow(s);
+            const cInfo = inferCourseInfo(s.course_type, s.course_title || s.agency, s.id);
+            const isOnlineOnly = s.is_online_course !== undefined
+                ? (Boolean(s.is_online_course) && !isArmed)
+                : (cInfo.isOnline && !isArmed);
+            // Any non-online class (CCL, Firearm Requal, Firearm Upgrade, in-person sessions) is highlighted in red
+            if (!isOnlineOnly && !isArmed) return true;
+            // Armed 28-HR students require an in-person range qualification until instructor completes & signs off
+            if (isArmed) {
+                const instrDone = Boolean(s.armed_cert_data && s.armed_cert_data.instructor_completed);
+                return !instrDone;
+            }
+            return false;
+        }
+
+        function getStudentInPersonClassDate(s) {
+            if (!s) return '';
+            let rawDate =
+                (s.armed_range_session && (s.armed_range_session.dateFormatted || s.armed_range_session.date)) ||
+                (s.armed_cert_data && s.armed_cert_data.range_session && (s.armed_cert_data.range_session.dateFormatted || s.armed_cert_data.range_session.date)) ||
+                s.range_qualification_date ||
+                s.class_date ||
+                s.session_date ||
+                s.scheduled_date ||
+                s.date ||
+                '';
+            if (!rawDate && typeof adminCalendarData === 'object' && adminCalendarData && Array.isArray(adminCalendarData.reservations)) {
+                const emailL = String(s.email || '').trim().toLowerCase();
+                const nameL = String(s.name || '').trim().toLowerCase();
+                const res = adminCalendarData.reservations.find(r =>
+                    (emailL && String(r.studentEmail || '').trim().toLowerCase() === emailL) ||
+                    (nameL && String(r.studentName || '').trim().toLowerCase() === nameL)
+                );
+                if (res && (res.dateFormatted || res.date)) {
+                    rawDate = res.dateFormatted || res.date;
+                }
+            }
+            rawDate = String(rawDate || '').trim();
+            if (/^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
+                const parts = rawDate.split('-').map(Number);
+                const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+                if (!isNaN(dt.getTime())) {
+                    return dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+                }
+            }
+            return rawDate;
+        }
+
         function sortStudentsPendingArmedFirst(list) {
             return [...list].sort((a, b) => {
-                const aPending = isArmedPendingInstructorCompletion(a) ? 0 : 1;
-                const bPending = isArmedPendingInstructorCompletion(b) ? 0 : 1;
-                if (aPending !== bPending) return aPending - bPending;
-                const aPrefilled = (aPending === 0 && a.armed_cert_data && (a.armed_cert_data.trainee_submitted || a.armed_cert_data.name)) ? 0 : 1;
-                const bPrefilled = (bPending === 0 && b.armed_cert_data && (b.armed_cert_data.trainee_submitted || b.armed_cert_data.name)) ? 0 : 1;
-                if (aPrefilled !== bPrefilled) return aPrefilled - bPrefilled;
+                const aInPerson = isInPersonStudentRow(a) ? 0 : 1;
+                const bInPerson = isInPersonStudentRow(b) ? 0 : 1;
+                if (aInPerson !== bInPerson) return aInPerson - bInPerson;
+                const aHasDate = getStudentInPersonClassDate(a) ? 0 : 1;
+                const bHasDate = getStudentInPersonClassDate(b) ? 0 : 1;
+                if (aInPerson === 0 && aHasDate !== bHasDate) return aHasDate - bHasDate;
                 return 0;
             });
         }
@@ -3420,7 +3473,8 @@ function ptaVerifyAdminCredential(inputVal) {
                 const cInfo = inferCourseInfo(s.course_type, s.course_title || s.agency, s.id);
                 const isOnlineCourseRow = s.is_online_course !== undefined ? Boolean(s.is_online_course) : (cInfo.isOnline || isArmedRow);
                 const isPendingInstructor = isArmedPendingInstructorCompletion(s);
-                const chosenQualDate = (s.armed_range_session && (s.armed_range_session.dateFormatted || s.armed_range_session.date)) || s.range_qualification_date || '';
+                const isInPersonRow = isInPersonStudentRow(s);
+                const chosenQualDate = getStudentInPersonClassDate(s);
                 let courseTag = '';
                 if (isArmedRow) {
                     courseTag = `<span class="badge badge-info" style="font-size:0.84rem; padding:1px 6px; margin-top:4px; display:inline-flex; align-items:center; gap:4px;"><i class="fas fa-crosshairs"></i> ARMED ($200 &bull; #102-000398)</span>`;
@@ -3429,13 +3483,20 @@ function ptaVerifyAdminCredential(inputVal) {
                 } else {
                     courseTag = `<span class="badge" style="background:rgba(148,163,184,0.16); color:#e2e8f0; border:1px solid rgba(148,163,184,0.3); font-size:0.84rem; padding:1px 6px; margin-top:4px; display:inline-flex; align-items:center; gap:4px;"><i class="fas fa-shield-halved"></i> UNARMED ($50)</span>`;
                 }
-                const rangeDateTag = chosenQualDate
-                    ? `<div style="margin-top:4px;"><span class="badge" style="background:rgba(56,189,248,0.14); color:#bae6fd; border:1px solid rgba(56,189,248,0.35); font-size:0.75rem;"><i class="fas fa-calendar-check"></i> Session: ${chosenQualDate}</span></div>`
-                    : '';
+                const inPersonDateLabel = isArmedRow ? 'Range Date' : 'Class Date';
+                const rangeDateTag = isInPersonRow
+                    ? (chosenQualDate
+                        ? `<div style="margin-top:5px;"><span class="badge" style="background:rgba(248,113,113,0.18); color:#fecaca; border:1px solid rgba(248,113,113,0.55); font-size:0.78rem; padding:2px 7px;"><i class="fas fa-calendar-day"></i> ${inPersonDateLabel}: <strong style="color:#fff; margin-left:2px;">${chosenQualDate}</strong></span></div>`
+                        : `<div style="margin-top:5px;"><span class="badge" style="background:rgba(245,158,11,0.16); color:#fde68a; border:1px solid rgba(245,158,11,0.45); font-size:0.76rem; padding:2px 7px;"><i class="fas fa-calendar-xmark"></i> ${inPersonDateLabel}: Not Scheduled Yet</span></div>`)
+                    : (chosenQualDate
+                        ? `<div style="margin-top:4px;"><span class="badge" style="background:rgba(56,189,248,0.14); color:#bae6fd; border:1px solid rgba(56,189,248,0.35); font-size:0.75rem;"><i class="fas fa-calendar-check"></i> Session: ${chosenQualDate}</span></div>`
+                        : '');
 
                 const pendingInstructorTag = isPendingInstructor
-                    ? `<div style="margin-top:4px;"><span class="badge badge-danger" style="background:rgba(248,113,113,0.16); color:#fca5a5; border:1px solid rgba(248,113,113,0.55); font-size:0.72rem;"><i class="fas fa-circle-exclamation"></i> Pending Instructor Cert Completion</span></div>`
-                    : '';
+                    ? `<div style="margin-top:4px;"><span class="badge badge-danger" style="background:rgba(248,113,113,0.16); color:#fca5a5; border:1px solid rgba(248,113,113,0.55); font-size:0.72rem;"><i class="fas fa-circle-exclamation"></i> In-Person Range &bull; Pending Instructor Cert</span></div>`
+                    : (!isOnlineCourseRow
+                        ? `<div style="margin-top:4px;"><span class="badge badge-danger" style="background:rgba(248,113,113,0.16); color:#fca5a5; border:1px solid rgba(248,113,113,0.55); font-size:0.72rem;"><i class="fas fa-person-rifle"></i> In-Person Course</span></div>`
+                        : '');
 
                 // Cert Badge (lives inside the Student Profile — click to open prefilled certificate or download saved DB copy)
                 let certBadge = `<span style="color:var(--text-sub); font-size:0.9rem;"><i class="fas fa-hourglass-half"></i> In Progress</span>`;
@@ -3554,7 +3615,7 @@ function ptaVerifyAdminCredential(inputVal) {
                     `;
 
                 return `
-                    <tr class="${isPendingInstructor ? 'armed-pending-instructor-row' : ''}">
+                    <tr class="${isInPersonRow ? 'armed-pending-instructor-row' : ''}">
                         <td>
                             <strong style="color:#fff; font-size:0.94rem; display:block;">${s.name}</strong>
                             ${courseTag}
@@ -3944,6 +4005,7 @@ function ptaVerifyAdminCredential(inputVal) {
         function getFilteredStudentsList() {
             const query = (document.getElementById('search-input').value || '').toLowerCase().trim();
             const filtered = allStudents.filter(s => {
+                if (currentFilter === 'in_person' && !isInPersonStudentRow(s)) return false;
                 if (currentFilter === 'in_progress' && (s.completed_modules === 0 || s.completed_modules >= getStudentTotalModules(s))) return false;
                 if (currentFilter === 'passed' && !s.has_passed) return false;
                 if (currentFilter === 'retake' && (s.exam_attempts === 0 || s.has_passed)) return false;
