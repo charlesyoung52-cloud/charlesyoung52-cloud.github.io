@@ -3369,14 +3369,41 @@ function ptaVerifyAdminCredential(inputVal) {
             return !instrDone;
         }
 
+        function getManualCompletedKey(s) {
+            if (!s) return '';
+            const idPart = String(s.email || s.id || s.name || '').trim().toLowerCase();
+            const coursePart = isArmedStudentRow(s) ? 'armed' : String(s.course_type || 'inperson').trim().toLowerCase();
+            return idPart ? (coursePart + '::' + idPart) : '';
+        }
+
+        function getManualCompletedRecord(s) {
+            try {
+                const map = JSON.parse(localStorage.getItem('platforms_inperson_completed_map') || '{}');
+                const key = getManualCompletedKey(s);
+                if (key && map[key]) return map[key];
+                const altKey = String(s && (s.id || s.email) || '').trim().toLowerCase();
+                if (altKey && map[altKey]) return map[altKey];
+            } catch (e) {}
+            return null;
+        }
+
+        function isStudentManuallyCompleted(s) {
+            if (!s) return false;
+            if (s.in_person_completed === true) return true;
+            if (s.armed_cert_data && s.armed_cert_data.instructor_completed) return true;
+            const rec = getManualCompletedRecord(s);
+            return Boolean(rec && rec.completed);
+        }
+
         function isInPersonStudentRow(s) {
             if (!s) return false;
+            if (isStudentManuallyCompleted(s)) return false;
             const isArmed = isArmedStudentRow(s);
             const cInfo = inferCourseInfo(s.course_type, s.course_title || s.agency, s.id);
             const isOnlineOnly = s.is_online_course !== undefined
                 ? (Boolean(s.is_online_course) && !isArmed)
                 : (cInfo.isOnline && !isArmed);
-            // Any non-online class (CCL, Firearm Requal, Firearm Upgrade, in-person sessions) is highlighted in red
+            // Any non-online class (CCL, Firearm Requal, Firearm Upgrade, in-person sessions) is highlighted in red until marked complete
             if (!isOnlineOnly && !isArmed) return true;
             // Armed 28-HR students require an in-person range qualification until instructor completes & signs off
             if (isArmed) {
@@ -3499,17 +3526,29 @@ function ptaVerifyAdminCredential(inputVal) {
                         : '');
 
                 // Cert Badge (lives inside the Student Profile — click to open prefilled certificate or download saved DB copy)
+                const manualCompletedRec = getManualCompletedRecord(s);
+                const isManuallyDone = isStudentManuallyCompleted(s);
+                const manualDoneDate = s.in_person_completed_at || (manualCompletedRec && manualCompletedRec.completed_at) || '';
                 let certBadge = `<span style="color:var(--text-sub); font-size:0.9rem;"><i class="fas fa-hourglass-half"></i> In Progress</span>`;
                 if (!isOnlineCourseRow) {
-                    certBadge = `<span class="badge badge-info" style="font-size:0.8rem;"><i class="fas fa-id-card-clip"></i> In-Person Class / Range Cert</span>`;
-                } else if (isArmedRow) {
-                    if (s.armed_cert_data && s.armed_cert_data.instructor_completed) {
+                    if (isManuallyDone) {
                         certBadge = `
                             <span class="badge badge-success" style="display:inline-flex; align-items:center; gap:4px;">
-                                <i class="fas fa-file-shield"></i> IL486-1138 Completed
+                                <i class="fas fa-check-circle"></i> Completed${manualDoneDate ? ' (' + manualDoneDate + ')' : ''}
+                            </span>
+                            <div style="font-size:0.76rem; color:#4ade80; margin-top:2px;">In-Person Class / Range Finished</div>
+                        `;
+                    } else {
+                        certBadge = `<span class="badge badge-info" style="font-size:0.8rem;"><i class="fas fa-id-card-clip"></i> In-Person Class / Range Cert</span>`;
+                    }
+                } else if (isArmedRow) {
+                    if ((s.armed_cert_data && s.armed_cert_data.instructor_completed) || isManuallyDone) {
+                        certBadge = `
+                            <span class="badge badge-success" style="display:inline-flex; align-items:center; gap:4px;">
+                                <i class="fas fa-file-shield"></i> IL486-1138 Completed${manualDoneDate ? ' (' + manualDoneDate + ')' : ''}
                             </span>
                             <div style="font-size:0.78rem; color:#4ade80; margin-top:2px;">
-                                ${s.armed_cert_data.emailed_to_student_and_idfpr ? 'Saved in DB &amp; Sent (Student + IDFPR)' : 'Saved in Instructor DB'}
+                                ${(s.armed_cert_data && s.armed_cert_data.emailed_to_student_and_idfpr) ? 'Saved in DB &amp; Sent (Student + IDFPR)' : 'Marked Complete by Instructor'}
                             </div>
                         `;
                     } else if (s.armed_cert_data || s.cert_id) {
@@ -3614,6 +3653,16 @@ function ptaVerifyAdminCredential(inputVal) {
                         <div style="font-size:0.82rem; color:var(--text-sub); margin-top:3px;">${chosenQualDate || 'Scheduled Session'}</div>
                     `;
 
+                const manualCompleteBtn = isInPersonRow
+                    ? `<button class="btn-action" style="padding:5px 8px; font-size:0.8rem; white-space:nowrap; border-color:#10b981; color:#6ee7b7; background:rgba(16,185,129,0.16);" onclick="markInPersonStudentComplete(${idx}, false)" title="Manually mark this in-person class / range qualification as Completed">
+                           <i class="fas fa-check-double"></i> Mark Complete
+                       </button>`
+                    : ((!isOnlineCourseRow || isArmedRow) && isManuallyDone
+                        ? `<button class="btn-action" style="padding:4px 8px; font-size:0.76rem; white-space:nowrap; border-color:rgba(148,163,184,0.35); color:#94a3b8;" onclick="markInPersonStudentComplete(${idx}, true)" title="Undo manual completion and restore red in-person highlight">
+                               <i class="fas fa-rotate-left"></i> Reopen
+                           </button>`
+                        : '');
+
                 return `
                     <tr class="${isInPersonRow ? 'armed-pending-instructor-row' : ''}">
                         <td>
@@ -3666,7 +3715,8 @@ function ptaVerifyAdminCredential(inputVal) {
                         </td>
                         <td>
                             <div style="display:flex; gap:5px; flex-direction:column;">
-                                <div style="display:flex; gap:4px; align-items:center;">
+                                <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap;">
+                                    ${manualCompleteBtn}
                                     ${profileCertActionBtn}
                                     <button class="btn-action" style="padding:5px 7px; font-size:0.82rem; color:#f87171; border-color:rgba(239,68,68,0.35);" onclick="deleteStudentRecord(${idx})" title="Remove Student from Roster">
                                         <i class="fas fa-trash"></i>
@@ -3686,6 +3736,109 @@ function ptaVerifyAdminCredential(inputVal) {
             loadInstructorCertificateDatabase();
         }
 
+
+        async function markInPersonStudentComplete(filteredIndex, undo = false) {
+            const filtered = getFilteredStudentsList();
+            const s = filtered[filteredIndex];
+            if (!s) return;
+            const isArmed = isArmedStudentRow(s);
+            const cInfo = inferCourseInfo(s.course_type, s.course_title || s.agency, s.id);
+            const courseLabel = s.course_title || cInfo.title || (isArmed ? '28-Hour Armed Security' : 'In-Person Course');
+            const confirmMsg = undo
+                ? `Reopen "${s.name}" (${courseLabel}) as pending in-person / range completion?`
+                : `Mark "${s.name}" (${courseLabel}) as COMPLETED? This will remove the red in-person highlight and record their completion.`;
+            if (!confirm(confirmMsg)) return;
+
+            const todayStr = new Date().toLocaleDateString('en-US');
+            const cleanEmail = String(s.email || '').trim().toLowerCase();
+            s.in_person_completed = !undo;
+            s.in_person_completed_at = undo ? '' : todayStr;
+            if (isArmed) {
+                s.armed_cert_data = {
+                    ...(s.armed_cert_data || {}),
+                    instructor_completed: !undo,
+                    completed_at: undo ? '' : todayStr
+                };
+            }
+
+            // 1. Persist in localStorage map so it survives reloads immediately
+            try {
+                const map = JSON.parse(localStorage.getItem('platforms_inperson_completed_map') || '{}');
+                const key = getManualCompletedKey(s);
+                if (key) {
+                    if (undo) {
+                        delete map[key];
+                    } else {
+                        map[key] = { completed: true, completed_at: todayStr, name: s.name, email: cleanEmail, course: courseLabel };
+                    }
+                    localStorage.setItem('platforms_inperson_completed_map', JSON.stringify(map));
+                }
+            } catch (e) {}
+
+            // Update local registry copy if present
+            try {
+                const reg = JSON.parse(localStorage.getItem('platforms_student_registry') || '[]');
+                const rIdx = reg.findIndex(item =>
+                    (cleanEmail && String(item.email || '').trim().toLowerCase() === cleanEmail) ||
+                    String(item.id || '').trim().toLowerCase() === String(s.id || '').trim().toLowerCase()
+                );
+                if (rIdx >= 0) {
+                    reg[rIdx].in_person_completed = !undo;
+                    reg[rIdx].in_person_completed_at = undo ? '' : todayStr;
+                    if (isArmed) {
+                        reg[rIdx].armed_cert_data = { ...(reg[rIdx].armed_cert_data || {}), instructor_completed: !undo };
+                    }
+                    localStorage.setItem('platforms_student_registry', JSON.stringify(reg));
+                }
+            } catch (e) {}
+
+            recomputeMetricsFromRealStudents();
+            updateFilterCounts();
+            renderTable();
+
+            // 2. Sync to Google Sheets Webhook (persists across devices)
+            const gwUrl = (window.PLATFORMS_CONFIG && window.PLATFORMS_CONFIG.gmailWebhook && window.PLATFORMS_CONFIG.gmailWebhook.url)
+                || localStorage.getItem('platforms_gmail_webhook_url') || '';
+            const gwSecret = (window.PLATFORMS_CONFIG && window.PLATFORMS_CONFIG.gmailWebhook && window.PLATFORMS_CONFIG.gmailWebhook.secret)
+                || localStorage.getItem('platforms_gmail_webhook_secret') || '';
+            if (gwUrl && cleanEmail) {
+                try {
+                    await fetch(gwUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'upsert_student',
+                            secret: gwSecret,
+                            student: {
+                                id: cleanEmail,
+                                name: s.name,
+                                email: cleanEmail,
+                                course_type: isArmed ? 'armed' : cInfo.code,
+                                in_person_completed: !undo,
+                                in_person_completed_at: undo ? '' : todayStr
+                            }
+                        })
+                    });
+                } catch (e) {}
+            }
+
+            // 3. Sync to Backend API (SQLite + MongoDB)
+            try {
+                await fetch((getApiBaseUrl() || '') + '/api/admin/students/mark-complete', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        student_id: s.id || cleanEmail,
+                        email: cleanEmail,
+                        name: s.name,
+                        course_type: isArmed ? 'armed' : cInfo.code,
+                        completed: !undo,
+                        completed_at: undo ? '' : todayStr
+                    })
+                });
+            } catch (e) {}
+        }
 
         async function markStudentPaidAdmin(filteredIndex) {
             const filtered = getFilteredStudentsList();

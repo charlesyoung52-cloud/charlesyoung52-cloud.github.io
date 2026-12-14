@@ -3176,6 +3176,57 @@ def list_students():
     except Exception: pass
     return jsonify({'students': students})
 
+@app.route('/api/admin/students/mark-complete', methods=['POST'])
+def admin_mark_student_complete():
+    if not is_admin_request():
+        return jsonify({'success': False, 'error': 'Admin authorization required'}), 401
+    data = request.get_json() or {}
+    student_id = (data.get('student_id') or '').strip()
+    email = (data.get('email') or '').strip().lower()
+    course_type = (data.get('course_type') or 'inperson').strip().lower()
+    completed = bool(data.get('completed', True))
+    completed_at = (data.get('completed_at') or datetime.now().strftime('%m/%d/%Y')).strip() if completed else ''
+    if not student_id and not email:
+        return jsonify({'success': False, 'error': 'student_id or email required'}), 400
+
+    db = get_db()
+    cur = db.cursor()
+    # Persist manual completion map in app_settings (synced to MongoDB)
+    try:
+        row = cur.execute("SELECT value FROM app_settings WHERE key = 'in_person_completed_map'").fetchone()
+        comp_map = json.loads(row['value']) if (row and row['value']) else {}
+    except Exception:
+        comp_map = {}
+    key = f"{course_type}::{email or student_id.lower()}"
+    if completed:
+        comp_map[key] = {'completed': True, 'completed_at': completed_at, 'student_id': student_id, 'email': email}
+    else:
+        comp_map.pop(key, None)
+    cur.execute("INSERT OR REPLACE INTO app_settings (key, value) VALUES ('in_person_completed_map', ?)", (json.dumps(comp_map),))
+    db.commit()
+
+    # Also update matching calendar reservation if present
+    try:
+        cal = load_calendar_data()
+        changed = False
+        for r in cal.get('reservations', []):
+            r_email = (r.get('studentEmail') or '').strip().lower()
+            if (email and r_email == email) or (student_id and str(r.get('id') or '').lower() == student_id.lower()):
+                r['in_person_completed'] = completed
+                r['in_person_completed_at'] = completed_at
+                changed = True
+        if changed:
+            save_calendar_data(cal)
+    except Exception:
+        pass
+
+    try:
+        sync_to_cloud_json()
+    except Exception:
+        pass
+    return jsonify({'success': True, 'completed': completed, 'completed_at': completed_at})
+
+
 @app.route('/api/admin/students/delete', methods=['POST'])
 def admin_delete_student():
     if not is_admin_request():
