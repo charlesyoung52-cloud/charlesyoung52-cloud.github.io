@@ -3324,6 +3324,8 @@ class SecurityCourseApp {
                         return;
                     }
                     let val = e.target.value;
+                    e.target.style.borderColor = '';
+                    e.target.style.boxShadow = '';
                     const isDeleting = e.inputType && (e.inputType === 'deleteContentBackward' || e.inputType === 'deleteContentForward');
 
                     if (item.key === 'dob') {
@@ -3406,6 +3408,74 @@ class SecurityCourseApp {
         });
     }
 
+    readUnarmedCertFieldValue(inputId, key, lockedFallback = '') {
+        const el = document.getElementById(inputId);
+        if (el && (!this.isCertLocked || this.isAdminMode)) {
+            return String(el.value || '').trim();
+        }
+        return String((this.studentCertData && this.studentCertData[key]) || (el ? el.value : '') || lockedFallback).trim();
+    }
+
+    validateUnarmedCertForm() {
+        const name = this.readUnarmedCertFieldValue('cert-input-name', 'name').toUpperCase();
+        const address = this.readUnarmedCertFieldValue('cert-input-address', 'address');
+        const city = this.readUnarmedCertFieldValue('cert-input-city', 'city');
+        const state = this.readUnarmedCertFieldValue('cert-input-state', 'state').toUpperCase();
+        const zip = this.readUnarmedCertFieldValue('cert-input-zip', 'zip');
+        const dob = this.readUnarmedCertFieldValue('cert-input-dob', 'dob');
+        const ssn = this.readUnarmedCertFieldValue('cert-input-ssn', 'ssn');
+        const weight = this.readUnarmedCertFieldValue('cert-input-weight', 'weight');
+        const heightVal = this.readUnarmedCertFieldValue('cert-input-height', 'height');
+        const hair = this.readUnarmedCertFieldValue('cert-input-hair', 'hair');
+        const eyes = this.readUnarmedCertFieldValue('cert-input-eyes', 'eyes');
+        const traineeSig = this.readUnarmedCertFieldValue('cert-input-signature', 'signature');
+
+        if (this.isAdminMode) {
+            if (!name) {
+                alert("Please enter the Trainee's Full Legal Name on the certificate form first.");
+                document.getElementById('cert-input-name')?.focus();
+                return false;
+            }
+            return true;
+        }
+
+        // If already permanently locked & sealed, allow emailing the already-issued certificate
+        if (this.isCertLocked) {
+            return Boolean(name);
+        }
+
+        const requiredChecks = [
+            { ok: name.length >= 2, id: 'cert-input-name', label: 'Full Legal Name (Last, First, Middle Initial)' },
+            { ok: address.length >= 3, id: 'cert-input-address', label: 'Home Street Address' },
+            { ok: city.length >= 2, id: 'cert-input-city', label: 'City' },
+            { ok: state.length === 2, id: 'cert-input-state', label: '2-Letter State (e.g., IL)' },
+            { ok: zip.replace(/\D/g, '').length >= 5, id: 'cert-input-zip', label: '5-Digit ZIP Code' },
+            { ok: dob.replace(/\D/g, '').length === 8, id: 'cert-input-dob', label: 'Complete Date of Birth (MM/DD/YYYY)' },
+            { ok: ssn.replace(/\D/g, '').length === 9, id: 'cert-input-ssn', label: 'Complete 9-Digit Social Security Number (XXX-XX-XXXX)' },
+            { ok: weight.replace(/\D/g, '').length >= 2, id: 'cert-input-weight', label: 'Weight (e.g., 185 lbs)' },
+            { ok: heightVal.replace(/\D/g, '').length >= 2, id: 'cert-input-height', label: "Height (e.g., 5'11)" },
+            { ok: hair.length >= 2, id: 'cert-input-hair', label: 'Hair Color' },
+            { ok: eyes.length >= 2, id: 'cert-input-eyes', label: 'Eye Color' },
+            { ok: traineeSig.length >= 2, id: 'cert-input-signature', label: 'Trainee Electronic Signature' }
+        ];
+
+        for (const req of requiredChecks) {
+            if (!req.ok) {
+                const inp = document.getElementById(req.id);
+                if (inp) {
+                    inp.style.borderColor = '#ef4444';
+                    inp.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.28)';
+                    inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    setTimeout(() => inp.focus(), 200);
+                }
+                alert(`Please complete all required Trainee Certificate fields (IDFPR Form IL486-0486) before proceeding.\n\nMissing or incomplete field: ${req.label}`);
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     async buildUnarmedCertPdfPayload() {
         if (typeof PDFLib === 'undefined' || typeof UNARMED_CERT_TEMPLATE_BASE64 === 'undefined') {
             throw new Error("Certificate generator library is initializing. Please wait a moment and try again.");
@@ -3426,18 +3496,18 @@ class SecurityCourseApp {
         const helveticaBold = await pdfDoc.embedFont(PDFLib.StandardFonts.HelveticaBold);
         const timesItalic = await pdfDoc.embedFont(PDFLib.StandardFonts.TimesRomanItalic);
 
-        const name = (document.getElementById('cert-input-name')?.value || this.studentCertData.name || '').trim().toUpperCase();
-        const address = document.getElementById('cert-input-address')?.value || this.studentCertData.address || '';
-        const city = document.getElementById('cert-input-city')?.value || this.studentCertData.city || 'Chicago';
-        const state = (document.getElementById('cert-input-state')?.value || this.studentCertData.state || 'IL').toUpperCase();
-        const zip = document.getElementById('cert-input-zip')?.value || this.studentCertData.zip || '';
-        const dob = document.getElementById('cert-input-dob')?.value || this.studentCertData.dob || '';
-        const ssn = document.getElementById('cert-input-ssn')?.value || this.studentCertData.ssn || '';
-        const weight = document.getElementById('cert-input-weight')?.value || this.studentCertData.weight || '';
-        const heightVal = document.getElementById('cert-input-height')?.value || this.studentCertData.height || '';
-        const hair = document.getElementById('cert-input-hair')?.value || this.studentCertData.hair || '';
-        const eyes = document.getElementById('cert-input-eyes')?.value || this.studentCertData.eyes || '';
-        const traineeSig = document.getElementById('cert-input-signature')?.value || this.studentCertData.signature || name;
+        const name = this.readUnarmedCertFieldValue('cert-input-name', 'name').toUpperCase();
+        const address = this.readUnarmedCertFieldValue('cert-input-address', 'address');
+        const city = this.readUnarmedCertFieldValue('cert-input-city', 'city', 'Chicago');
+        const state = this.readUnarmedCertFieldValue('cert-input-state', 'state', 'IL').toUpperCase();
+        const zip = this.readUnarmedCertFieldValue('cert-input-zip', 'zip');
+        const dob = this.readUnarmedCertFieldValue('cert-input-dob', 'dob');
+        const ssn = this.readUnarmedCertFieldValue('cert-input-ssn', 'ssn');
+        const weight = this.readUnarmedCertFieldValue('cert-input-weight', 'weight');
+        const heightVal = this.readUnarmedCertFieldValue('cert-input-height', 'height');
+        const hair = this.readUnarmedCertFieldValue('cert-input-hair', 'hair');
+        const eyes = this.readUnarmedCertFieldValue('cert-input-eyes', 'eyes');
+        const traineeSig = this.readUnarmedCertFieldValue('cert-input-signature', 'signature', name);
         const compDate = this.studentCertData.date_completed || this.getFormattedTodayDate();
 
         // Persist into studentCertData so even after locking the form, Email to Email on File uses the exact sealed data
@@ -3575,10 +3645,7 @@ class SecurityCourseApp {
             return;
         }
 
-        const checkName = (document.getElementById('cert-input-name')?.value || this.studentCertData.name || '').trim();
-        if (!checkName) {
-            alert("Please enter your Full Legal Name on the certificate form before downloading.");
-            document.getElementById('cert-input-name')?.focus();
+        if (!this.validateUnarmedCertForm()) {
             return;
         }
 
@@ -3650,10 +3717,7 @@ class SecurityCourseApp {
             localStorage.setItem('platforms_student_email', targetEmail);
         }
 
-        const checkName = (document.getElementById('cert-input-name')?.value || this.studentCertData.name || '').trim();
-        if (!checkName) {
-            alert("Please enter your Full Legal Name on the certificate form first.");
-            document.getElementById('cert-input-name')?.focus();
+        if (!this.validateUnarmedCertForm()) {
             return;
         }
 
@@ -3690,6 +3754,7 @@ class SecurityCourseApp {
                 localStorage.setItem('platforms_cert_locked_' + targetEmail, 'true');
                 localStorage.setItem('platforms_cert_id_' + targetEmail, certPayload.certId);
                 this.saveState();
+                this.renderResults();
             }
 
             if (fb) {
