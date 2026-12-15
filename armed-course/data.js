@@ -357,14 +357,14 @@ const LESSONS_DATA = [
 
             <figure class="armed-scenario-card">
                 <div class="armed-slide-img-wrap photo-wrap">
-                    <img src="assets/armed_les02_barrel_labeled_components.jpg" alt="Labeled macro armorer diagram showing a removed semi-automatic steel barrel's Integral Chamber, Locking Lugs & Chamber Hood, Barrel Bore housing Internal Rifling, and Muzzle Crown" loading="lazy">
+                    <img src="assets/armed_les02_barrel_labeled_components.jpg?v=2" alt="Labeled macro armorer diagram showing a removed semi-automatic steel barrel's Chamber, Locking Lugs & Chamber Hood, Barrel housing Internal Rifling, and Muzzle" loading="lazy">
                 </div>
                 <figcaption class="armed-scenario-body">
                     <div class="armed-scenario-header">
                         <span class="armed-scenario-badge"><i class="fas fa-wrench"></i> ARMORER REFERENCE 2.2</span>
-                        <span class="armed-scenario-title">Semi-Automatic Barrel Anatomy — Integral Chamber, Locking Lugs &amp; Muzzle Crown</span>
+                        <span class="armed-scenario-title">Semi-Automatic Barrel Anatomy — Chamber, Locking Lugs, Barrel &amp; Muzzle</span>
                     </div>
-                    <p class="armed-scenario-desc"><strong>Component Inspection:</strong> Removed from the inverted slide behind it, a locked-breech 9mm steel barrel reveals its enlarged rear <strong>Integral Chamber</strong>, precision squared <strong>Locking Lugs / Chamber Hood</strong>, smooth exterior barrel tube housing internal rifling, and protective forward <strong>Muzzle Crown</strong>.</p>
+                    <p class="armed-scenario-desc"><strong>Component Inspection:</strong> Removed from the inverted slide behind it, a locked-breech 9mm steel barrel reveals its enlarged rear <strong>Chamber</strong>, precision squared <strong>Locking Lugs / Chamber Hood</strong>, smooth exterior <strong>Barrel</strong> housing internal rifling, and forward <strong>Muzzle</strong>.</p>
                     <div class="armed-scenario-meta-grid">
                         <div class="armed-scenario-meta-item">
                             <span class="armed-scenario-meta-label"><i class="fas fa-lock"></i> Why Locking Lugs Are Vital</span>
@@ -564,12 +564,12 @@ const LESSONS_DATA = [
 
             <figure class="armed-scenario-card">
                 <div class="armed-slide-img-wrap photo-wrap">
-                    <img src="assets/armed_les03_revolver_open_labeled.jpg" alt="Labeled macro studio diagram of a stainless-steel 6-shot Double-Action duty revolver with its cylinder swung open calling out all chambers, forcing cone, ejector rod, cylinder release latch, hammer spur, sights, frame, and grip" loading="lazy">
+                    <img src="assets/armed_les03_revolver_open_labeled.jpg?v=2" alt="Labeled macro studio diagram of a stainless-steel 6-shot Double-Action duty revolver calling out the Cylinder, Forcing Cone, Ejector Rod, Cylinder Release Latch, Hammer Spur, Sights, Frame, Trigger & Trigger Guard, and Grip Panels" loading="lazy">
                 </div>
                 <figcaption class="armed-scenario-body">
                     <div class="armed-scenario-header">
                         <span class="armed-scenario-badge"><i class="fas fa-cogs"></i> ARMORER REFERENCE 3.2</span>
-                        <span class="armed-scenario-title">Revolver Major Groups &amp; Operating Controls (Cylinder Swung Open)</span>
+                        <span class="armed-scenario-title">Revolver Major Groups &amp; Operating Controls</span>
                     </div>
                     <p class="armed-scenario-desc"><strong>Complete Revolver Anatomy:</strong> With its 6-chamber steel <strong>Cylinder</strong> swung open on the crane, this stainless Double-Action revolver clearly exposes its structural <strong>Frame</strong> (housing the internal <strong>Action</strong>), fixed pinned <strong>Barrel</strong>, iron sights, and rubber <strong>Grip Panels</strong>.</p>
                     <div class="armed-scenario-meta-grid">
