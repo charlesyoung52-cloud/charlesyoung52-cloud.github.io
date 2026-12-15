@@ -1351,11 +1351,31 @@ def build_class_payment_confirmation_email(student_name, course_title, class_dat
                 </table>
             </div>
             {callout_html}
-            <div style="background:#11141c; border:1px solid #262c3a; border-radius:8px; padding:16px 18px; margin-bottom:22px;">
+            <div style="background:#11141c; border:1px solid #262c3a; border-radius:8px; padding:16px 18px; margin-bottom:20px;">
                 <div style="font-size:13px; font-weight:700; color:#ffffff; margin-bottom:8px;">What You Need to Know:</div>
                 <ul style="margin:0; padding-left:18px; font-size:13px; color:#cbd5e1; line-height:1.65;">
                     {checklist_html}
                 </ul>
+            </div>
+            <!-- Lead Instructor Photo Card (Who to Look For Upon Arrival) -->
+            <div style="background:#141821; border:1px solid rgba(212,175,55,0.42); border-radius:10px; padding:16px 18px; margin-bottom:22px;">
+                <div style="font-size:11.5px; font-weight:800; color:#d4af37; text-transform:uppercase; letter-spacing:0.8px; margin-bottom:10px;">
+                    Meet Your Lead Instructor &mdash; Who to Look For When You Arrive
+                </div>
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse;">
+                    <tr>
+                        <td style="width:92px; vertical-align:middle; padding-right:16px;">
+                            <img src="https://platformstraining.com/assets/instructor_charles_young_email.jpg" alt="Lead Instructor Charles Young" width="84" height="84" style="display:block; width:84px; height:84px; border-radius:50%; object-fit:cover; border:2px solid #d4af37;" />
+                        </td>
+                        <td style="vertical-align:middle;">
+                            <div style="font-size:15.5px; font-weight:800; color:#ffffff; margin-bottom:3px;">Charles Young</div>
+                            <div style="font-size:12.5px; color:#e5c158; font-weight:700; margin-bottom:5px;">18-Year U.S. Army Combat Veteran &bull; IL License #263-000693</div>
+                            <div style="font-size:12.5px; color:#cbd5e1; line-height:1.5;">
+                                Look for Instructor Charles Young at check-in. If you have any trouble finding the entrance or parking when arriving, call or text <a href="tel:7738732591" style="color:#d4af37; font-weight:700; text-decoration:none;">(773) 873-2591</a>.
+                            </div>
+                        </td>
+                    </tr>
+                </table>
             </div>
             <div style="text-align:center; margin:24px 0;">
                 <a href="{portal_url}" style="display:inline-block; background:linear-gradient(135deg,#d4af37 0%,#b89225 100%); color:#07090e; font-weight:800; font-size:14px; text-decoration:none; padding:13px 26px; border-radius:6px; letter-spacing:0.4px;">
@@ -1474,7 +1494,7 @@ Online Portal: https://platformstraining.com/armed-course/
                 </table>
             </div>
             {armed_mandatory_online_callout}
-            <div style="background:#11141c; border:1px solid #262c3a; border-radius:8px; padding:16px 18px; margin-bottom:22px;">
+            <div style="background:#11141c; border:1px solid #262c3a; border-radius:8px; padding:16px 18px; margin-bottom:20px;">
                 <div style="font-size:13px; font-weight:700; color:#ffffff; margin-bottom:8px;">Mandatory Arrival &amp; Range Checklist:</div>
                 <ul style="margin:0; padding-left:18px; font-size:13px; color:#cbd5e1; line-height:1.65;">
                     <li><strong>Online Portion Must Be Completed First:</strong> All 10 online modules, the untimed written exam, and Form IL486-1138 Part 1 must be finished before you arrive at the range.</li>
@@ -1483,6 +1503,26 @@ Online Portal: https://platformstraining.com/armed-course/
                     <li><strong>Required Range Dress Code:</strong> Close-toed shoes, crew-neck shirt (no low-cut tops), long pants, and a sturdy belt.</li>
                     <li><strong>Equipment Provided:</strong> Ammunition, targets, and range fees are included.</li>
                 </ul>
+            </div>
+            <!-- Lead Instructor Photo Card (Who to Look For Upon Arrival) -->
+            <div style="background:#141821; border:1px solid rgba(212,175,55,0.42); border-radius:10px; padding:16px 18px; margin-bottom:22px;">
+                <div style="font-size:11.5px; font-weight:800; color:#d4af37; text-transform:uppercase; letter-spacing:0.8px; margin-bottom:10px;">
+                    Meet Your Lead Instructor &mdash; Who to Look For When You Arrive
+                </div>
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse;">
+                    <tr>
+                        <td style="width:92px; vertical-align:middle; padding-right:16px;">
+                            <img src="https://platformstraining.com/assets/instructor_charles_young_email.jpg" alt="Lead Instructor Charles Young" width="84" height="84" style="display:block; width:84px; height:84px; border-radius:50%; object-fit:cover; border:2px solid #d4af37;" />
+                        </td>
+                        <td style="vertical-align:middle;">
+                            <div style="font-size:15.5px; font-weight:800; color:#ffffff; margin-bottom:3px;">Charles Young</div>
+                            <div style="font-size:12.5px; color:#e5c158; font-weight:700; margin-bottom:5px;">18-Year U.S. Army Combat Veteran &bull; IL License #263-000693</div>
+                            <div style="font-size:12.5px; color:#cbd5e1; line-height:1.5;">
+                                Look for Instructor Charles Young at check-in. If you have any trouble finding the entrance or parking when arriving, call or text <a href="tel:7738732591" style="color:#d4af37; font-weight:700; text-decoration:none;">(773) 873-2591</a>.
+                            </div>
+                        </td>
+                    </tr>
+                </table>
             </div>
             <div style="text-align:center; margin:24px 0;">
                 <a href="{maps_url}" style="display:inline-block; background:linear-gradient(135deg,#d4af37 0%,#b89225 100%); color:#07090e; font-weight:800; font-size:14px; text-decoration:none; padding:12px 24px; border-radius:6px;">
