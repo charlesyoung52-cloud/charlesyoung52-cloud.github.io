@@ -33,7 +33,7 @@ PROJECTS = [
         "name": "Platforms Online Course (Active)",
         "account": "charlesyoung52-cloud",
         "repo": "platforms-online-course",
-        "win_path": os.path.expanduser(r"~\OneDrive\Desktop\Platforms Desktop\Antigravity\Online Course"),
+        "win_path": r"D:\Platforms Online Course",
         "fallback_rel": "Platforms-Online-Course",
     },
     {

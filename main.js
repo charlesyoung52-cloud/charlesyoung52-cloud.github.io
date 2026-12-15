@@ -179,6 +179,78 @@ const COURSE_DATABASE = {
             "Approved firearm and belt holster"
         ],
         cancellation: "Standard 3-month rescheduling policy applies."
+    },
+    "private-v1": {
+        title: "V1 – BASIC PRIVATE FIREARMS COURSE",
+        category: "Standalone Private Course • Basic Firearms Mastery & Extended Live-Fire",
+        price: "$400.00",
+        stripeUrl: "",
+        duration: "Private Standalone Session (Scheduled by Appointment)",
+        location: "Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452) / Classroom as Needed",
+        rangeNote: "Ammo, targets, and range fees are included. Students should bring their own eye and ear protection, which can also be purchased directly at the range.",
+        description: "Built for civilian learners outside of security and shooters who want a deeper, hands-on training experience with significantly more live-fire and range time. You'll develop real confidence, safe gun-handling habits, and rock-solid marksmanship fundamentals through dedicated private instruction tailored to your pace. Group discounts are available for private groups — contact us for group pricing.",
+        curriculum: [
+            "Four universal rules of firearm safety and thorough safe gun-handling fundamentals",
+            "Grip, stance, sight alignment, sight picture, trigger control, and follow-through",
+            "Safe loading, unloading, clearing, and hands-on firearm operation",
+            "Expanded, closely coached live-fire range training with significantly more range time",
+            "Personalized feedback and drills to build lasting shooting confidence"
+        ],
+        prerequisites: [
+            "Ideal for civilian learners outside of security or shooters wanting a detailed live-fire refresher",
+            "No prior shooting experience required",
+            "Valid Illinois FOID Card (or eligible for range supervision per Illinois law)",
+            "Closed-toe shoes and appropriate range attire"
+        ],
+        cancellation: "Private sessions are scheduled directly by appointment. Please provide at least 48 hours notice to reschedule."
+    },
+    "private-v2": {
+        title: "V2 – INTERMEDIATE PRIVATE FIREARMS COURSE",
+        category: "Standalone Private Course • Accuracy, Speed, Weapon Handling & Holster Work",
+        price: "$700.00",
+        stripeUrl: "",
+        duration: "Private Standalone Session (Scheduled by Appointment)",
+        location: "Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)",
+        rangeNote: "Ammo, targets, and range fees are included. Students should bring their own eye and ear protection (also sold at the range) along with a sturdy belt and quality holster for holster work.",
+        description: "A standalone intermediate private training course designed specifically for students who have already mastered the safety aspect of firearms and want to advance their shooting performance. V2 focuses on improving shooting accuracy and speed, refining weapon handling, and developing smooth, safe, and repeatable holster work under direct instructor coaching. Group discounts are available for private groups — contact us for group pricing.",
+        curriculum: [
+            "Precision accuracy drills and cadence control to build both speed and consistency",
+            "Advanced weapon handling: tactical & emergency reloads, slide manipulation, and malfunction clearances",
+            "Structured holster work: concealed or OWB draw stroke, presentation to target, and safe re-holstering",
+            "Target transitions, recoil management, and faster follow-up shots",
+            "Individualized performance diagnostics and live-fire coaching"
+        ],
+        prerequisites: [
+            "Must have already mastered the safety aspect of firearms handling",
+            "Prior live-fire shooting experience (such as V1 or equivalent formal training)",
+            "Valid Illinois FOID Card",
+            "Sturdy gun belt and rigid, safe holster suited for your firearm"
+        ],
+        cancellation: "Private sessions are scheduled directly by appointment. Please provide at least 48 hours notice to reschedule."
+    },
+    "private-v3": {
+        title: "V3 – ADVANCED PRIVATE FIREARMS COURSE",
+        category: "Standalone Private Course • Advanced Tactics, Speed, Weapon Handling & Holster Work",
+        price: "$1,000.00",
+        stripeUrl: "",
+        duration: "Private Standalone Session (Scheduled by Appointment)",
+        location: "Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)",
+        rangeNote: "Ammo, targets, and range fees are included. Students should bring their own eye and ear protection (also sold at the range) along with a sturdy belt, rigid holster, and spare magazines/mag pouch.",
+        description: "Our premier standalone advanced private course for experienced shooters who have mastered firearm safety and intermediate skills. V3 builds on everything covered in V2 — shooting accuracy, speed, advanced weapon handling, and holster work — while integrating practical, real-world tactics including use of cover and concealment, shooting on the move, multi-target engagements, and tactical decision-making under pressure. Group discounts are available for private groups — contact us for group pricing.",
+        curriculum: [
+            "All V2 competencies pushed to higher performance standards: speed, precision accuracy, and rapid holster presentation",
+            "Advanced weapon handling under stress: emergency & tactical reloads, one-handed operation, and rapid malfunction clearances",
+            "Tactical fundamentals: effective use of cover and concealment, pieing corners, and positional shooting",
+            "Dynamic movement: shooting on the move, lateral/offline movement, and multi-target threat transitions",
+            "Scenario-driven tactical decision-making and threat assessment led by an 18-year combat veteran"
+        ],
+        prerequisites: [
+            "Must have mastered firearm safety and intermediate handgun proficiency (V2 or equivalent formal training)",
+            "Demonstrated safe, proficient holster draw and reload skills",
+            "Valid Illinois FOID Card",
+            "Sturdy gun belt, rigid holster, and spare magazines with magazine carrier"
+        ],
+        cancellation: "Private sessions are scheduled directly by appointment. Please provide at least 48 hours notice to reschedule."
     }
 };
 
@@ -237,6 +309,13 @@ function openCourseModal(courseId) {
             </a>
             <a href="calendar.html?course=armed-28" class="btn-tactical-outline btn-large" style="flex:1; min-width:190px; text-align:center; justify-content:center;">
                 <i class="fas fa-calendar-check"></i> View Range Dates
+            </a>
+            ` : courseId.startsWith('private-') ? `
+            <a href="index.html?course=${courseId}#contact" class="btn-tactical-primary btn-large" style="flex:1; min-width:200px; text-align:center; justify-content:center;">
+                <i class="fas fa-paper-plane"></i> Request Private Session
+            </a>
+            <a href="tel:7738732591" class="btn-tactical-outline btn-large" style="flex:1; min-width:180px; text-align:center; justify-content:center;">
+                <i class="fas fa-phone-alt"></i> Call (773) 873-2591
             </a>
             ` : `
             <a href="calendar.html?course=${courseId}" class="btn-tactical-primary btn-large" style="flex:1; min-width:200px; text-align:center; justify-content:center;">
@@ -304,6 +383,21 @@ document.addEventListener("DOMContentLoaded", () => {
     const initialFilter = urlParams.get("filter") || (window.location.hash ? window.location.hash.replace("#", "") : "");
     if (initialFilter && Array.from(filterButtons).some(b => b.getAttribute("data-filter") === initialFilter)) {
         applyCourseFilter(initialFilter);
+    }
+
+    // Pre-select course in Contact Form if ?course= query param is provided
+    const requestedCourse = urlParams.get("course");
+    const contactCourseSelect = document.getElementById("contact-course");
+    if (requestedCourse && contactCourseSelect) {
+        const courseParamMap = {
+            "private-v1": "V1 – Basic Private Firearms Course ($400)",
+            "private-v2": "V2 – Intermediate Private Firearms Course ($700)",
+            "private-v3": "V3 – Advanced Private Firearms Course ($1,000)"
+        };
+        const targetVal = courseParamMap[requestedCourse];
+        if (targetVal) {
+            contactCourseSelect.value = targetVal;
+        }
     }
 
     // Mobile Navigation Drawer Toggle

@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise Security Training &amp; Compliance Partnership | Platforms Training Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: 8.5in 11in;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: #e5e7eb;
+      color: #111827;
+      line-height: 1.42;
+    }
+
+    .brochure-page {
+      width: 8.5in;
+      height: 11in;
+      margin: 0 auto;
+      background: #ffffff;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .brochure-page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    @media screen {
+      body {
+        padding: 24px 0;
+      }
+      .brochure-page {
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+        margin-bottom: 28px;
+      }
+    }
+
+    /* ================= HERO HEADER (PAGE 1) ================= */
+    .hero-banner {
+      background: linear-gradient(135deg, #0a0c10 0%, #141923 65%, #1c222e 100%);
+      color: #ffffff;
+      padding: 20px 38px 18px 38px;
+      border-bottom: 4px solid #d4af37;
+      position: relative;
+    }
+
+    .hero-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 13px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+    }
+
+    .hero-logo {
+      height: 54px;
+      width: auto;
+      display: block;
+    }
+
+    .cred-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .cred-pill {
+      font-size: 9.2px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 3px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #f3d778;
+    }
+
+    .hero-kicker {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #d4af37;
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: 0.2px;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .hero-title span {
+      color: #e5c158;
+    }
+
+    .hero-subtitle {
+      font-size: 11.8px;
+      color: #d1d5db;
+      max-width: 680px;
+      line-height: 1.44;
+      margin-bottom: 13px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-left: 3px solid #d4af37;
+      border-radius: 5px;
+      padding: 10px 12px;
+    }
+
+    .stat-value {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #e5c158;
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    /* ================= PAGE CONTENT WRAPPER ================= */
+    .page-body {
+      padding: 16px 38px 14px 38px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .section-eyebrow {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #9a7617;
+      margin-bottom: 3px;
+    }
+
+    .section-heading {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-lead {
+      font-size: 11.2px;
+      color: #374151;
+      margin-bottom: 10px;
+    }
+
+    /* ================= 3-COLUMN ZERO-COST MODEL ================= */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .pillar-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-top: 3px solid #b89225;
+      border-radius: 6px;
+      padding: 12px 13px;
+    }
+
+    .pillar-num {
+      display: inline-block;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      color: #ffffff;
+      background: #0f172a;
+      padding: 2px 7px;
+      border-radius: 3px;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .pillar-title {
+      font-size: 12.2px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .pillar-text {
+      font-size: 10.4px;
+      color: #4b5563;
+      line-height: 1.44;
+    }
+
+    /* ================= WE TRACK EVERYTHING PANEL ================= */
+    .tracking-panel {
+      background: linear-gradient(145deg, #0f131a 0%, #171d27 100%);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 14px 18px;
+      border: 1px solid #2b3444;
+      border-left: 5px solid #d4af37;
+    }
+
+    .tracking-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 10px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .tracking-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .tracking-title span {
+      color: #e5c158;
+    }
+
+    .tracking-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #0f172a;
+      background: #e5c158;
+      padding: 3px 9px;
+      border-radius: 3px;
+    }
+
+    .tracking-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 16px;
+    }
+
+    .track-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .track-check {
+      flex-shrink: 0;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.2);
+      border: 1px solid #d4af37;
+      color: #e5c158;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .track-item-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 1px;
+    }
+
+    .track-item-desc {
+      font-size: 9.8px;
+      color: #cbd5e1;
+      line-height: 1.38;
+    }
+
+    /* ================= AUDIT READY CALLOUT ================= */
+    .callout-strip {
+      background: #fdf9ec;
+      border: 1px solid #e6cf85;
+      border-radius: 6px;
+      padding: 11px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .callout-strip strong {
+      color: #0f172a;
+      font-size: 11.3px;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .callout-strip p {
+      font-size: 10.3px;
+      color: #374151;
+      line-height: 1.38;
+    }
+
+    .callout-price-tag {
+      flex-shrink: 0;
+      text-align: center;
+      background: #0f172a;
+      color: #e5c158;
+      padding: 8px 14px;
+      border-radius: 5px;
+      border: 1px solid #d4af37;
+    }
+
+    .callout-price-tag .big {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .callout-price-tag .small {
+      font-size: 8.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #e2e8f0;
+      margin-top: 2px;
+    }
+
+    /* ================= PAGE 2 TOP BAR ================= */
+    .page2-header {
+      background: #0d1117;
+      color: #ffffff;
+      padding: 16px 38px;
+      border-bottom: 3px solid #d4af37;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .page2-header-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .page2-header-title span {
+      color: #e5c158;
+    }
+
+    .page2-header-sub {
+      font-size: 10px;
+      color: #cbd5e1;
+    }
+
+    /* ================= COURSE CATALOG TABLE ================= */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .course-box {
+      border: 1px solid #dbe2ea;
+      border-radius: 6px;
+      padding: 9px 12px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .course-box.featured {
+      border-color: #d4af37;
+      background: #fffdf6;
+    }
+
+    .course-box-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .course-tag {
+      font-size: 8.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: #0f172a;
+      color: #e5c158;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .course-name {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .course-price {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #9a7617;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .course-price small {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 8.2px;
+      font-weight: 600;
+      color: #6b7280;
+    }
+
+    .course-desc {
+      font-size: 10px;
+      color: #374151;
+      line-height: 1.38;
+      margin-bottom: 6px;
+    }
+
+    .course-bullets {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      border-top: 1px solid #eef2f6;
+      padding-top: 5px;
+    }
+
+    .course-bullets li {
+      font-size: 9.2px;
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    .course-bullets li::before {
+      content: "▪ ";
+      color: #b89225;
+    }
+
+    /* ================= INSTRUCTOR & CREDENTIALS ================= */
+    .trust-box {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 13px 15px;
+    }
+
+    .trust-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .trust-text {
+      font-size: 10.2px;
+      color: #374151;
+      line-height: 1.42;
+    }
+
+    .cred-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      justify-content: center;
+      border-left: 2px solid #d4af37;
+      padding-left: 12px;
+    }
+
+    .cred-list li {
+      font-size: 9.8px;
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    .cred-list li span {
+      color: #9a7617;
+      font-weight: 700;
+    }
+
+    /* ================= ACTIVATION CTA BOX ================= */
+    .cta-box {
+      background: linear-gradient(135deg, #0d1117 0%, #171d28 100%);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 15px 18px;
+      border: 2px solid #d4af37;
+    }
+
+    .cta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .cta-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #e5c158;
+    }
+
+    .cta-sub {
+      font-size: 10.2px;
+      color: #cbd5e1;
+    }
+
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .step-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 5px;
+      padding: 8px 10px;
+    }
+
+    .step-item strong {
+      display: block;
+      font-size: 10.4px;
+      color: #e5c158;
+      margin-bottom: 2px;
+    }
+
+    .step-item span {
+      font-size: 9.5px;
+      color: #e2e8f0;
+      line-height: 1.35;
+      display: block;
+    }
+
+    .contact-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #d4af37;
+      color: #0a0c10;
+      padding: 9px 14px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .contact-bar a {
+      color: #0a0c10;
+      text-decoration: none;
+    }
+
+    /* ================= PAGE FOOTER ================= */
+    .page-footer {
+      padding: 8px 38px;
+      background: #f1f5f9;
+      border-top: 1px solid #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.6px;
+      color: #475569;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       PAGE 1: EXECUTIVE OVERVIEW, ZERO-COST MODEL & COMPLIANCE TRACKING
+       ===================================================================== -->
+  <div class="brochure-page">
+    <div class="hero-banner">
+      <div class="hero-top-row">
+        <img src="../../assets/logo_wordmark_light.png" alt="Platforms Training Academy" class="hero-logo">
+        <div class="cred-pills">
+          <span class="cred-pill">IDFPR Curriculum #102-000398</span>
+          <span class="cred-pill">IL License #263-000693</span>
+          <span class="cred-pill">Combat Veteran Owned</span>
+        </div>
+      </div>
+
+      <div class="hero-kicker">Enterprise Security Agency Partnership Program</div>
+      <h1 class="hero-title">KEEP EVERY GUARD CURRENT &amp; COMPLIANT — <span>AT ZERO COST TO YOUR COMPANY.</span></h1>
+      <p class="hero-subtitle">
+        Platforms Training Academy partners with Illinois security companies to deliver 100% IDFPR-compliant unarmed, armed, and annual firearm requalification training — while tracking every guard's certifications, deadlines, and state filings for you automatically.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-value">$0 Agency Cost</div>
+          <div class="stat-label">No setup fees, retainers, or compliance software subscriptions</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">24/7 Online + Range</div>
+          <div class="stat-label">Self-paced online portals + guaranteed monthly range dates</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">100% Managed Tracking</div>
+          <div class="stat-label">We track every license, renewal date, and IDFPR form</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-body">
+      <!-- Zero-Cost Partnership Model -->
+      <div>
+        <div class="section-eyebrow">Built for Security Owners, Operations Managers &amp; HR</div>
+        <h2 class="section-heading">How Our Zero-Cost Enterprise Program Works</h2>
+        <p class="section-lead">
+          Keeping unarmed and armed officers current shouldn't drain your payroll, tie up your managers in spreadsheets, or put contracts at risk during an IDFPR inspection. We take the entire training and compliance burden off your plate.
+        </p>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <span class="pillar-num">01 &bull; $0 TO YOUR AGENCY</span>
+            <div class="pillar-title">Officer-Paid or Employer-Sponsored</div>
+            <p class="pillar-text">
+              Your company pays <strong>$0</strong> to join and use our enterprise tracking program. Officers enroll directly at our affordable, flat-rate tuition — or your agency can choose to sponsor or reimburse anytime.
+            </p>
+          </div>
+
+          <div class="pillar-card">
+            <span class="pillar-num">02 &bull; FASTER DEPLOYMENT</span>
+            <div class="pillar-title">Onboard New Hires in Days, Not Weeks</div>
+            <p class="pillar-text">
+              Guards complete the 20-Hr Unarmed PERC course or 20-Hr Armed classroom online 24/7 from any phone or computer. Unarmed certificates issue immediately upon passing — zero waiting to get guards on post.
+            </p>
+          </div>
+
+          <div class="pillar-card">
+            <span class="pillar-num">03 &bull; ALL-IN-ONE PARTNER</span>
+            <div class="pillar-title">Unarmed, Armed, Requal &amp; Custom</div>
+            <p class="pillar-text">
+              Stop juggling multiple vendors and range schedules. From entry-level PERC cards to Tan Card live-fire qualifications, annual requals, multi-weapon upgrades, and custom post training — everything is handled under one roof.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- We Track Everything Section -->
+      <div class="tracking-panel">
+        <div class="tracking-header">
+          <div>
+            <div class="section-eyebrow" style="color: #e5c158; margin-bottom: 2px;">Dedicated Compliance Administration</div>
+            <div class="tracking-title">WE TRACK <span>EVERYTHING</span> FOR YOUR AGENCY</div>
+          </div>
+          <span class="tracking-badge">Included Free for Partners</span>
+        </div>
+
+        <div class="tracking-grid">
+          <div class="track-item">
+            <div class="track-check">&#10003;</div>
+            <div>
+              <div class="track-item-title">Centralized Guard Compliance Roster</div>
+              <div class="track-item-desc">We maintain a live record of every enrolled officer's PERC 20-Hr, Armed 28-Hr, Firearm Requalification, Multi-Weapon, and company-mandated post training.</div>
+            </div>
+          </div>
+
+          <div class="track-item">
+            <div class="track-check">&#10003;</div>
+            <div>
+              <div class="track-item-title">Automated 90 / 60 / 30-Day Renewal Alerts</div>
+              <div class="track-item-desc">We notify both the guard and your operations team well before annual Tan Card requalifications or required post refreshers come due — eliminating lapses.</div>
+            </div>
+          </div>
+
+          <div class="track-item">
+            <div class="track-check">&#10003;</div>
+            <div>
+              <div class="track-item-title">Direct IDFPR Form Sign-Off &amp; Filing</div>
+              <div class="track-item-desc">Instant official IDFPR Form IL486-0486 for unarmed guards, plus instructor sign-off and same-day filing of Form IL486-1138 to <em>FPR.SafetyUnit@illinois.gov</em>.</div>
+            </div>
+          </div>
+
+          <div class="track-item">
+            <div class="track-check">&#10003;</div>
+            <div>
+              <div class="track-item-title">Audit-Ready Digital Certificate Vault</div>
+              <div class="track-item-desc">Need proof of training for a client RFP, insurance carrier, or IDFPR audit? Request an instant compliance roster and verified certificate packet anytime.</div>
+            </div>
+          </div>
+
+          <div class="track-item">
+            <div class="track-check">&#10003;</div>
+            <div>
+              <div class="track-item-title">Live-Fire Range Score &amp; Attendance Logs</div>
+              <div class="track-item-desc">Every 50-round qualification score, firearm endorsement (semi-auto, revolver, rifle, or shotgun), and range completion date is verified and logged per officer.</div>
+            </div>
+          </div>
+
+          <div class="track-item">
+            <div class="track-check">&#10003;</div>
+            <div>
+              <div class="track-item-title">Priority Range Scheduling &amp; Direct Support</div>
+              <div class="track-item-desc">Reserved partner seats on the 1st and last Sunday of every month at Eagle Sports Range (Oak Forest, IL), plus direct access to Lead Instructor Charles Young.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Callout Strip -->
+      <div class="callout-strip">
+        <div>
+          <strong>Zero Compliance Gaps. Zero Administrative Headaches. Zero Cost to Your Bottom Line.</strong>
+          <p>Whether you manage 10 guards or 500+, Platforms Training Academy becomes your turnkey training &amp; compliance department — keeping your contracts protected and your officers legally qualified year-round.</p>
+        </div>
+        <div class="callout-price-tag">
+          <div class="big">$0/mo</div>
+          <div class="small">Enterprise Partner Fee</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span><strong>Platforms Training Academy</strong> &bull; 840 Oak Creek Dr, Lombard, IL 60148 &bull; Range: Eagle Sports Range, Oak Forest, IL</span>
+      <span>(773) 873-2591 &bull; platformstraining.com &bull; Page 1 of 2</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       PAGE 2: COMPLETE TRAINING CATALOG, CREDENTIALS & ACTIVATION
+       ===================================================================== -->
+  <div class="brochure-page">
+    <div class="page2-header">
+      <div>
+        <div class="page2-header-title">COMPLETE GUARD <span>TRAINING CATALOG</span></div>
+        <div class="page2-header-sub">IDFPR Approved Curriculum #102-000398 (225 ILCS 447 &amp; 68 Ill. Adm. Code 1240.510) &bull; Enterprise &amp; Custom Guard Training</div>
+      </div>
+      <img src="../../assets/logo_wordmark_light.png" alt="Platforms Training Academy" style="height: 42px; width: auto;">
+    </div>
+
+    <div class="page-body" style="gap: 14px; padding-top: 18px;">
+      <div>
+        <div class="section-eyebrow">Every Credential Your Security Force Needs</div>
+        <h2 class="section-heading" style="margin-bottom: 4px;">Available Guard Training &amp; Certification Programs</h2>
+        <p class="section-lead" style="margin-bottom: 10px;">
+          All prices below are transparent, flat-rate officer tuition (no hidden range or ammo fees). Enterprise partner agencies pay <strong>$0</strong> — we enroll your officers, issue state certificates, and log every completion into your company's compliance tracker.
+        </p>
+
+        <div class="catalog-grid">
+          <!-- 1. 20-Hr Unarmed -->
+          <div class="course-box featured">
+            <div>
+              <div class="course-box-top">
+                <div>
+                  <span class="course-tag">100% Online 24/7 &bull; PERC Card</span>
+                  <div class="course-name">20-Hr Unarmed Security Officer</div>
+                </div>
+                <div class="course-price">$50<small>Officer Tuition</small></div>
+              </div>
+              <p class="course-desc">
+                State-mandated 20-hour basic training for Illinois PERC applicants. Self-paced 10-module curriculum with an untimed 50-question exam (unlimited free retakes).
+              </p>
+            </div>
+            <ul class="course-bullets">
+              <li>Instant IDFPR Form IL486-0486</li>
+              <li>Mobile &amp; Desktop Access</li>
+              <li>Zero Wait to Deploy</li>
+            </ul>
+          </div>
+
+          <!-- 2. 28-Hr Armed -->
+          <div class="course-box featured">
+            <div>
+              <div class="course-box-top">
+                <div>
+                  <span class="course-tag">Online + Range &bull; Tan Card</span>
+                  <div class="course-name">28-Hr Armed Security Officer</div>
+                </div>
+                <div class="course-price">$200<small>All-Inclusive</small></div>
+              </div>
+              <p class="course-desc">
+                20 hours self-paced online firearm classroom + 8-hour live-fire range qualification at Eagle Sports Range for an Illinois Firearm Control Card (Tan Card).
+              </p>
+            </div>
+            <ul class="course-bullets">
+              <li>Ammo, Targets &amp; Range Fees Included</li>
+              <li>Form IL486-1138 State Filing</li>
+              <li>1st &amp; Last Sunday Range Dates</li>
+            </ul>
+          </div>
+
+          <!-- 3. Annual Firearm Requal -->
+          <div class="course-box">
+            <div>
+              <div class="course-box-top">
+                <div>
+                  <span class="course-tag">Annual Mandate &bull; Tan Card</span>
+                  <div class="course-name">Annual Security Firearm Requalification</div>
+                </div>
+                <div class="course-price">$125<small>All-Inclusive</small></div>
+              </div>
+              <p class="course-desc">
+                Required annual live-fire qualification under 68 Ill. Adm. Code 1240.510 to keep active armed officers legally authorized to carry on duty.
+              </p>
+            </div>
+            <ul class="course-bullets">
+              <li>Ammo, Targets &amp; Range Fees Included</li>
+              <li>Same-Day IDFPR Sign-Off</li>
+              <li>Tracked Automatically Every Year</li>
+            </ul>
+          </div>
+
+          <!-- 4. Multi-Weapon Upgrade -->
+          <div class="course-box">
+            <div>
+              <div class="course-box-top">
+                <div>
+                  <span class="course-tag">Endorsement Add-On</span>
+                  <div class="course-name">Multi-Weapon Upgrade Qualification</div>
+                </div>
+                <div class="course-price">$125<small>All-Inclusive</small></div>
+              </div>
+              <p class="course-desc">
+                Qualify armed officers to carry additional firearm types (semi-automatic handgun, revolver, rifle, or shotgun) on their existing Firearm Control Card.
+              </p>
+            </div>
+            <ul class="course-bullets">
+              <li>Concurrent Range Session</li>
+              <li>Ammo &amp; Range Fees Included</li>
+              <li>Updated IDFPR Endorsement</li>
+            </ul>
+          </div>
+
+          <!-- 5. Custom Company Course Development -->
+          <div class="course-box">
+            <div>
+              <div class="course-box-top">
+                <div>
+                  <span class="course-tag">Tailored to Your Agency</span>
+                  <div class="course-name">Custom Company Course Development</div>
+                </div>
+                <div class="course-price">Custom<small>Based on Scope</small></div>
+              </div>
+              <p class="course-desc">
+                We can develop custom online or blended training courses specifically for your company's SOPs, client contracts, or site protocols. <em>Note: Custom course development may incur charges based on course requirements.</em>
+              </p>
+            </div>
+            <ul class="course-bullets">
+              <li>Company SOP &amp; Site Modules</li>
+              <li>Hosted &amp; Tracked in Our Portal</li>
+              <li>Built to Your Specifications</li>
+            </ul>
+          </div>
+
+          <!-- 6. Ongoing Refresher, Mandated Post Courses & Multi-State -->
+          <div class="course-box">
+            <div>
+              <div class="course-box-top">
+                <div>
+                  <span class="course-tag">Enterprise Ready &bull; Continuing Ed</span>
+                  <div class="course-name">Specialty &amp; Mandated Post Courses</div>
+                </div>
+                <div class="course-price">Custom /<small>Included</small></div>
+              </div>
+              <p class="course-desc">
+                Mandate special or intermediate-level courses for officers working unique posts (healthcare, high-rise, retail, or industrial), plus <strong>handcuffing, baton, and pepper spray (OC) certifications</strong>, 8-hour annual refreshers, de-escalation, report writing, use-of-force, and active threat training.
+              </p>
+            </div>
+            <ul class="course-bullets">
+              <li>Handcuffing, Baton &amp; Pepper Spray</li>
+              <li>Mandated Unique-Post Courses</li>
+              <li>Digital Completion Records</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leadership & Accreditation -->
+      <div class="trust-box">
+        <div>
+          <div class="section-eyebrow" style="margin-bottom: 2px;">Veteran-Led Instruction Since 2013</div>
+          <div class="trust-title">Led by Charles Young — Owner &amp; Lead Instructor</div>
+          <p class="trust-text">
+            Your guards aren't learning from generic videos alone — they are backed by an 18-Year U.S. Army Combat Veteran and NRA Certified Law Enforcement Firearms Instructor who understands real-world security operations, legal liability, and safe weapon handling.
+          </p>
+        </div>
+        <ul class="cred-list">
+          <li><span>IDFPR Curriculum:</span> #102-000398 (225 ILCS 447)</li>
+          <li><span>IL Instructor License:</span> #263-000693</li>
+          <li><span>Classroom:</span> 840 Oak Creek Dr, Lombard, IL</li>
+          <li><span>Range:</span> Eagle Sports Range, Oak Forest, IL</li>
+          <li><span>Service Area:</span> Chicagoland &amp; Statewide IL</li>
+        </ul>
+      </div>
+
+      <!-- 3-Step Activation CTA -->
+      <div class="cta-box">
+        <div class="cta-top">
+          <div>
+            <div class="cta-title">ACTIVATE YOUR FREE ENTERPRISE PARTNER ACCOUNT TODAY</div>
+            <div class="cta-sub">Get started in 5 minutes — no contract, no subscription, and $0 cost to your security company.</div>
+          </div>
+        </div>
+
+        <div class="steps-row">
+          <div class="step-item">
+            <strong>Step 1: Quick 5-Minute Call</strong>
+            <span>Call or email Charles Young to activate your agency's free training &amp; compliance profile.</span>
+          </div>
+          <div class="step-item">
+            <strong>Step 2: Share Roster or Refer Hires</strong>
+            <span>Send your current guard expiration list or direct new hires to our 24/7 online portals.</span>
+          </div>
+          <div class="step-item">
+            <strong>Step 3: We Track Everything</strong>
+            <span>We train, qualify, file IDFPR forms, and alert you before any guard ever expires.</span>
+          </div>
+        </div>
+
+        <div class="contact-bar">
+          <span>CALL / TEXT: <a href="tel:7738732591">(773) 873-2591</a></span>
+          <span>EMAIL: <a href="mailto:charlesyoung@platformstraining.com">charlesyoung@platformstraining.com</a></span>
+          <span>WEB: <a href="https://platformstraining.com">platformstraining.com</a></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span><strong>Platforms Training Academy</strong> &bull; IL License #263-000693 &bull; IDFPR Curriculum #102-000398</span>
+      <span>(773) 873-2591 &bull; charlesyoung@platformstraining.com &bull; Page 2 of 2</span>
+    </div>
+  </div>
+
+</body>
+</html>
