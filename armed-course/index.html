@@ -790,32 +790,32 @@
                     <div class="cert-form-grid">
                         <div class="cert-form-group" style="grid-column: span 8;">
                             <label for="cert-input-name">Name (LAST, FIRST, MIDDLE INITIAL) *:</label>
-                            <input type="text" id="cert-input-name" class="cert-form-input" placeholder="e.g. DOE, JOHN A." value="">
+                            <input type="text" id="cert-input-name" class="cert-form-input" placeholder="e.g. DOE, JOHN A." value="" required>
                         </div>
 
                         <div class="cert-form-group" style="grid-column: span 4;">
                             <label for="cert-input-ssn">SSN or ITIN *:</label>
-                            <input type="text" id="cert-input-ssn" class="cert-form-input" placeholder="XXX-XX-XXXX" maxlength="11" inputmode="numeric" value="">
+                            <input type="text" id="cert-input-ssn" class="cert-form-input" placeholder="XXX-XX-XXXX" maxlength="11" inputmode="numeric" value="" required>
                         </div>
 
                         <div class="cert-form-group" style="grid-column: span 6;">
                             <label for="cert-input-address">Home Street Address *:</label>
-                            <input type="text" id="cert-input-address" class="cert-form-input" placeholder="e.g. 1234 S. Michigan Ave, Apt 4B" value="">
+                            <input type="text" id="cert-input-address" class="cert-form-input" placeholder="e.g. 1234 S. Michigan Ave, Apt 4B" value="" required>
                         </div>
 
                         <div class="cert-form-group" style="grid-column: span 3;">
                             <label for="cert-input-city">City *:</label>
-                            <input type="text" id="cert-input-city" class="cert-form-input" placeholder="e.g. Chicago" value="Chicago">
+                            <input type="text" id="cert-input-city" class="cert-form-input" placeholder="e.g. Chicago" value="Chicago" required>
                         </div>
 
                         <div class="cert-form-group" style="grid-column: span 1;">
                             <label for="cert-input-state">State *:</label>
-                            <input type="text" id="cert-input-state" class="cert-form-input" placeholder="IL" value="IL" maxlength="2">
+                            <input type="text" id="cert-input-state" class="cert-form-input" placeholder="IL" value="IL" maxlength="2" required>
                         </div>
 
                         <div class="cert-form-group" style="grid-column: span 2;">
                             <label for="cert-input-zip">ZIP Code *:</label>
-                            <input type="text" id="cert-input-zip" class="cert-form-input" placeholder="e.g. 60619" value="" maxlength="10">
+                            <input type="text" id="cert-input-zip" class="cert-form-input" placeholder="e.g. 60619" value="" maxlength="10" required>
                         </div>
 
                         <div class="cert-form-group" style="grid-column: span 6;">
@@ -828,17 +828,17 @@
 
                         <div class="cert-form-group" style="grid-column: span 6;">
                             <label for="cert-input-email">E-Mail Address (REQUIRED) *:</label>
-                            <input type="email" id="cert-input-email" class="cert-form-input" placeholder="officer@example.com" value="">
+                            <input type="email" id="cert-input-email" class="cert-form-input" placeholder="officer@example.com" value="" required>
                         </div>
 
                         <div class="cert-form-group" style="grid-column: span 2;">
                             <label for="cert-input-dob">Date of Birth *:</label>
-                            <input type="text" id="cert-input-dob" class="cert-form-input" placeholder="MM/DD/YYYY" maxlength="10" inputmode="numeric" value="">
+                            <input type="text" id="cert-input-dob" class="cert-form-input" placeholder="MM/DD/YYYY" maxlength="10" inputmode="numeric" value="" required>
                         </div>
 
                         <div class="cert-form-group" style="grid-column: span 2;">
                             <label for="cert-input-sex">Sex *:</label>
-                            <select id="cert-input-sex" class="cert-form-input">
+                            <select id="cert-input-sex" class="cert-form-input" required>
                                 <option value="">Select</option>
                                 <option value="M">M (Male)</option>
                                 <option value="F">F (Female)</option>
@@ -848,27 +848,27 @@
 
                         <div class="cert-form-group" style="grid-column: span 2;">
                             <label for="cert-input-race">Race *:</label>
-                            <input type="text" id="cert-input-race" class="cert-form-input" placeholder="e.g. Black / White / Hisp" value="">
+                            <input type="text" id="cert-input-race" class="cert-form-input" placeholder="e.g. Black / White / Hisp" value="" required>
                         </div>
 
                         <div class="cert-form-group" style="grid-column: span 1;">
                             <label for="cert-input-weight">Weight *:</label>
-                            <input type="text" id="cert-input-weight" class="cert-form-input" placeholder="185" value="">
+                            <input type="text" id="cert-input-weight" class="cert-form-input" placeholder="185" value="" required>
                         </div>
 
                         <div class="cert-form-group" style="grid-column: span 1;">
                             <label for="cert-input-height">Height *:</label>
-                            <input type="text" id="cert-input-height" class="cert-form-input" placeholder="5'11" maxlength="4" inputmode="numeric" value="">
+                            <input type="text" id="cert-input-height" class="cert-form-input" placeholder="5'11" maxlength="4" inputmode="numeric" value="" required>
                         </div>
 
                         <div class="cert-form-group" style="grid-column: span 2;">
                             <label for="cert-input-hair">Color of Hair *:</label>
-                            <input type="text" id="cert-input-hair" class="cert-form-input" placeholder="e.g. Black" value="">
+                            <input type="text" id="cert-input-hair" class="cert-form-input" placeholder="e.g. Black" value="" required>
                         </div>
 
                         <div class="cert-form-group" style="grid-column: span 2;">
                             <label for="cert-input-eyes">Color of Eyes *:</label>
-                            <input type="text" id="cert-input-eyes" class="cert-form-input" placeholder="e.g. Brown" value="">
+                            <input type="text" id="cert-input-eyes" class="cert-form-input" placeholder="e.g. Brown" value="" required>
                         </div>
 
                         <div class="cert-form-group" style="grid-column: span 12; background:rgba(255,255,255,0.03); border:1px solid rgba(212,175,55,0.28); padding:12px 16px; border-radius:6px; margin-top:4px;">
@@ -881,12 +881,12 @@
 
                         <div class="cert-form-group" style="grid-column: span 8;">
                             <label for="cert-input-signature">Trainee Electronic Signature (Type Full Legal Name) *:</label>
-                            <input type="text" id="cert-input-signature" class="cert-form-input" style="font-family:'Allison', 'Segoe Script', cursive; font-style:normal; font-weight:400; font-size:1.4rem; line-height:1.15; padding:6px 14px;" placeholder="Your Full Legal Name" value="">
+                            <input type="text" id="cert-input-signature" class="cert-form-input" style="font-family:'Allison', 'Segoe Script', cursive; font-style:normal; font-weight:400; font-size:1.4rem; line-height:1.15; padding:6px 14px;" placeholder="Your Full Legal Name" value="" required>
                         </div>
 
                         <div class="cert-form-group" style="grid-column: span 4;">
-                            <label for="cert-input-trainee-date">Date:</label>
-                            <input type="text" id="cert-input-trainee-date" class="cert-form-input" readonly value="">
+                            <label for="cert-input-trainee-date">Date *:</label>
+                            <input type="text" id="cert-input-trainee-date" class="cert-form-input" readonly value="" required>
                         </div>
                     </div>
 
@@ -1330,6 +1330,6 @@
     <!-- Standalone Armed Academy Scripts -->
     <script src="config.js?v=2.0"></script>
     <script src="data.js?v=8.7"></script>
-    <script src="app.js?v=10.1"></script>
+    <script src="app.js?v=10.2"></script>
 </body>
 </html>

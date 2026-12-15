@@ -1613,14 +1613,22 @@ class SecurityCourseApp {
                 if (ownerEmail && cleanEmail && ownerEmail !== cleanEmail) {
                     return { verified: false, reason: 'email_mismatch', ownerEmail };
                 }
-                const certId = (String(codeMatch.course_type || 'unarmed').toLowerCase() !== 'armed' ? codeMatch.cert_id : '') || '';
+                const isNotArmed = String(codeMatch.course_type || 'unarmed').toLowerCase() !== 'armed';
+                const certId = (isNotArmed ? codeMatch.cert_id : '') || '';
+                const isCompletedInSheet = isNotArmed && Boolean(
+                    certId ||
+                    codeMatch.is_cert_locked === true ||
+                    codeMatch.is_cert_locked === 'true' ||
+                    codeMatch.course_completed === true ||
+                    codeMatch.course_completed === 'true'
+                );
                 return {
                     verified: true,
                     source: 'pta_code_match',
                     match: codeMatch,
                     confirmationId: cleanCode,
-                    certLocked: Boolean(certId),
-                    certId: certId || null
+                    certLocked: isCompletedInSheet,
+                    certId: certId || (isCompletedInSheet ? 'PTA-IL-SEALED' : null)
                 };
             }
         }
@@ -2100,6 +2108,10 @@ class SecurityCourseApp {
         const guideBtn = document.querySelector('.btn-guide-header');
         if (guideBtn && guideBtn.id !== 'btn-header-admin-back') {
             guideBtn.style.display = (viewName === 'course-completed') ? 'none' : '';
+        }
+        const profileBtn = document.querySelector('.header-profile-btn');
+        if (profileBtn) {
+            profileBtn.style.display = (viewName === 'course-completed' && !this.isAdminMode) ? 'none' : '';
         }
         this.toggleMobileDrawer(false);
 
@@ -4229,15 +4241,28 @@ class SecurityCourseApp {
     }
 
     async checkExistingPaymentStatus() {
+        const cleanEmail = (this.studentEmail || '').trim().toLowerCase();
         // Step 1: Automatically check Google Sheets by the student's logged-in email first (zero code needed)
         const autoCheck = await this.verifyUnarmedPaymentInGoogleSheets(this.studentEmail);
         if (autoCheck && autoCheck.verified) {
             this.recordVerifiedPayment(this.studentEmail, autoCheck.confirmationId || 'google_sheets_unarmed_verified');
+            if (autoCheck.certLocked) {
+                this.isCertLocked = true;
+                this.issuedCertId = autoCheck.certId || this.issuedCertId || 'PTA-IL-SEALED';
+                localStorage.setItem('platforms_cert_locked', 'true');
+                if (cleanEmail) localStorage.setItem('platforms_cert_locked_' + cleanEmail, 'true');
+                localStorage.setItem('platforms_cert_id', this.issuedCertId);
+                if (cleanEmail) localStorage.setItem('platforms_cert_id_' + cleanEmail, this.issuedCertId);
+            }
             this.saveState();
-            this.syncStudentToRegistry();
+            this.syncToLocalRegistry();
             this.updateHeaderProfileDisplay();
-            this.showView('overview');
-            this.manualSaveProgress("Course payment verified! Full 20-Hour Course Unlocked.");
+            if (this.isCourseCompletedLocked()) {
+                this.showView('course-completed');
+            } else {
+                this.showView('overview');
+                this.manualSaveProgress("Course payment verified! Full 20-Hour Course Unlocked.");
+            }
             return;
         }
 
@@ -4249,9 +4274,9 @@ class SecurityCourseApp {
         if (ptaVerifyAdminCredential(trimmed)) {
             this.recordVerifiedPayment(this.studentEmail, 'instructor_voucher_authorized');
             this.saveState();
-            this.syncStudentToRegistry();
+            this.syncToLocalRegistry();
             this.updateHeaderProfileDisplay();
-            this.showView('overview');
+            this.showView(this.isCourseCompletedLocked() ? 'course-completed' : 'overview');
             this.manualSaveProgress("Instructor authorization code applied! Full 20-Hour Course Unlocked.");
             return;
         }
@@ -4259,11 +4284,23 @@ class SecurityCourseApp {
         const ptaCheck = await this.verifyUnarmedPaymentInGoogleSheets(this.studentEmail, trimmed);
         if (ptaCheck && ptaCheck.verified) {
             this.recordVerifiedPayment(this.studentEmail, ptaCheck.confirmationId || trimmed.toUpperCase());
+            if (ptaCheck.certLocked) {
+                this.isCertLocked = true;
+                this.issuedCertId = ptaCheck.certId || this.issuedCertId || 'PTA-IL-SEALED';
+                localStorage.setItem('platforms_cert_locked', 'true');
+                if (cleanEmail) localStorage.setItem('platforms_cert_locked_' + cleanEmail, 'true');
+                localStorage.setItem('platforms_cert_id', this.issuedCertId);
+                if (cleanEmail) localStorage.setItem('platforms_cert_id_' + cleanEmail, this.issuedCertId);
+            }
             this.saveState();
-            this.syncStudentToRegistry();
+            this.syncToLocalRegistry();
             this.updateHeaderProfileDisplay();
-            this.showView('overview');
-            this.manualSaveProgress("PTA Confirmation Number verified! Full 20-Hour Course Unlocked.");
+            if (this.isCourseCompletedLocked()) {
+                this.showView('course-completed');
+            } else {
+                this.showView('overview');
+                this.manualSaveProgress("PTA Confirmation Number verified! Full 20-Hour Course Unlocked.");
+            }
         } else if (ptaCheck && ptaCheck.reason === 'email_mismatch') {
             alert("This PTA Confirmation Number is registered to a different email address. Please sign in with the email address you used to register, or contact Instructor Charles Young at (773) 873-2591.");
         } else {
@@ -4291,6 +4328,10 @@ class SecurityCourseApp {
             this.showView('auth-gate');
             return;
         }
+        if (this.isCourseCompletedLocked()) {
+            this.showView('course-completed');
+            return;
+        }
         const modal = document.getElementById('modal-navigation-guide');
         if (modal) modal.classList.add('open');
     }
@@ -4303,6 +4344,10 @@ class SecurityCourseApp {
     openLoginModal() {
         if (!this.isAuthenticated()) {
             this.showView('auth-gate');
+            return;
+        }
+        if (this.isCourseCompletedLocked()) {
+            this.showView('course-completed');
             return;
         }
         const modal = document.getElementById('modal-student-login');
@@ -4375,6 +4420,11 @@ class SecurityCourseApp {
     }
 
     saveStudentProfileFromModal() {
+        if (this.isCourseCompletedLocked()) {
+            this.closeLoginModal();
+            this.showView('course-completed');
+            return;
+        }
         const nameInput = document.getElementById('login-modal-name');
         const emailInput = document.getElementById('login-modal-email');
         const agencyInput = document.getElementById('login-modal-agency');
@@ -4447,6 +4497,11 @@ class SecurityCourseApp {
     }
 
     importProgressFile(event) {
+        if (this.isCourseCompletedLocked()) {
+            this.closeLoginModal();
+            this.showView('course-completed');
+            return;
+        }
         const file = event.target.files[0];
         if (!file) return;
 

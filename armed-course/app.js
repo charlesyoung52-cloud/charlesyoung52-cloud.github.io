@@ -1672,13 +1672,28 @@ class SecurityCourseApp {
                 if (ownerEmail && cleanEmail && ownerEmail !== cleanEmail) {
                     return { verified: false, reason: 'email_mismatch', ownerEmail };
                 }
-                const certId = codeMatch.armed_cert_id || (String(codeMatch.course_type || '').toLowerCase() === 'armed' ? codeMatch.cert_id : '') || '';
+                const acd = codeMatch.armed_cert_data && typeof codeMatch.armed_cert_data === 'object' ? codeMatch.armed_cert_data : null;
+                const certId = codeMatch.armed_cert_id || (String(codeMatch.course_type || '').toLowerCase() === 'armed' ? codeMatch.cert_id : '') || (acd && (acd.trainee_submitted || acd.instructor_completed) ? acd.cert_id : '') || '';
+                const isCertLockedSheet = Boolean(
+                    certId ||
+                    codeMatch.armed_is_cert_locked === true ||
+                    codeMatch.armed_is_cert_locked === 'true' ||
+                    codeMatch.armed_course_completed === true ||
+                    codeMatch.armed_course_completed === 'true' ||
+                    (acd && (acd.trainee_submitted === true || acd.instructor_completed === true))
+                );
                 return {
                     verified: true,
                     source: 'pta_code_match',
                     match: codeMatch,
                     confirmationId: cleanCode,
-                    certLocked: Boolean(certId),
+                    certLocked: isCertLockedSheet,
+                    courseCompleted: Boolean(
+                        codeMatch.armed_course_completed === true ||
+                        codeMatch.armed_course_completed === 'true' ||
+                        (acd && acd.instructor_completed === true) ||
+                        (isCertLockedSheet && codeMatch.armed_range_session)
+                    ),
                     certId: certId || null
                 };
             }
@@ -2228,6 +2243,10 @@ class SecurityCourseApp {
         const guideBtn = document.querySelector('.btn-guide-header');
         if (guideBtn && guideBtn.id !== 'btn-header-admin-back') {
             guideBtn.style.display = hideCourseChrome ? 'none' : '';
+        }
+        const profileBtn = document.querySelector('.header-profile-btn');
+        if (profileBtn) {
+            profileBtn.style.display = (viewName === 'course-completed' && !this.isAdminMode) ? 'none' : '';
         }
         this.toggleMobileDrawer(false);
 
@@ -3588,6 +3607,8 @@ class SecurityCourseApp {
                         return;
                     }
                     let val = e.target.value;
+                    e.target.style.borderColor = '';
+                    e.target.style.boxShadow = '';
                     const isDeleting = e.inputType && (e.inputType === 'deleteContentBackward' || e.inputType === 'deleteContentForward');
 
                     if (item.key === 'dob') {
@@ -3727,8 +3748,8 @@ class SecurityCourseApp {
             { val: dob, id: 'cert-input-dob', label: 'Date of Birth (MM/DD/YYYY)', exactDigits: 8 },
             { val: sex, id: 'cert-input-sex', label: 'Sex' },
             { val: race, id: 'cert-input-race', label: 'Race', minLen: 2 },
-            { val: weight, id: 'cert-input-weight', label: 'Weight', minLen: 2 },
-            { val: heightVal, id: 'cert-input-height', label: 'Height', minDigits: 2 },
+            { val: weight, id: 'cert-input-weight', label: 'Weight (e.g., 185 lbs)', minDigits: 2 },
+            { val: heightVal, id: 'cert-input-height', label: "Height (e.g., 5'11)", minDigits: 2 },
             { val: hair, id: 'cert-input-hair', label: 'Color of Hair', minLen: 2 },
             { val: eyes, id: 'cert-input-eyes', label: 'Color of Eyes', minLen: 2 },
             { val: traineeSig, id: 'cert-input-signature', label: 'Trainee Electronic Signature (Full Legal Name)', minLen: 3 },
@@ -3737,34 +3758,46 @@ class SecurityCourseApp {
 
         requiredChecks.forEach(r => {
             const el = document.getElementById(r.id);
-            if (el) el.style.borderColor = '';
+            if (el) {
+                el.style.borderColor = '';
+                el.style.boxShadow = '';
+            }
         });
 
-        for (const req of requiredChecks) {
-            const digits = String(req.val || '').replace(/\D/g, '');
-            let errText = '';
-            if (!req.val) {
-                errText = `Please complete the mandatory Trainee field: ${req.label}. All fields on Form IL486-1138 must be completed before proceeding.`;
-            } else if (req.minLen && req.val.length < req.minLen) {
-                errText = `Please enter a complete value for: ${req.label}.`;
-            } else if (req.exactLen && req.val.length !== req.exactLen) {
-                errText = `Please enter a valid 2-letter State code for: ${req.label}.`;
-            } else if (req.minDigits && digits.length < req.minDigits) {
-                errText = `Please enter a complete value for: ${req.label}.`;
-            } else if (req.exactDigits && digits.length !== req.exactDigits) {
-                errText = `Please enter a complete ${req.label}.`;
-            } else if (req.isEmail && (!req.val.includes('@') || !req.val.includes('.'))) {
-                errText = `Please enter a valid email address for: ${req.label}.`;
-            }
-            if (errText) {
-                const el = document.getElementById(req.id);
-                if (el) {
-                    el.style.borderColor = '#ef4444';
-                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    setTimeout(() => el.focus(), 150);
-                }
-                alert(errText);
+        if (this.isAdminMode) {
+            if (!name) {
+                alert("Please enter the Trainee's Full Legal Name on Form IL486-1138 first.");
+                document.getElementById('cert-input-name')?.focus();
                 return;
+            }
+        } else {
+            for (const req of requiredChecks) {
+                const digits = String(req.val || '').replace(/\D/g, '');
+                let errText = '';
+                if (!req.val) {
+                    errText = `Please complete the mandatory Trainee field: ${req.label}. All fields on Form IL486-1138 must be completed before proceeding.`;
+                } else if (req.minLen && req.val.length < req.minLen) {
+                    errText = `Please enter a complete value for: ${req.label}.`;
+                } else if (req.exactLen && req.val.length !== req.exactLen) {
+                    errText = `Please enter a valid 2-letter State code for: ${req.label}.`;
+                } else if (req.minDigits && digits.length < req.minDigits) {
+                    errText = `Please enter a complete value for: ${req.label}.`;
+                } else if (req.exactDigits && digits.length !== req.exactDigits) {
+                    errText = `Please enter a complete ${req.label}.`;
+                } else if (req.isEmail && (!req.val.includes('@') || !req.val.includes('.'))) {
+                    errText = `Please enter a valid email address for: ${req.label}.`;
+                }
+                if (errText) {
+                    const el = document.getElementById(req.id);
+                    if (el) {
+                        el.style.borderColor = '#ef4444';
+                        el.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.28)';
+                        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        setTimeout(() => el.focus(), 150);
+                    }
+                    alert(errText);
+                    return;
+                }
             }
         }
 
@@ -4689,15 +4722,36 @@ class SecurityCourseApp {
     }
 
     async checkExistingPaymentStatus() {
+        const cleanEmail = (this.studentEmail || '').trim().toLowerCase();
         // Step 1: Automatically check Google Sheets by the student's logged-in email first (zero code needed)
         const autoCheck = await this.verifyArmedPaymentInGoogleSheets(this.studentEmail);
         if (autoCheck && autoCheck.verified) {
             this.recordVerifiedPayment(this.studentEmail, autoCheck.confirmationId || 'google_sheets_armed_verified');
+            if (autoCheck.certLocked) {
+                this.isCertLocked = true;
+                this.issuedCertId = autoCheck.certId || this.issuedCertId || 'PTA-IL-ARMED-SEALED';
+                if (cleanEmail) {
+                    localStorage.setItem('platforms_armed_cert_locked_' + cleanEmail, 'true');
+                    localStorage.setItem('platforms_armed_cert_id_' + cleanEmail, this.issuedCertId);
+                }
+            }
+            if (autoCheck.courseCompleted && cleanEmail) {
+                localStorage.setItem('platforms_armed_course_completed_' + cleanEmail, 'true');
+            }
+            if (autoCheck.match && autoCheck.match.armed_range_session && cleanEmail) {
+                localStorage.setItem('platforms_armed_range_date_' + cleanEmail, JSON.stringify(autoCheck.match.armed_range_session));
+            }
             this.saveState();
             this.syncToLocalRegistry();
             this.updateHeaderProfileDisplay();
-            this.showView('overview');
-            this.manualSaveProgress("Armed Course payment ($200.00) verified! Full 20-Hour Online Course Unlocked.");
+            if (this.isArmedOnlineCourseCompletedLocked()) {
+                this.showView('course-completed');
+            } else if (this.isPart1SubmittedLocked()) {
+                this.showView('results');
+            } else {
+                this.showView('overview');
+                this.manualSaveProgress("Armed Course payment ($200.00) verified! Full 20-Hour Online Course Unlocked.");
+            }
             return;
         }
 
@@ -4711,7 +4765,7 @@ class SecurityCourseApp {
             this.saveState();
             this.syncToLocalRegistry();
             this.updateHeaderProfileDisplay();
-            this.showView('overview');
+            this.showView(this.isArmedOnlineCourseCompletedLocked() ? 'course-completed' : (this.isPart1SubmittedLocked() ? 'results' : 'overview'));
             this.manualSaveProgress("Instructor authorization verified! Full 20-Hour Online Course Unlocked.");
             return;
         }
@@ -4719,11 +4773,31 @@ class SecurityCourseApp {
         const ptaCheck = await this.verifyArmedPaymentInGoogleSheets(this.studentEmail, trimmed);
         if (ptaCheck && ptaCheck.verified) {
             this.recordVerifiedPayment(this.studentEmail, ptaCheck.confirmationId || trimmed.toUpperCase());
+            if (ptaCheck.certLocked) {
+                this.isCertLocked = true;
+                this.issuedCertId = ptaCheck.certId || this.issuedCertId || 'PTA-IL-ARMED-SEALED';
+                if (cleanEmail) {
+                    localStorage.setItem('platforms_armed_cert_locked_' + cleanEmail, 'true');
+                    localStorage.setItem('platforms_armed_cert_id_' + cleanEmail, this.issuedCertId);
+                }
+            }
+            if (ptaCheck.courseCompleted && cleanEmail) {
+                localStorage.setItem('platforms_armed_course_completed_' + cleanEmail, 'true');
+            }
+            if (ptaCheck.match && ptaCheck.match.armed_range_session && cleanEmail) {
+                localStorage.setItem('platforms_armed_range_date_' + cleanEmail, JSON.stringify(ptaCheck.match.armed_range_session));
+            }
             this.saveState();
             this.syncToLocalRegistry();
             this.updateHeaderProfileDisplay();
-            this.showView('overview');
-            this.manualSaveProgress("PTA Confirmation Number verified! Full 20-Hour Online Course Unlocked.");
+            if (this.isArmedOnlineCourseCompletedLocked()) {
+                this.showView('course-completed');
+            } else if (this.isPart1SubmittedLocked()) {
+                this.showView('results');
+            } else {
+                this.showView('overview');
+                this.manualSaveProgress("PTA Confirmation Number verified! Full 20-Hour Online Course Unlocked.");
+            }
         } else if (ptaCheck && ptaCheck.reason === 'email_mismatch') {
             alert("This PTA Confirmation Number is registered to a different email address. Please sign in with the email address you used to register, or contact Instructor Charles Young at (773) 873-2591.");
         } else {
@@ -4752,6 +4826,10 @@ class SecurityCourseApp {
             this.showView('auth-gate');
             return;
         }
+        if (this.isArmedOnlineCourseCompletedLocked()) {
+            this.showView('course-completed');
+            return;
+        }
         const modal = document.getElementById('modal-navigation-guide');
         if (modal) modal.classList.add('open');
     }
@@ -4764,6 +4842,10 @@ class SecurityCourseApp {
     openLoginModal() {
         if (!this.isAuthenticated()) {
             this.showView('auth-gate');
+            return;
+        }
+        if (this.isArmedOnlineCourseCompletedLocked()) {
+            this.showView('course-completed');
             return;
         }
         const modal = document.getElementById('modal-student-login');
@@ -4860,6 +4942,11 @@ class SecurityCourseApp {
     }
 
     saveStudentProfileFromModal() {
+        if (this.isArmedOnlineCourseCompletedLocked() || this.isPart1SubmittedLocked()) {
+            this.closeLoginModal();
+            this.showView(this.isArmedOnlineCourseCompletedLocked() ? 'course-completed' : 'results');
+            return;
+        }
         const nameInput = document.getElementById('login-modal-name');
         const emailInput = document.getElementById('login-modal-email');
         const agencyInput = document.getElementById('login-modal-agency');
@@ -4932,6 +5019,11 @@ class SecurityCourseApp {
     }
 
     importProgressFile(event) {
+        if (this.isArmedOnlineCourseCompletedLocked() || this.isPart1SubmittedLocked()) {
+            this.closeLoginModal();
+            this.showView(this.isArmedOnlineCourseCompletedLocked() ? 'course-completed' : 'results');
+            return;
+        }
         const file = event.target.files[0];
         if (!file) return;
 
