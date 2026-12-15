@@ -21,6 +21,7 @@ ENV_DIR = os.path.join(BASE_DIR, 'env')
 DB_PATH = os.path.join(BASE_DIR, 'lms_data.db')
 DATA_DIR = os.path.join(BASE_DIR, 'data')
 STUDENTS_JSON_PATH = os.path.join(DATA_DIR, 'students.json')
+EMAIL_SUPPRESSION_PATH = os.path.join(DATA_DIR, 'email_suppression.json')
 
 def load_env_vault():
     """Load environment variables from env/.env (and .env) without overwriting OS/cloud env vars."""
@@ -87,7 +88,7 @@ def seed_from_cloud_json():
                     1 if (s.get('confirmation_email_sent') or s.get('is_paid')) else 0,
                     s.get('confirmation_email_sent_at') or s.get('created_at'),
                     1 if s.get('reminder_email_sent') else 0,
-                    1 if (s.get('thank_you_email_sent') or s.get('cert_id')) else 0,
+                    1 if (s.get('thank_you_email_sent') or s.get('cert_id') or s.get('armed_cert_id')) else 0,
                     s.get('created_at'),
                     s.get('last_active')
                 ))
@@ -115,17 +116,19 @@ def seed_from_cloud_json():
                         a.get('time_taken_seconds', 0),
                         a.get('date')
                     ))
-            # Restore certificates
-            if s.get('cert_id') or s.get('armed_cert_data'):
-                cid = s.get('cert_id') or ('PTA-IL486-' + str(sid).replace('armed::', ''))
-                cert_json_str = json.dumps(s.get('armed_cert_data')) if s.get('armed_cert_data') else None
-                cur.execute('SELECT id FROM certificates WHERE id = ? OR student_id = ?', (cid, sid))
+            # Restore issued certificates only (never fabricate a graduate certificate from an unsubmitted armed_cert_data draft)
+            acd = s.get('armed_cert_data') if isinstance(s.get('armed_cert_data'), dict) else {}
+            real_cid = str(s.get('cert_id') or s.get('armed_cert_id') or acd.get('cert_id') or '').strip()
+            has_submitted_cert = bool(real_cid) and not real_cid.startswith('PTA-IL486-')
+            if has_submitted_cert:
+                cert_json_str = json.dumps(acd) if acd else None
+                cur.execute('SELECT id FROM certificates WHERE id = ? OR student_id = ?', (real_cid, sid))
                 if not cur.fetchone():
                     cur.execute('''
                         INSERT INTO certificates (id, student_id, trainee_name, date_completed, issued_at, cert_data_json)
                         VALUES (?, ?, ?, ?, ?, ?)
                     ''', (
-                        cid,
+                        real_cid,
                         sid,
                         s.get('name', 'Trainee Officer'),
                         s.get('cert_issued_at'),
@@ -199,6 +202,12 @@ def sync_to_cloud_json():
                 'has_saved_cert_pdf': bool(cert and (('pdf_base64' in cert.keys() and cert['pdf_base64']) or ('cert_data_json' in cert.keys() and cert['cert_data_json']) or cert['trainee_name'])),
                 'created_at': r['created_at'],
                 'last_active': r['last_active'],
+                'confirmation_email_sent': bool(r['confirmation_email_sent']) if 'confirmation_email_sent' in r.keys() else False,
+                'confirmation_email_sent_at': r['confirmation_email_sent_at'] if 'confirmation_email_sent_at' in r.keys() else None,
+                'reminder_email_sent': bool(r['reminder_email_sent']) if 'reminder_email_sent' in r.keys() else False,
+                'reminder_email_sent_at': r['reminder_email_sent_at'] if 'reminder_email_sent_at' in r.keys() else None,
+                'thank_you_email_sent': bool(r['thank_you_email_sent']) if 'thank_you_email_sent' in r.keys() else False,
+                'thank_you_email_sent_at': r['thank_you_email_sent_at'] if 'thank_you_email_sent_at' in r.keys() else None,
                 'attempts': attempts
             })
         conn.close()
@@ -476,6 +485,9 @@ def sync_roster_from_google_sheets(force=False):
             r_sess = s.get('armed_range_session') if isinstance(s.get('armed_range_session'), dict) else {}
             r_date = str(s.get('range_qualification_date') or r_sess.get('date') or r_sess.get('dateFormatted') or '').strip()
             agency_val = str(s.get('course_title') or s.get('agency') or 'Platforms Training Academy').strip()
+            conf_sent_val = 1 if (s.get('confirmation_email_sent') or is_paid_val) else 0
+            rem_sent_val = 1 if s.get('reminder_email_sent') else 0
+            ty_sent_val = 1 if s.get('thank_you_email_sent') else 0
             existing = cur.execute('SELECT id, is_paid, range_qualification_date FROM students WHERE LOWER(id) = LOWER(?)', (sid,)).fetchone()
             if existing:
                 cur.execute('''
@@ -484,21 +496,26 @@ def sync_roster_from_google_sheets(force=False):
                         email = ?,
                         agency = COALESCE(NULLIF(?, ''), agency),
                         is_paid = CASE WHEN is_paid = 1 OR ? = 1 THEN 1 ELSE 0 END,
+                        confirmation_email_sent = CASE WHEN confirmation_email_sent = 1 OR ? = 1 THEN 1 ELSE 0 END,
+                        reminder_email_sent = CASE WHEN reminder_email_sent = 1 OR ? = 1 THEN 1 ELSE 0 END,
+                        thank_you_email_sent = CASE WHEN thank_you_email_sent = 1 OR ? = 1 THEN 1 ELSE 0 END,
                         range_qualification_date = COALESCE(NULLIF(?, ''), range_qualification_date),
                         last_active = COALESCE(NULLIF(?, ''), last_active)
                     WHERE LOWER(id) = LOWER(?)
-                ''', (nm, em, agency_val, is_paid_val, r_date, s.get('last_active') or now_str, sid))
+                ''', (nm, em, agency_val, is_paid_val, conf_sent_val, rem_sent_val, ty_sent_val, r_date, s.get('last_active') or now_str, sid))
             else:
                 cur.execute('''
                     INSERT INTO students (
                         id, name, email, student_id, agency, is_paid, is_admin,
-                        mfa_verified, confirmation_email_sent, range_qualification_date,
-                        created_at, last_active
-                    ) VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?)
+                        mfa_verified, confirmation_email_sent, reminder_email_sent, thank_you_email_sent,
+                        range_qualification_date, created_at, last_active
+                    ) VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?)
                 ''', (
                     sid, nm or 'Student Officer', em, sid, agency_val, is_paid_val,
                     1 if s.get('mfa_verified') else 0,
-                    1 if (s.get('confirmation_email_sent') or is_paid_val) else 0,
+                    conf_sent_val,
+                    rem_sent_val,
+                    ty_sent_val,
                     r_date,
                     s.get('created_at') or now_str,
                     s.get('last_active') or now_str
@@ -516,17 +533,251 @@ def sync_roster_from_google_sheets(force=False):
     except Exception as e:
         print(f"[GSHEETS AUTO-SYNC NOTE] {e}")
 
-def send_email_via_gmail_webhook(to_emails, subject, html_body, text_body="", reply_to="", pdf_bytes=None, pdf_filename=None):
+_EMAIL_SUPPRESSION_CACHE = None
+_LAST_IMAP_BOUNCE_SYNC_TS = 0.0
+
+def normalize_email_address(addr):
+    s = str(addr or '').strip().lower()
+    if s.startswith('mailto:'):
+        s = s[7:].strip()
+    if '<' in s and '>' in s:
+        s = s.split('<', 1)[1].split('>', 1)[0].strip()
+    s = ''.join(s.split())
+    return s
+
+def normalize_email_subject(subject):
+    return ' '.join(str(subject or '').split()).strip().lower()
+
+def is_repeatable_or_test_subject(subject):
+    norm = normalize_email_subject(subject)
+    return (
+        norm.startswith('your verification code:')
+        or norm.startswith('[test]')
+        or norm == 'platforms training academy - live smtp test'
+    )
+
+def _load_email_suppression_map():
+    global _EMAIL_SUPPRESSION_CACHE
+    if _EMAIL_SUPPRESSION_CACHE is None:
+        _EMAIL_SUPPRESSION_CACHE = {}
+        try:
+            if os.path.exists(EMAIL_SUPPRESSION_PATH):
+                with open(EMAIL_SUPPRESSION_PATH, 'r', encoding='utf-8') as f:
+                    data = json.load(f)
+                for k, v in (data.get('suppressed_emails') or {}).items():
+                    nk = normalize_email_address(k)
+                    if nk:
+                        _EMAIL_SUPPRESSION_CACHE[nk] = v if isinstance(v, dict) else {'reason': str(v)}
+        except Exception as e:
+            print(f"[EMAIL SUPPRESSION LOAD NOTE] {e}")
+    try:
+        conn = sqlite3.connect(DB_PATH, timeout=10.0)
+        rows = conn.execute("SELECT email, reason, source, updated_at FROM email_suppression").fetchall()
+        conn.close()
+        for em, rsn, src, uat in rows:
+            nk = normalize_email_address(em)
+            if nk and nk not in _EMAIL_SUPPRESSION_CACHE:
+                _EMAIL_SUPPRESSION_CACHE[nk] = {'reason': rsn or 'undelivered', 'source': src or 'db', 'bounced_at': uat or ''}
+    except Exception:
+        pass
+    return _EMAIL_SUPPRESSION_CACHE
+
+def suppress_undeliverable_email(email_addr, reason='Undelivered / bounced recipient', source='delivery_failure'):
+    nk = normalize_email_address(email_addr)
+    if not nk or '@' not in nk or nk in ('charlesyoung@platformstraining.com', 'fpr.safetyunit@illinois.gov'):
+        return
+    now_iso = datetime.now().isoformat()
+    sup_map = _load_email_suppression_map()
+    sup_map[nk] = {
+        'reason': str(reason or 'Undelivered / bounced recipient')[:300],
+        'source': source,
+        'bounced_at': now_iso
+    }
+    try:
+        os.makedirs(DATA_DIR, exist_ok=True)
+        with open(EMAIL_SUPPRESSION_PATH, 'w', encoding='utf-8') as f:
+            json.dump({
+                'updated_at': now_iso,
+                'policy': 'Never attempt to re-send to undelivered/bounced addresses or send duplicate automated/campaign emails to the same recipient.',
+                'suppressed_emails': sup_map
+            }, f, indent=2)
+    except Exception as e:
+        print(f"[EMAIL SUPPRESSION FILE NOTE] {e}")
+    try:
+        conn = sqlite3.connect(DB_PATH, timeout=10.0, factory=MongoSyncedConnection)
+        conn.execute(
+            "INSERT OR REPLACE INTO email_suppression (email, reason, source, first_seen_at, updated_at) VALUES (?, ?, ?, COALESCE((SELECT first_seen_at FROM email_suppression WHERE email = ?), ?), ?)",
+            (nk, str(reason or '')[:300], source, nk, now_iso, now_iso)
+        )
+        conn.commit()
+        conn.close()
+    except Exception as e:
+        print(f"[EMAIL SUPPRESSION DB NOTE] {e}")
+
+def sync_bounces_from_imap_if_available(force=False):
+    """Lightweight IMAP bounce check (every 5 min max when Gmail SMTP credentials are present)."""
+    global _LAST_IMAP_BOUNCE_SYNC_TS
+    import time
+    now_ts = time.time()
+    if not force and (now_ts - _LAST_IMAP_BOUNCE_SYNC_TS) < 300.0:
+        return
+    _LAST_IMAP_BOUNCE_SYNC_TS = now_ts
+    cfg = get_smtp_config()
+    if not cfg.get('user') or not cfg.get('password') or 'gmail.com' not in str(cfg.get('host', '')).lower():
+        return
+    try:
+        import imaplib
+        import email as py_email
+        import re
+        from datetime import timedelta
+        since_str = (datetime.now() - timedelta(days=7)).strftime('%d-%b-%Y')
+        M = imaplib.IMAP4_SSL('imap.gmail.com', timeout=6)
+        M.login(cfg['user'], cfg['password'])
+        M.select('INBOX', readonly=True)
+        typ, data = M.search(None, f'(SINCE "{since_str}" FROM "mailer-daemon")')
+        ids = (data[0] or b'').split()
+        for mid in ids[-40:]:
+            typ, mdata = M.fetch(mid, '(RFC822)')
+            if not mdata or not mdata[0]:
+                continue
+            msg = py_email.message_from_bytes(mdata[0][1])
+            failed_rcpt = normalize_email_address(msg.get('X-Failed-Recipients', ''))
+            if not failed_rcpt:
+                body_txt = ''
+                for part in msg.walk():
+                    if part.get_content_type() == 'text/plain':
+                        p = part.get_payload(decode=True)
+                        if p:
+                            body_txt += p.decode('utf-8', errors='replace') + '\n'
+                m = re.search(r"(?:wasn't delivered to|delivering your message to|message to)\s+([A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,})", body_txt, re.I)
+                if m:
+                    failed_rcpt = normalize_email_address(m.group(1))
+            if failed_rcpt and '@' in failed_rcpt:
+                if failed_rcpt not in _load_email_suppression_map():
+                    suppress_undeliverable_email(failed_rcpt, reason=f"Gmail Bounce ({msg.get('Subject', 'Delivery Status Notification')})", source='imap_auto_sync')
+        M.logout()
+    except Exception:
+        pass
+
+def is_email_suppressed(email_addr):
+    nk = normalize_email_address(email_addr)
+    if not nk or '@' not in nk:
+        return True
+    sync_bounces_from_imap_if_available()
+    return nk in _load_email_suppression_map()
+
+def has_email_already_been_attempted(email_addr, subject):
+    nk = normalize_email_address(email_addr)
+    if not nk or is_repeatable_or_test_subject(subject):
+        return False
+    dedup_key = f"{nk}::{normalize_email_subject(subject)}"
+    try:
+        conn = sqlite3.connect(DB_PATH, timeout=10.0)
+        row = conn.execute("SELECT status FROM email_dispatch_log WHERE dedup_key = ?", (dedup_key,)).fetchone()
+        conn.close()
+        return row is not None
+    except Exception:
+        return False
+
+def record_outbound_email_attempt(recipients, subject, ok, detail=''):
+    now_iso = datetime.now().isoformat()
+    norm_subj = normalize_email_subject(subject)
+    err_low = str(detail or '').lower()
+    is_unconfigured = ('not configured' in err_low) or ('missing' in err_low) or ('disabled in local test mode' in err_low)
+    if not ok and is_unconfigured:
+        return
+    is_permanent_bounce = (not ok) and any(tok in err_low for tok in (
+        '550', '551', '552', '553', '554', 'nosuchuser', 'badrcptdomain',
+        'recipient address rejected', 'user unknown', 'message blocked',
+        'invalid email', 'no valid recipient', 'recipientsrefused', 'address not found'
+    ))
+    try:
+        conn = sqlite3.connect(DB_PATH, timeout=10.0, factory=MongoSyncedConnection)
+        for r in (recipients or []):
+            nk = normalize_email_address(r)
+            if not nk:
+                continue
+            if not is_repeatable_or_test_subject(subject):
+                dedup_key = f"{nk}::{norm_subj}"
+                conn.execute(
+                    "INSERT OR REPLACE INTO email_dispatch_log (dedup_key, recipient, subject, status, error, sent_at) VALUES (?, ?, ?, ?, ?, ?)",
+                    (dedup_key, nk, str(subject or '')[:240], 'sent' if ok else 'failed', '' if ok else str(detail or '')[:300], now_iso)
+                )
+            if is_permanent_bounce or (not ok and not is_repeatable_or_test_subject(subject)):
+                suppress_undeliverable_email(nk, reason=str(detail or 'Delivery attempt failed'), source='outbound_attempt_failed')
+        conn.commit()
+        conn.close()
+    except Exception as e:
+        print(f"[EMAIL DISPATCH LOG NOTE] {e}")
+
+def filter_outbound_recipients(to_emails, subject):
+    if isinstance(to_emails, str):
+        raw_list = [e.strip() for e in to_emails.split(',') if e.strip()]
+    else:
+        raw_list = [str(e).strip() for e in (to_emails or []) if str(e).strip()]
+    allowed = []
+    skipped_reasons = []
+    seen = set()
+    for raw in raw_list:
+        nk = normalize_email_address(raw)
+        if not nk or '@' not in nk or nk in seen:
+            continue
+        seen.add(nk)
+        if is_email_suppressed(nk):
+            print(f"[EMAIL SUPPRESSED - NO RETRY] Skipping undeliverable/bounced address {nk} for '{subject}'")
+            skipped_reasons.append(f"{nk} suppressed (previous delivery failure)")
+            continue
+        if has_email_already_been_attempted(nk, subject):
+            print(f"[EMAIL DEDUP - SINGLE ATTEMPT] Skipping duplicate send to {nk} for '{subject}'")
+            skipped_reasons.append(f"{nk} already attempted for this subject")
+            continue
+        allowed.append(nk)
+    return allowed, skipped_reasons
+
+def push_student_email_flags_to_google_sheets(email_addr, flags_dict):
+    """Persist automated email flags directly to Google Sheets so Render cold-starts never re-attempt them."""
+    nk = normalize_email_address(email_addr)
+    if not nk or '@' not in nk or not flags_dict:
+        return
+    cfg = get_gmail_webhook_config()
+    if not cfg.get('url'):
+        return
+    try:
+        import urllib.request
+        payload = {
+            'action': 'upsert_student',
+            'secret': cfg['secret'],
+            'student': {
+                'id': nk,
+                'email': nk,
+                **flags_dict
+            }
+        }
+        req = urllib.request.Request(
+            cfg['url'],
+            data=json.dumps(payload).encode('utf-8'),
+            headers={'Content-Type': 'application/json'},
+            method='POST'
+        )
+        with urllib.request.urlopen(req, timeout=10) as _:
+            pass
+    except Exception as e:
+        print(f"[GSHEETS EMAIL FLAG SYNC NOTE] {e}")
+
+def send_email_via_gmail_webhook(to_emails, subject, html_body, text_body="", reply_to="", pdf_bytes=None, pdf_filename=None, _pre_filtered=False):
     cfg = get_gmail_webhook_config()
     if not cfg['url']:
         return False, "Gmail webhook URL not configured"
 
-    if isinstance(to_emails, str):
-        recipient_list = [e.strip() for e in to_emails.split(',') if e.strip() and '@' in e]
+    if _pre_filtered:
+        recipient_list = [normalize_email_address(e) for e in ([to_emails] if isinstance(to_emails, str) else (to_emails or [])) if normalize_email_address(e)]
+        skipped_reasons = []
     else:
-        recipient_list = [str(e).strip() for e in (to_emails or []) if str(e).strip() and '@' in str(e)]
+        recipient_list, skipped_reasons = filter_outbound_recipients(to_emails, subject)
 
     if not recipient_list:
+        if skipped_reasons:
+            return False, f"Skipped (no retry): {'; '.join(skipped_reasons)}"
         return False, "No valid recipient email addresses provided"
 
     import urllib.request
@@ -556,36 +807,47 @@ def send_email_via_gmail_webhook(to_emails, subject, html_body, text_body="", re
                 res_json = json.loads(body_txt)
                 if res_json.get('ok'):
                     print(f"[GMAIL WEBHOOK SUCCESS] Email sent to {recipient_list}")
+                    record_outbound_email_attempt(recipient_list, subject, True)
                     return True, f"Email sent via Gmail to {', '.join(recipient_list)}"
-                return False, res_json.get('error') or f"Gmail webhook error: {body_txt}"
+                err_str = res_json.get('error') or f"Gmail webhook error: {body_txt}"
+                record_outbound_email_attempt(recipient_list, subject, False, err_str)
+                return False, err_str
             except Exception:
                 if 200 <= resp.getcode() < 300:
                     print(f"[GMAIL WEBHOOK SUCCESS] Email sent to {recipient_list}")
+                    record_outbound_email_attempt(recipient_list, subject, True)
                     return True, f"Email sent via Gmail to {', '.join(recipient_list)}"
-                return False, f"Gmail webhook HTTP {resp.getcode()}: {body_txt[:200]}"
+                err_str = f"Gmail webhook HTTP {resp.getcode()}: {body_txt[:200]}"
+                record_outbound_email_attempt(recipient_list, subject, False, err_str)
+                return False, err_str
     except Exception as e:
         print(f"[GMAIL WEBHOOK ERROR] Failed to send email to {recipient_list}: {e}")
+        record_outbound_email_attempt(recipient_list, subject, False, str(e))
         return False, str(e)
 
 def send_email_smtp(to_email, subject, html_body, text_body="", reply_to=""):
+    allowed_recipients, skipped_reasons = filter_outbound_recipients(to_email, subject)
+    if not allowed_recipients:
+        return False, f"Skipped (no retry): {'; '.join(skipped_reasons)}" if skipped_reasons else "No valid recipient email address"
+
     gmail_cfg = get_gmail_webhook_config()
     if gmail_cfg['url']:
-        ok, msg_str = send_email_via_gmail_webhook(to_email, subject, html_body, text_body, reply_to=reply_to)
-        if ok:
-            return True, msg_str
+        # Single attempt only via configured Gmail Webhook — never fall through to retry a failed recipient via SMTP
+        return send_email_via_gmail_webhook(
+            allowed_recipients, subject, html_body, text_body,
+            reply_to=reply_to, _pre_filtered=True
+        )
 
     cfg = get_smtp_config()
     if not cfg['host'] or not cfg['user'] or not cfg['password']:
-        if gmail_cfg['url']:
-            return False, msg_str
-        print(f"[SMTP Notice] Host/credentials not yet configured. Email dispatch queued for {to_email}.")
+        print(f"[SMTP Notice] Host/credentials not yet configured. Email dispatch queued for {allowed_recipients}.")
         return False, "SMTP credentials not configured"
 
     try:
         msg = MIMEMultipart('alternative')
         msg['Subject'] = subject
         msg['From'] = f"Platforms Training Academy <{cfg['from_email']}>"
-        msg['To'] = to_email
+        msg['To'] = ", ".join(allowed_recipients)
         if reply_to:
             msg['Reply-To'] = reply_to
 
@@ -602,38 +864,35 @@ def send_email_smtp(to_email, subject, html_body, text_body="", reply_to=""):
                 server.starttls()
 
         server.login(cfg['user'], cfg['password'])
-        server.sendmail(cfg['from_email'], [to_email], msg.as_string())
+        server.sendmail(cfg['from_email'], allowed_recipients, msg.as_string())
         server.quit()
-        print(f"[SMTP SUCCESS] Verification email sent to {to_email}")
+        record_outbound_email_attempt(allowed_recipients, subject, True)
+        print(f"[SMTP SUCCESS] Email sent to {allowed_recipients}")
         return True, "Email sent successfully"
     except Exception as e:
-        print(f"[SMTP ERROR] Failed to send email to {to_email}: {e}")
+        record_outbound_email_attempt(allowed_recipients, subject, False, str(e))
+        print(f"[SMTP ERROR] Failed to send email to {allowed_recipients} (will not retry): {e}")
         return False, str(e)
 
 def send_email_smtp_with_pdf(to_emails, subject, html_body, text_body="", pdf_bytes=None, pdf_filename="IDFPR_Armed_Certificate_IL486-1138.pdf"):
+    recipient_list, skipped_reasons = filter_outbound_recipients(to_emails, subject)
+    if not recipient_list:
+        if skipped_reasons:
+            return False, f"Skipped (no retry): {'; '.join(skipped_reasons)}"
+        return False, "No valid recipient email addresses provided"
+
     gmail_cfg = get_gmail_webhook_config()
     if gmail_cfg['url']:
-        ok, msg_str = send_email_via_gmail_webhook(
-            to_emails, subject, html_body, text_body,
-            pdf_bytes=pdf_bytes, pdf_filename=pdf_filename
+        # Single attempt only via configured Gmail Webhook — never fall through to retry a failed recipient via SMTP
+        return send_email_via_gmail_webhook(
+            recipient_list, subject, html_body, text_body,
+            pdf_bytes=pdf_bytes, pdf_filename=pdf_filename, _pre_filtered=True
         )
-        if ok:
-            return True, msg_str
 
     cfg = get_smtp_config()
     if not cfg['host'] or not cfg['user'] or not cfg['password']:
-        if gmail_cfg['url']:
-            return False, msg_str
-        print(f"[SMTP Notice] Host/credentials not yet configured. PDF email dispatch queued for {to_emails}.")
+        print(f"[SMTP Notice] Host/credentials not yet configured. PDF email dispatch queued for {recipient_list}.")
         return False, "SMTP credentials not configured in Cloud MFA & Email Delivery tab"
-
-    if isinstance(to_emails, str):
-        recipient_list = [e.strip() for e in to_emails.split(',') if e.strip() and '@' in e]
-    else:
-        recipient_list = [str(e).strip() for e in (to_emails or []) if str(e).strip() and '@' in str(e)]
-
-    if not recipient_list:
-        return False, "No valid recipient email addresses provided"
 
     try:
         msg = MIMEMultipart('mixed')
@@ -663,10 +922,12 @@ def send_email_smtp_with_pdf(to_emails, subject, html_body, text_body="", pdf_by
         server.login(cfg['user'], cfg['password'])
         server.sendmail(cfg['from_email'], recipient_list, msg.as_string())
         server.quit()
+        record_outbound_email_attempt(recipient_list, subject, True)
         print(f"[SMTP PDF SUCCESS] Armed Certificate PDF sent to {recipient_list}")
         return True, f"Certificate PDF emailed to {', '.join(recipient_list)}"
     except Exception as e:
-        print(f"[SMTP PDF ERROR] Failed to send PDF email to {recipient_list}: {e}")
+        record_outbound_email_attempt(recipient_list, subject, False, str(e))
+        print(f"[SMTP PDF ERROR] Failed to send PDF email to {recipient_list} (will not retry): {e}")
         return False, str(e)
 
 DEFAULT_INSTRUCTOR_EMAIL = "charlesyoung@platformstraining.com"
@@ -821,6 +1082,10 @@ def get_emailjs_config():
 def send_email_via_emailjs(to_email, subject, headline, student_name, student_email, course_title, summary_code, text_body="", html_body=""):
     if os.environ.get('PTA_DISABLE_LIVE_EMAILJS') == '1':
         return False, "EmailJS disabled in local test mode"
+    allowed_rcpts, skipped_reasons = filter_outbound_recipients(to_email, subject)
+    if not allowed_rcpts:
+        return False, f"Skipped (no retry): {'; '.join(skipped_reasons)}" if skipped_reasons else "Recipient skipped"
+    to_email = allowed_rcpts[0]
     cfg = get_emailjs_config()
     if not cfg.get('service_id') or not cfg.get('template_id') or not cfg.get('public_key'):
         return False, "EmailJS configuration missing"
@@ -880,10 +1145,13 @@ def send_email_via_emailjs(to_email, subject, headline, student_name, student_em
             status = resp.getcode()
             body_txt = resp.read().decode('utf-8', errors='replace')
             if 200 <= status < 300:
+                record_outbound_email_attempt([to_email], subject, True)
                 print(f"[EMAILJS SERVER SUCCESS] Dispatched to {to_email}: {subject}")
                 return True, f"Sent via EmailJS ({body_txt})"
+            record_outbound_email_attempt([to_email], subject, False, f"EmailJS HTTP {status}: {body_txt}")
             return False, f"EmailJS HTTP {status}: {body_txt}"
     except Exception as e:
+        record_outbound_email_attempt([to_email], subject, False, str(e))
         print(f"[EMAILJS SERVER NOTE] {e}")
         return False, str(e)
 
@@ -1668,7 +1936,9 @@ ALL_MONGODB_TABLES = (
     'mfa_codes',
     'contact_inquiries',
     'analytics_events',
-    'app_settings'
+    'app_settings',
+    'email_suppression',
+    'email_dispatch_log'
 )
 
 SENSITIVE_CERTIFICATE_COLS = ('ssn', 'dob', 'address', 'signature', 'cert_data_json')
@@ -1720,6 +1990,8 @@ def ensure_mongodb_indexes(mdb):
         mdb['contact_inquiries'].create_index('id', unique=True)
         mdb['analytics_events'].create_index('id', unique=True)
         mdb['app_settings'].create_index('key', unique=True)
+        mdb['email_suppression'].create_index('email', unique=True)
+        mdb['email_dispatch_log'].create_index('dedup_key', unique=True)
     except Exception:
         pass
 
@@ -1795,6 +2067,8 @@ def sync_dirty_rows_to_mongodb(conn=None):
             'contact_inquiries': ("SELECT * FROM contact_inquiries WHERE id = ?", lambda p1, p2: (int(p1),), lambda d: {'id': d['id']}, lambda p1, p2: {'id': int(p1)}),
             'analytics_events': ("SELECT * FROM analytics_events WHERE id = ?", lambda p1, p2: (int(p1),), lambda d: {'id': d['id']}, lambda p1, p2: {'id': int(p1)}),
             'app_settings': ("SELECT * FROM app_settings WHERE key = ?", lambda p1, p2: (p1,), lambda d: {'key': d['key']}, lambda p1, p2: {'key': p1}),
+            'email_suppression': ("SELECT * FROM email_suppression WHERE email = ?", lambda p1, p2: (p1,), lambda d: {'email': d['email']}, lambda p1, p2: {'email': p1}),
+            'email_dispatch_log': ("SELECT * FROM email_dispatch_log WHERE dedup_key = ?", lambda p1, p2: (p1,), lambda d: {'dedup_key': d['dedup_key']}, lambda p1, p2: {'dedup_key': p1}),
         }
 
         ops_by_table = {}
@@ -1864,7 +2138,9 @@ def sync_sqlite_to_mongodb(conn=None):
             ('mfa_codes', lambda d: {'email': d['email']}),
             ('contact_inquiries', lambda d: {'id': d['id']}),
             ('analytics_events', lambda d: {'id': d['id']}),
-            ('app_settings', lambda d: {'key': d['key']})
+            ('app_settings', lambda d: {'key': d['key']}),
+            ('email_suppression', lambda d: {'email': d['email']}),
+            ('email_dispatch_log', lambda d: {'dedup_key': d['dedup_key']})
         ]
 
         for table_name, key_fn in table_specs:
@@ -1954,6 +2230,7 @@ def purge_fake_records_from_mongodb(mdb=None):
         mdb['certificates'].delete_many({
             '$or': [
                 {'id': re.compile(r'^PTA-IL-2026-217004$', re.IGNORECASE)},
+                {'id': re.compile(r'^PTA-IL486-', re.IGNORECASE)},
                 {'trainee_name': john_doe_re},
                 {'student_id': fake_email_re},
                 {'student_email': fake_email_re},
@@ -2297,6 +2574,35 @@ def init_db():
         )
     ''')
 
+    # Undelivered / Bounced Email Suppression Table (Never re-attempt sending to undelivered addresses)
+    cur.execute('''
+        CREATE TABLE IF NOT EXISTS email_suppression (
+            email TEXT PRIMARY KEY,
+            reason TEXT,
+            source TEXT,
+            first_seen_at TEXT,
+            updated_at TEXT
+        )
+    ''')
+
+    # Outbound Single-Attempt Email Dispatch Log (Prevents duplicate sends of the same email to the same recipient)
+    cur.execute('''
+        CREATE TABLE IF NOT EXISTS email_dispatch_log (
+            dedup_key TEXT PRIMARY KEY,
+            recipient TEXT NOT NULL,
+            subject TEXT NOT NULL,
+            status TEXT NOT NULL,
+            error TEXT,
+            sent_at TEXT
+        )
+    ''')
+
+    # Purge any legacy synthetic draft certificate IDs (PTA-IL486-*) that are not real issued graduate certificates
+    try:
+        cur.execute("DELETE FROM certificates WHERE id LIKE 'PTA-IL486-%' AND COALESCE(instructor_completed, 0) = 0")
+    except Exception:
+        pass
+
     # Automatically upgrade any unencrypted sensitive fields in certificates & app_settings to ENCv1 at-rest encryption
     try:
         cert_rows = cur.execute("SELECT id, ssn, dob, address, signature, cert_data_json FROM certificates").fetchall()
@@ -2383,6 +2689,8 @@ def init_db():
         ("contact_inquiries", "CAST(NEW.id AS TEXT)", "''", "CAST(OLD.id AS TEXT)", "''"),
         ("analytics_events", "CAST(NEW.id AS TEXT)", "''", "CAST(OLD.id AS TEXT)", "''"),
         ("app_settings", "CAST(NEW.key AS TEXT)", "''", "CAST(OLD.key AS TEXT)", "''"),
+        ("email_suppression", "CAST(NEW.email AS TEXT)", "''", "CAST(OLD.email AS TEXT)", "''"),
+        ("email_dispatch_log", "CAST(NEW.dedup_key AS TEXT)", "''", "CAST(OLD.dedup_key AS TEXT)", "''"),
     ]
     for tname, pk1_expr, pk2_expr, old_pk1_expr, old_pk2_expr in trigger_defs:
         cur.execute(f'''
@@ -2413,9 +2721,38 @@ def init_db():
     conn.commit()
     conn.close()
 
+def seed_email_suppression_from_file():
+    try:
+        if not os.path.exists(EMAIL_SUPPRESSION_PATH):
+            return
+        with open(EMAIL_SUPPRESSION_PATH, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+        sup = data.get('suppressed_emails') or {}
+        if not sup:
+            return
+        now_iso = datetime.now().isoformat()
+        conn = sqlite3.connect(DB_PATH, timeout=10.0)
+        for em, meta in sup.items():
+            nk = normalize_email_address(em)
+            if not nk:
+                continue
+            rsn = meta.get('reason', 'Undelivered / bounced') if isinstance(meta, dict) else str(meta)
+            src = meta.get('source', 'suppression_file') if isinstance(meta, dict) else 'suppression_file'
+            bat = (meta.get('bounced_at') if isinstance(meta, dict) else '') or now_iso
+            conn.execute(
+                "INSERT OR REPLACE INTO email_suppression (email, reason, source, first_seen_at, updated_at) VALUES (?, ?, ?, COALESCE((SELECT first_seen_at FROM email_suppression WHERE email = ?), ?), ?)",
+                (nk, rsn, src, nk, bat, bat)
+            )
+        conn.execute("DELETE FROM certificates WHERE id LIKE 'PTA-IL486-%' AND COALESCE(instructor_completed, 0) = 0")
+        conn.commit()
+        conn.close()
+    except Exception as e:
+        print(f"[EMAIL SUPPRESSION SEED NOTE] {e}")
+
 init_db()
 seed_from_cloud_json()
 seed_from_mongodb()
+seed_email_suppression_from_file()
 sync_sqlite_to_mongodb()
 
 # =========================================================================
@@ -2443,8 +2780,8 @@ def admin_dashboard_portal():
 @app.route('/data/<path:filename>')
 def serve_cloud_data(filename):
     norm_f = (filename or '').strip().lower()
-    if norm_f == 'students.json' and not is_admin_request():
-        return jsonify({'students': [], 'notice': 'Admin authentication required for student roster'}), 200
+    if norm_f in ('students.json', 'email_suppression.json') and not is_admin_request():
+        return jsonify({'students': [], 'notice': 'Admin authentication required'}), 200
     return send_from_directory(DATA_DIR, filename)
 
 
@@ -5177,9 +5514,15 @@ def check_and_send_upcoming_reminders(days_before=2):
     upcoming_within_7_days = 0
     changed = False
 
+    # Pull latest Google Sheets student flags first so Render cold-starts never re-attempt already-sent or suppressed emails
+    try:
+        sync_roster_from_google_sheets()
+    except Exception:
+        pass
+
     # Part A: Check all Student Class Reservations (Confirmation, 2-Day Reminder, Post-Class Thank You)
     for r in reservations:
-        st_email = (r.get('studentEmail') or '').strip()
+        st_email = normalize_email_address(r.get('studentEmail') or '')
         st_name = (r.get('studentName') or 'Student Officer').strip()
         sess = sessions_by_id.get(r.get('sessionId')) or {}
         cid = r.get('courseId') or sess.get('courseId') or ''
@@ -5193,16 +5536,25 @@ def check_and_send_upcoming_reminders(days_before=2):
             r['location'] = exact_loc
             changed = True
 
-        # 1. Auto-send Confirmation if not yet marked
+        if st_email and is_email_suppressed(st_email):
+            if not r.get('confirmationSent') or not r.get('reminderSent') or not r.get('thankYouSent'):
+                r['confirmationSent'] = True
+                r['reminderSent'] = True
+                r['thankYouSent'] = True
+                changed = True
+            continue
+
+        # 1. Auto-send Confirmation if not yet marked (single attempt only — marked immediately regardless of delivery result)
         if not r.get('confirmationSent'):
+            r['confirmationSent'] = True
+            r['confirmationSentAt'] = r.get('createdAt') or now_str
+            changed = True
             if st_email and '@' in st_email:
+                push_student_email_flags_to_google_sheets(st_email, {'confirmation_email_sent': True, 'confirmation_email_sent_at': r['confirmationSentAt']})
                 subj, h_body, t_body = build_class_payment_confirmation_email(
                     st_name, ctitle, r_date_str, r_time, exact_loc, r.get('price') or 'Seat Reserved', r.get('id') or 'PTA-RES', course_id=cid
                 )
                 send_email_smtp(st_email, subj, h_body, t_body)
-            r['confirmationSent'] = True
-            r['confirmationSentAt'] = r.get('createdAt') or now_str
-            changed = True
 
         if not r_date_str:
             continue
@@ -5219,14 +5571,15 @@ def check_and_send_upcoming_reminders(days_before=2):
         #    (Online Unarmed Security Course does not use a reminder email)
         is_unarmed_res = (str(cid).lower() == 'unarmed-20') or ('unarmed' in ctitle.lower())
         if not is_unarmed_res and 0 <= days_until <= days_before and not r.get('reminderSent'):
+            r['reminderSent'] = True
+            r['reminderSentAt'] = now_str
+            changed = True
             if st_email and '@' in st_email:
+                push_student_email_flags_to_google_sheets(st_email, {'reminder_email_sent': True, 'reminder_email_sent_at': now_str})
                 subj, h_body, t_body = build_class_reminder_email(
                     st_name, ctitle, r_date_str, r_time, exact_loc, course_id=cid
                 )
                 ok, msg_str = send_email_smtp(st_email, subj, h_body, t_body)
-                r['reminderSent'] = True
-                r['reminderSentAt'] = now_str
-                changed = True
                 try:
                     db_rem = get_db()
                     db_rem.execute(
@@ -5236,33 +5589,36 @@ def check_and_send_upcoming_reminders(days_before=2):
                     db_rem.commit()
                 except Exception:
                     pass
-                sent_list.append({
-                    'type': 'reminder',
-                    'id': r.get('id'),
-                    'studentName': st_name,
-                    'studentEmail': st_email,
-                    'courseTitle': ctitle,
-                    'date': r_date_str,
-                    'location': exact_loc
-                })
+                if ok:
+                    sent_list.append({
+                        'type': 'reminder',
+                        'id': r.get('id'),
+                        'studentName': st_name,
+                        'studentEmail': st_email,
+                        'courseTitle': ctitle,
+                        'date': r_date_str,
+                        'location': exact_loc
+                    })
 
-        # 3. Auto-send Thank You + Google Review when scheduled class date has finished
+        # 3. Auto-send Thank You + Google Review when scheduled class date has finished (single attempt only)
         if days_until < 0 and not r.get('thankYouSent'):
-            if st_email and '@' in st_email:
-                subj, h_body, t_body = build_thank_you_google_review_email(st_name, ctitle)
-                send_email_smtp(st_email, subj, h_body, t_body)
             r['thankYouSent'] = True
             r['thankYouSentAt'] = now_str
             changed = True
-            sent_list.append({
-                'type': 'thank_you_review',
-                'id': r.get('id'),
-                'studentName': st_name,
-                'studentEmail': st_email,
-                'courseTitle': ctitle,
-                'date': r_date_str,
-                'location': exact_loc
-            })
+            if st_email and '@' in st_email:
+                push_student_email_flags_to_google_sheets(st_email, {'thank_you_email_sent': True, 'thank_you_email_sent_at': now_str})
+                subj, h_body, t_body = build_thank_you_google_review_email(st_name, ctitle)
+                ok_ty, _ = send_email_smtp(st_email, subj, h_body, t_body)
+                if ok_ty:
+                    sent_list.append({
+                        'type': 'thank_you_review',
+                        'id': r.get('id'),
+                        'studentName': st_name,
+                        'studentEmail': st_email,
+                        'courseTitle': ctitle,
+                        'date': r_date_str,
+                        'location': exact_loc
+                    })
 
     if changed:
         save_calendar_data(cal)
@@ -5272,17 +5628,31 @@ def check_and_send_upcoming_reminders(days_before=2):
         db = get_db()
         cur = db.cursor()
         rows = cur.execute('''
-            SELECT s.*, (SELECT id FROM certificates c WHERE c.student_id = s.id) as cert_id
+            SELECT s.*, (
+                SELECT id FROM certificates c
+                WHERE c.student_id = s.id
+                  AND c.id NOT LIKE 'PTA-IL486-%'
+                  AND (LOWER(s.id) NOT LIKE 'armed::%' OR COALESCE(c.instructor_completed, 0) = 1)
+            ) as cert_id
             FROM students s WHERE s.is_admin = 0
         ''').fetchall()
         db_changed = False
         for s in rows:
             sid = s['id']
-            semail = (s['email'] or '').strip()
+            semail = normalize_email_address(s['email'] or '')
             sname = (s['name'] or 'Student Officer').strip()
             is_armed = str(sid or '').lower().startswith('armed::')
             ctitle = '28-Hour Armed Security Course (IDFPR #102-000398)' if is_armed else '20-Hour Online Unarmed Security Course (IDFPR #102-000398)'
             cloc = resolve_course_location('armed-28' if is_armed else 'unarmed-20', ctitle, '')
+
+            if not semail or '@' not in semail or is_email_suppressed(semail):
+                if not s['confirmation_email_sent'] or (s['cert_id'] and not s['thank_you_email_sent']):
+                    cur.execute(
+                        "UPDATE students SET confirmation_email_sent = 1, thank_you_email_sent = CASE WHEN ? IS NOT NULL THEN 1 ELSE thank_you_email_sent END WHERE id = ?",
+                        (s['cert_id'], sid)
+                    )
+                    db_changed = True
+                continue
 
             # Auto-send 2-Day In-Person Range Qualification Reminder for Armed students based on their chosen qualification date
             if is_armed and not s['reminder_email_sent']:
@@ -5292,44 +5662,44 @@ def check_and_send_upcoming_reminders(days_before=2):
                         q_dt = datetime.strptime(chosen_qdate[:10], '%Y-%m-%d').date()
                         q_days = (q_dt - today).days
                         if 0 <= q_days <= days_before:
-                            if semail and '@' in semail:
-                                subj, h_body, t_body = build_class_reminder_email(
-                                    sname, ctitle, chosen_qdate, '9:00 AM – 5:00 PM (In-Person Range Qualification)', cloc, course_id='armed-28'
-                                )
-                                send_email_smtp(semail, subj, h_body, t_body)
                             cur.execute(
                                 "UPDATE students SET reminder_email_sent = 1, reminder_email_sent_at = ? WHERE id = ?",
                                 (now_str, sid)
                             )
                             db_changed = True
+                            push_student_email_flags_to_google_sheets(semail, {'reminder_email_sent': True, 'reminder_email_sent_at': now_str})
+                            subj, h_body, t_body = build_class_reminder_email(
+                                sname, ctitle, chosen_qdate, '9:00 AM – 5:00 PM (In-Person Range Qualification)', cloc, course_id='armed-28'
+                            )
+                            send_email_smtp(semail, subj, h_body, t_body)
                     except Exception:
                         pass
 
-            # Auto-confirm paid students
+            # Auto-confirm paid students (single attempt only)
             if s['is_paid'] and not s['confirmation_email_sent']:
-                if semail and '@' in semail:
-                    subj, h_body, t_body = build_class_payment_confirmation_email(
-                        sname, ctitle, '24/7 Online Portal' if not is_armed else 'Scheduled Range + Online Portal',
-                        'Self-Paced Online', cloc, '$200.00 (Paid)' if is_armed else '$50.00 (Paid)', sid,
-                        course_id='armed-28' if is_armed else 'unarmed-20'
-                    )
-                    send_email_smtp(semail, subj, h_body, t_body)
                 cur.execute(
                     "UPDATE students SET confirmation_email_sent = 1, confirmation_email_sent_at = ? WHERE id = ?",
                     (s['created_at'] or now_str, sid)
                 )
                 db_changed = True
+                push_student_email_flags_to_google_sheets(semail, {'confirmation_email_sent': True, 'confirmation_email_sent_at': s['created_at'] or now_str})
+                subj, h_body, t_body = build_class_payment_confirmation_email(
+                    sname, ctitle, '24/7 Online Portal' if not is_armed else 'Scheduled Range + Online Portal',
+                    'Self-Paced Online', cloc, '$200.00 (Paid)' if is_armed else '$50.00 (Paid)', sid,
+                    course_id='armed-28' if is_armed else 'unarmed-20'
+                )
+                send_email_smtp(semail, subj, h_body, t_body)
 
-            # Auto-send Thank You + Google Review for certified graduates
+            # Auto-send Thank You + Google Review for certified graduates (single attempt only)
             if s['cert_id'] and not s['thank_you_email_sent']:
-                if semail and '@' in semail:
-                    subj, h_body, t_body = build_thank_you_google_review_email(sname, ctitle)
-                    send_email_smtp(semail, subj, h_body, t_body)
                 cur.execute(
                     "UPDATE students SET thank_you_email_sent = 1, thank_you_email_sent_at = ? WHERE id = ?",
                     (now_str, sid)
                 )
                 db_changed = True
+                push_student_email_flags_to_google_sheets(semail, {'thank_you_email_sent': True, 'thank_you_email_sent_at': now_str})
+                subj, h_body, t_body = build_thank_you_google_review_email(sname, ctitle)
+                send_email_smtp(semail, subj, h_body, t_body)
 
         if db_changed:
             db.commit()

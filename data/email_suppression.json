@@ -1,0 +1,116 @@
+{
+  "updated_at": "2026-12-15T10:46:00-06:00",
+  "policy": "Never attempt to re-send to undelivered/bounced addresses or send duplicate automated/campaign emails to the same recipient.",
+  "suppressed_emails": {
+    "dbrnsn01@sbcglobal.net": {
+      "reason": "Delivery Status Notification (Failure) - Message blocked / rejected by sbcglobal.net",
+      "source": "imap_bounce_audit",
+      "bounced_at": "2026-12-15T07:42:16-08:00"
+    },
+    "ebledsoe@katesdetctiveagency.com": {
+      "reason": "Delivery Status Notification (Failure) - BadRcptDomain (katesdetctiveagency.com not found)",
+      "source": "imap_bounce_audit",
+      "bounced_at": "2026-12-14T18:40:26-08:00"
+    },
+    "contact@ironhorsesec.com": {
+      "reason": "Delivery Status Notification (Failure) - 550 5.1.1 NoSuchUser",
+      "source": "imap_bounce_audit",
+      "bounced_at": "2026-12-14T19:24:53-08:00"
+    },
+    "178fires@fmail.com": {
+      "reason": "Delivery Status Notification (Failure) - Undeliverable address",
+      "source": "imap_bounce_audit",
+      "bounced_at": "2026-12-12T16:48:36-08:00"
+    },
+    "arizona@marksmansecurity.com": {
+      "reason": "Delivery Status Notification (Failure) - 550 5.1.1 NoSuchUser",
+      "source": "imap_bounce_audit",
+      "bounced_at": "2026-12-14T18:41:57-08:00"
+    },
+    "pennsylvania@marksmansecurity.com": {
+      "reason": "Delivery Status Notification (Failure) - 550 5.1.1 NoSuchUser",
+      "source": "imap_bounce_audit",
+      "bounced_at": "2026-12-14T18:42:16-08:00"
+    },
+    "kentucky@marksmansecurity.com": {
+      "reason": "Delivery Status Notification (Failure) - 550 5.1.1 NoSuchUser",
+      "source": "imap_bounce_audit",
+      "bounced_at": "2026-12-14T18:42:35-08:00"
+    },
+    "california@marksmansecurity.com": {
+      "reason": "Delivery Status Notification (Failure) - 550 5.1.1 NoSuchUser",
+      "source": "imap_bounce_audit",
+      "bounced_at": "2026-12-14T18:42:53-08:00"
+    },
+    "dhillsno1beforeus@gmail.com": {
+      "reason": "Delivery Status Notification (Failure) - 550 5.1.1 NoSuchUser",
+      "source": "imap_bounce_audit",
+      "bounced_at": "2026-12-14T18:44:46-08:00"
+    },
+    "newhires@rescue8specialevents.com": {
+      "reason": "Delivery Status Notification (Failure) - 554 5.7.1 Recipient address rejected",
+      "source": "imap_bounce_audit",
+      "bounced_at": "2026-12-14T18:46:37-08:00"
+    },
+    "info@jnzfacility.com": {
+      "reason": "Delivery Status Notification (Failure) - 550 5.1.1 User unknown",
+      "source": "imap_bounce_audit",
+      "bounced_at": "2026-12-14T18:55:19-08:00"
+    },
+    "info@meritussolutionsgroup.com": {
+      "reason": "Delivery Status Notification (Failure) - Message blocked",
+      "source": "imap_bounce_audit",
+      "bounced_at": "2026-12-14T18:56:13-08:00"
+    },
+    "info@chicagosp.com": {
+      "reason": "Delivery Status Notification (Failure) - Undeliverable address",
+      "source": "imap_bounce_audit",
+      "bounced_at": "2026-12-14T19:03:25-08:00"
+    },
+    "support@privatesecurity.reviews": {
+      "reason": "Delivery Status Notification (Failure) - Undeliverable address",
+      "source": "imap_bounce_audit",
+      "bounced_at": "2026-12-14T19:07:26-08:00"
+    },
+    "info@privatesecurity.reviews": {
+      "reason": "Delivery Status Notification (Failure) - Undeliverable address",
+      "source": "imap_bounce_audit",
+      "bounced_at": "2026-12-14T19:07:44-08:00"
+    },
+    "partners@privatesecurity.reviews": {
+      "reason": "Delivery Status Notification (Failure) - Undeliverable address",
+      "source": "imap_bounce_audit",
+      "bounced_at": "2026-12-14T19:08:02-08:00"
+    },
+    "info@totalsecuritygroupinc.com": {
+      "reason": "Delivery Status Notification (Failure) - Undeliverable address",
+      "source": "imap_bounce_audit",
+      "bounced_at": "2026-12-14T19:14:42-08:00"
+    },
+    "info@diversified-si.com": {
+      "reason": "Delivery Status Notification (Failure) - 550 5.1.1 NoSuchUser",
+      "source": "imap_bounce_audit",
+      "bounced_at": "2026-12-14T19:18:52-08:00"
+    },
+    "sales@ultimate.us.com": {
+      "reason": "Delivery Status Notification (Failure) - 550 Message blocked",
+      "source": "imap_bounce_audit",
+      "bounced_at": "2026-12-14T19:29:37-08:00"
+    },
+    "info@special.services": {
+      "reason": "Delivery Status Notification (Failure) - 554 5.7.1 Recipient address rejected",
+      "source": "imap_bounce_audit",
+      "bounced_at": "2026-12-14T19:47:05-08:00"
+    },
+    "ecruiting@sunstatessecurity.com": {
+      "reason": "Delivery Status Notification (Failure) - Message blocked / invalid mailbox",
+      "source": "imap_bounce_audit",
+      "bounced_at": "2026-12-14T19:48:35-08:00"
+    },
+    "t.flora@private-investigator.com": {
+      "reason": "Delivery Status Notification (Delay) - 550 Remote server delivery failure",
+      "source": "imap_bounce_audit",
+      "bounced_at": "2026-12-15T06:59:48-08:00"
+    }
+  }
+}
