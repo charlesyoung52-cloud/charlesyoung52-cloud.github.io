@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-14 17:50:00",
+  "last_updated": "2026-12-15 19:15:00",
   "courses": {
     "unarmed-20": {
       "id": "unarmed-20",
@@ -41,8 +41,8 @@
       "duration": "20 Hrs Self-Paced Online (24/7) + 8-Hr Live-Fire Range Qualification",
       "location": "Online LMS (20-Hr Classroom) + Range Qualification: Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)",
       "instructor": "Charles Young",
-      "rangeNote": "All-inclusive $200 tuition covers 20 hours online + 8-hour live-fire qualification (ammo, targets & range fees included). Already paid online? Select a range date below at $0 extra cost.",
-      "description": "Authorized under 68 Ill. Adm. Code 1240.510 (IDFPR Approved Curriculum #102-000398). Complete all 10 armed classroom modules (20 hours) and the untimed 50-question written exam 100% online 24/7, then schedule your included 8-hour in-person range qualification date and save your Form IL486-1138 record to your profile for Instructor Charles Young to sign off after range qualification and email to you and FPR.SafetyUnit@illinois.gov.",
+      "rangeNote": "Certifies you for a semi-automatic pistol on your Illinois Tan Card. All-inclusive  tuition covers 20 hours online + 8-hour live-fire qualification (ammo, targets & range fees included). Already paid online? Select a range date below at  extra cost.",
+      "description": "Authorized under 68 Ill. Adm. Code 1240.510 (IDFPR Approved Curriculum #102-000398) \u2014 certifies you for a semi-automatic pistol on your Illinois Firearm Control Card (Tan Card). Complete all 10 armed classroom modules (20 hours) and the untimed 50-question written exam 100% online 24/7, then schedule your included 8-hour in-person range qualification date and save your Form IL486-1138 record to your profile for Instructor Charles Young to sign off after range qualification and email to you and FPR.SafetyUnit@illinois.gov.",
       "prerequisites": [
         "Prerequisite: 20-Hour Unarmed Security Course Certificate",
         "Complete 20-Hour Online Armed Classroom & Written Exam prior to Range Day",
@@ -90,23 +90,24 @@
       "id": "firearm-upgrade",
       "title": "SECURITY FIREARM UPGRADE QUAL",
       "shortTitle": "Firearm Upgrade Qual",
-      "badge": "MULTI-WEAPON",
+      "badge": "EXTRA WEAPON \u2022 /WPN",
       "category": "security",
       "color": "#0369a1",
-      "price": "$125",
-      "duration": "Concurrent Range Session",
+      "price": " / weapon",
+      "duration": "Range Qualification Session (Limited Instruction)",
       "location": "Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)",
       "instructor": "Charles Young",
-      "rangeNote": "Ammo, targets, and range fees are included. Bring eye & ear protection (also available at range).",
-      "description": "Allows armed security personnel to add revolver or semi-automatic handgun endorsements to their existing IDFPR Firearms Control Card (Tan Card).",
+      "rangeNote": " per extra weapon (ammo, targets, and range fees included). Primarily a live-fire range qualification with limited instruction \u2014 students are expected to have taken the Armed course or already be able to safely operate the platform being added.",
+      "description": "Add an extra weapon platform to your Illinois Firearm Control Card (Tan Card) for  per extra weapon. This session is primarily a live-fire range qualification with limited instruction, so students are expected to have already completed the Armed Security course or already possess the ability to safely operate the platform they want upgraded on their Tan Card.",
       "prerequisites": [
-        "Active or pending Armed Security Officer certification",
-        "Firearm to be endorsed and suitable retention holster"
+        "Expected to have completed the Armed Security course OR already possess safe operating proficiency on the platform being upgraded",
+        "Active or pending Illinois Firearm Control Card (Tan Card) / Armed Security certification",
+        "Valid FOID Card, firearm to be endorsed, and suitable retention holster"
       ],
       "curriculum": [
-        "Proficiency and manual of arms on additional weapon platform",
-        "Holster drawing and tactical reloading drills",
-        "Live-fire qualification test on new weapon platform"
+        "Range safety verification and platform check (limited instruction)",
+        "Live-fire qualification course of fire on the additional weapon platform",
+        "Official IDFPR Form IL486-1138 endorsement sign-off for your Tan Card"
       ],
       "cancellation": "Standard 3-month rescheduling policy applies.",
       "stripeUrl": "https://buy.stripe.com/cNidR9gVm5E71Mo8ik9oc03"
@@ -248,13 +249,13 @@
     {
       "id": "SES-20261101-UPGRADE",
       "courseId": "firearm-upgrade",
-      "title": "Security Firearm Upgrade Qualification \u2014 In-Person Range Session",
+      "title": "Security Firearm Upgrade Qualification \u2014 In-Person Range Session ( / Extra Weapon)",
       "date": "2026-11-01",
       "endDate": "2026-11-01",
-      "time": "9:00 AM \u2013 5:00 PM (Concurrent Range Session)",
+      "time": "9:00 AM \u2013 5:00 PM (Range Qualification \u2014 Limited Instruction)",
       "location": "Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)",
       "instructor": "Charles Young",
-      "price": "$125",
+      "price": " / weapon",
       "seatsTotal": 10,
       "seatsAvailable": 10,
       "status": "Open"
@@ -304,13 +305,13 @@
     {
       "id": "SES-20261129-UPGRADE",
       "courseId": "firearm-upgrade",
-      "title": "Security Firearm Upgrade Qualification \u2014 In-Person Range Session",
+      "title": "Security Firearm Upgrade Qualification \u2014 In-Person Range Session ( / Extra Weapon)",
       "date": "2026-11-29",
       "endDate": "2026-11-29",
-      "time": "9:00 AM \u2013 5:00 PM (Concurrent Range Session)",
+      "time": "9:00 AM \u2013 5:00 PM (Range Qualification \u2014 Limited Instruction)",
       "location": "Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)",
       "instructor": "Charles Young",
-      "price": "$125",
+      "price": " / weapon",
       "seatsTotal": 10,
       "seatsAvailable": 10,
       "status": "Open"
@@ -346,13 +347,13 @@
     {
       "id": "SES-20261206-UPGRADE",
       "courseId": "firearm-upgrade",
-      "title": "Security Firearm Upgrade Qualification \u2014 In-Person Range Session",
+      "title": "Security Firearm Upgrade Qualification \u2014 In-Person Range Session ( / Extra Weapon)",
       "date": "2026-12-06",
       "endDate": "2026-12-06",
-      "time": "9:00 AM \u2013 5:00 PM (Concurrent Range Session)",
+      "time": "9:00 AM \u2013 5:00 PM (Range Qualification \u2014 Limited Instruction)",
       "location": "Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)",
       "instructor": "Charles Young",
-      "price": "$125",
+      "price": " / weapon",
       "seatsTotal": 10,
       "seatsAvailable": 10,
       "status": "Open"
@@ -444,13 +445,13 @@
     {
       "id": "SES-20261227-UPGRADE",
       "courseId": "firearm-upgrade",
-      "title": "Security Firearm Upgrade Qualification \u2014 In-Person Range Session",
+      "title": "Security Firearm Upgrade Qualification \u2014 In-Person Range Session ( / Extra Weapon)",
       "date": "2026-12-27",
       "endDate": "2026-12-27",
-      "time": "9:00 AM \u2013 5:00 PM (Concurrent Range Session)",
+      "time": "9:00 AM \u2013 5:00 PM (Range Qualification \u2014 Limited Instruction)",
       "location": "Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)",
       "instructor": "Charles Young",
-      "price": "$125",
+      "price": " / weapon",
       "seatsTotal": 10,
       "seatsAvailable": 10,
       "status": "Open"
@@ -542,13 +543,13 @@
     {
       "id": "SES-20270103-UPGRADE",
       "courseId": "firearm-upgrade",
-      "title": "Security Firearm Upgrade Qualification \u2014 In-Person Range Session",
+      "title": "Security Firearm Upgrade Qualification \u2014 In-Person Range Session ( / Extra Weapon)",
       "date": "2027-01-03",
       "endDate": "2027-01-03",
-      "time": "9:00 AM \u2013 5:00 PM (Concurrent Range Session)",
+      "time": "9:00 AM \u2013 5:00 PM (Range Qualification \u2014 Limited Instruction)",
       "location": "Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)",
       "instructor": "Charles Young",
-      "price": "$125",
+      "price": " / weapon",
       "seatsTotal": 10,
       "seatsAvailable": 10,
       "status": "Open"
@@ -640,13 +641,13 @@
     {
       "id": "SES-20270131-UPGRADE",
       "courseId": "firearm-upgrade",
-      "title": "Security Firearm Upgrade Qualification \u2014 In-Person Range Session",
+      "title": "Security Firearm Upgrade Qualification \u2014 In-Person Range Session ( / Extra Weapon)",
       "date": "2027-01-31",
       "endDate": "2027-01-31",
-      "time": "9:00 AM \u2013 5:00 PM (Concurrent Range Session)",
+      "time": "9:00 AM \u2013 5:00 PM (Range Qualification \u2014 Limited Instruction)",
       "location": "Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)",
       "instructor": "Charles Young",
-      "price": "$125",
+      "price": " / weapon",
       "seatsTotal": 10,
       "seatsAvailable": 10,
       "status": "Open"
@@ -738,13 +739,13 @@
     {
       "id": "SES-20270207-UPGRADE",
       "courseId": "firearm-upgrade",
-      "title": "Security Firearm Upgrade Qualification \u2014 In-Person Range Session",
+      "title": "Security Firearm Upgrade Qualification \u2014 In-Person Range Session ( / Extra Weapon)",
       "date": "2027-02-07",
       "endDate": "2027-02-07",
-      "time": "9:00 AM \u2013 5:00 PM (Concurrent Range Session)",
+      "time": "9:00 AM \u2013 5:00 PM (Range Qualification \u2014 Limited Instruction)",
       "location": "Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)",
       "instructor": "Charles Young",
-      "price": "$125",
+      "price": " / weapon",
       "seatsTotal": 10,
       "seatsAvailable": 10,
       "status": "Open"
@@ -836,13 +837,13 @@
     {
       "id": "SES-20270228-UPGRADE",
       "courseId": "firearm-upgrade",
-      "title": "Security Firearm Upgrade Qualification \u2014 In-Person Range Session",
+      "title": "Security Firearm Upgrade Qualification \u2014 In-Person Range Session ( / Extra Weapon)",
       "date": "2027-02-28",
       "endDate": "2027-02-28",
-      "time": "9:00 AM \u2013 5:00 PM (Concurrent Range Session)",
+      "time": "9:00 AM \u2013 5:00 PM (Range Qualification \u2014 Limited Instruction)",
       "location": "Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)",
       "instructor": "Charles Young",
-      "price": "$125",
+      "price": " / weapon",
       "seatsTotal": 10,
       "seatsAvailable": 10,
       "status": "Open"

@@ -2497,7 +2497,7 @@ function ptaVerifyAdminCredential(inputVal) {
                 return { code: 'ccl-refresher', title: '3-Hour IL CCL Refresher Course', shortTag: '3-HR CCL RENEWAL ($125)', price: '$125', isOnline: false, isArmed: false };
             }
             if (combined.includes('upgrade')) {
-                return { code: 'firearm-upgrade', title: 'Security Firearm Upgrade Qualification', shortTag: 'FIREARM UPGRADE ($125)', price: '$125', isOnline: false, isArmed: false };
+                return { code: 'firearm-upgrade', title: 'Security Firearm Upgrade Qualification ($75 / Extra Weapon)', shortTag: 'FIREARM UPGRADE ($75/WPN)', price: '$75', isOnline: false, isArmed: false };
             }
             if (combined.includes('requal')) {
                 return { code: 'firearm-requal', title: 'Security Firearm Requalification', shortTag: 'FIREARM REQUAL ($125)', price: '$125', isOnline: false, isArmed: false };
@@ -3074,11 +3074,11 @@ function ptaVerifyAdminCredential(inputVal) {
                 adminCalendarData.sessions.push({
                     id: `SES-${ymd}-UPGRADE`,
                     courseId: 'firearm-upgrade',
-                    title: 'Security Firearm Upgrade Qualification — In-Person Range Session',
+                    title: 'Security Firearm Upgrade Qualification — In-Person Range Session ($75 / Extra Weapon)',
                     date: dt,
                     endDate: endDt,
-                    time: '9:00 AM – 5:00 PM (Concurrent Range Session)',
-                    price: '$125',
+                    time: '9:00 AM – 5:00 PM (Range Qualification — Limited Instruction)',
+                    price: '$75 / weapon',
                     location: loc,
                     instructor: instr,
                     seatsTotal: 10,

@@ -966,9 +966,9 @@ COURSE_CATALOG_META = {
     'firearm-upgrade': {
         'id': 'firearm-upgrade',
         'short_code': 'FIREARM UPGRADE',
-        'title': 'Security Firearm Upgrade Qualification (Multi-Weapon)',
-        'price': '$125.00',
-        'short_price': '$125',
+        'title': 'Security Firearm Upgrade Qualification ($75 / Extra Weapon)',
+        'price': '$75.00 / extra weapon',
+        'short_price': '$75',
         'online': False,
         'location': 'Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)',
         'stripe_link': 'cNidR9gVm5E71Mo8ik9oc03',

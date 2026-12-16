@@ -38,7 +38,7 @@ const COURSE_DATABASE = {
         duration: "20 Hours Self-Paced Online (24/7) + 8-Hour Live-Fire Range Qualification",
         location: "Classroom: 100% Online LMS Portal (24/7) | Range: Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)",
         rangeNote: "All-inclusive $200 tuition covers both your 20-hour online classroom course AND your 8-hour live-fire qualification at Eagle Sports Range — ammunition, targets, and range fees are included. Bring eye & ear protection (also sold at the range).",
-        description: "Authorized under 68 Ill. Adm. Code 1240.510 (IDFPR Approved Curriculum #102-000398) for officers seeking an Illinois Firearm Control Card (Tan Card). Complete all 10 online armed lessons (20 hours) and the 50-question written exam (75% passing, unlimited attempts, no time limit) 100% online at your own pace, then schedule your included 8-hour in-person range qualification at Eagle Sports Range and save your IDFPR Form IL486-1138 record to your profile for Instructor range sign-off and dispatch to you and IDFPR (FPR.SafetyUnit@illinois.gov).",
+        description: "Authorized under 68 Ill. Adm. Code 1240.510 (IDFPR Approved Curriculum #102-000398) — certifies you for a semi-automatic pistol on your Illinois Firearm Control Card (Tan Card). Complete all 10 online armed lessons (20 hours) and the 50-question written exam (75% passing, unlimited attempts, no time limit) 100% online at your own pace, then schedule your included 8-hour in-person range qualification at Eagle Sports Range and save your IDFPR Form IL486-1138 record to your profile for Instructor range sign-off and dispatch to you and IDFPR (FPR.SafetyUnit@illinois.gov).",
         curriculum: [
             "4 Rules for Safe Gun Handling, Causes of Firearm Accidents, Safe Trigger Finger Position, Assuming a Two-Handed Grip, Thumb Position & Stance",
             "Pistol Types, Pistol Action Types, Revolver & Semi-Automatic Pistol Components, Rifling, Clearing a Pistol, Drawing from a Holster, Loading & Reloading",
@@ -78,21 +78,22 @@ const COURSE_DATABASE = {
     },
     "firearm-upgrade": {
         title: "SECURITY FIREARM UPGRADE QUALIFICATION",
-        category: "Armed Security Multi-Weapon Endorsement",
-        price: "$125.00",
+        category: "Armed Security Extra Weapon Endorsement ($75 / Extra Weapon)",
+        price: "$75.00 / extra weapon",
         stripeUrl: "https://buy.stripe.com/cNidR9gVm5E71Mo8ik9oc03",
-        duration: "Concurrent Range Session",
+        duration: "Range Qualification Session (Limited Instruction)",
         location: "Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)",
-        rangeNote: "Ammo, targets, and range fees are included. Students should bring their own eye and ear protection, which can also be purchased directly at the range.",
-        description: "For armed security officers seeking to add secondary firearm endorsements (such as adding semi-automatic handgun to revolver or vice versa) to their IDFPR Tan Card.",
+        rangeNote: "$75 per extra weapon — ammo, targets, and range fees are included. Primarily a range qualification with limited instruction; students are expected to have taken the Armed Security course or already be able to safely operate the platform being added.",
+        description: "Add an extra weapon platform to your Illinois Firearm Control Card (Tan Card) for $75 per extra weapon. This session is primarily a live-fire range qualification with limited instruction, so students are expected to have already completed the Armed Security course or already have the ability to safely operate the weapon platform they want upgraded on their Tan Card.",
         curriculum: [
-            "Proficiency and manual of arms on additional weapon platform",
-            "Holster drawing and tactical reloading drills",
-            "Live-fire qualification test on new weapon platform"
+            "Range safety check and platform verification",
+            "Live-fire qualification course of fire on the additional weapon platform",
+            "Official IDFPR Form IL486-1138 endorsement sign-off for your Tan Card"
         ],
         prerequisites: [
-            "Active or pending Armed Security Officer certification",
-            "Firearm to be endorsed and suitable retention holster"
+            "Expected to have completed the Armed Security course OR already possess safe operating proficiency on the platform being upgraded",
+            "Active or pending Illinois Firearm Control Card (Tan Card) / Armed Security certification",
+            "Valid FOID Card and suitable holster / gear for the weapon platform"
         ],
         cancellation: "Standard 3-month rescheduling policy applies."
     },
