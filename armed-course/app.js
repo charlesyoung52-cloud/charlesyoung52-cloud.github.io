@@ -434,7 +434,12 @@ class SecurityCourseApp {
             const completedCount = this.getCompletedLessonsCount();
             const nowStr = this.getFormattedTodayDate() + ' ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-            const existingIdx = registry.findIndex(s => (s.email || '').toLowerCase() === cleanEmail || s.id === studentId);
+            const armedCanonicalId = cleanEmail ? ('armed::' + cleanEmail) : studentId;
+            const existingIdx = registry.findIndex(s =>
+                (((s.email || '').toLowerCase() === cleanEmail) || String(s.id || '').toLowerCase().replace(/^armed::/, '') === cleanEmail) &&
+                s.course_type === 'armed'
+            );
+            const prevRec = existingIdx >= 0 ? registry[existingIdx] : null;
             // IMPORTANT: Do NOT overwrite Unarmed is_paid/cert_id fields; store Armed fields under armed_*
             let savedCertIntake = null;
             try {
@@ -445,76 +450,135 @@ class SecurityCourseApp {
             } catch (e) {}
 
             const savedArmedConfId = (cleanEmail ? localStorage.getItem('platforms_armed_confirmation_id_' + cleanEmail) : '')
-                || (existingIdx >= 0 ? (registry[existingIdx].armed_confirmation_id || registry[existingIdx].confirmation_id) : '')
+                || (prevRec ? (prevRec.armed_confirmation_id || prevRec.confirmation_id) : '')
                 || null;
+            const rangeSessObj = this.getSavedRangeDateRecord(cleanEmail) || (prevRec ? prevRec.armed_range_session : null) || null;
+            const prevArmedAttempts = (prevRec && Array.isArray(prevRec.armed_attempts)) ? prevRec.armed_attempts : [];
+            const curArmedAttempts = (this.examHistory && this.examHistory.length > 0) ? this.examHistory : [];
+            const bestArmedScore = (this.examPercentage || (prevRec && prevRec.armed_best_score))
+                ? Math.max(Number(this.examPercentage || 0), Number((prevRec && prevRec.armed_best_score) || 0))
+                : null;
+            const isPaidNow = Boolean(this.temporaryPaywallDisabled || this.isPaid || (prevRec && (prevRec.armed_is_paid || prevRec.is_paid)));
 
             const armedPatch = {
-                id: (existingIdx >= 0 && registry[existingIdx].id) || studentId,
-                name: this.studentCertData.name || 'Student Officer',
-                email: this.studentEmail,
-                agency: this.studentAgency,
+                ...(prevRec || {}),
+                id: armedCanonicalId,
+                name: (this.studentCertData.name && this.studentCertData.name !== 'Student Officer') ? this.studentCertData.name : ((prevRec && prevRec.name) || 'Student Officer'),
+                email: cleanEmail || this.studentEmail,
+                phone: (rangeSessObj && rangeSessObj.studentPhone) || (prevRec && prevRec.phone) || '',
+                agency: this.studentAgency || (prevRec && prevRec.agency) || 'Platforms Security Services',
                 course_type: 'armed',
                 course_title: '28-Hour Online Armed Security Course',
                 amount_paid_display: '$200',
-                armed_is_paid: this.temporaryPaywallDisabled ? true : Boolean(this.isPaid),
-                armed_payment_verified: this.temporaryPaywallDisabled ? true : Boolean(this.isPaid),
+                is_paid: isPaidNow,
+                payment_verified: isPaidNow,
+                armed_is_paid: isPaidNow,
+                armed_payment_verified: isPaidNow,
                 armed_confirmation_id: savedArmedConfId,
-                confirmation_id: savedArmedConfId || (existingIdx >= 0 ? registry[existingIdx].confirmation_id : null) || null,
-                armed_range_session: this.getSavedRangeDateRecord(cleanEmail) || (existingIdx >= 0 ? registry[existingIdx].armed_range_session : null) || null,
-                armed_completed_modules: completedCount,
+                confirmation_id: savedArmedConfId,
+                armed_range_session: rangeSessObj,
+                range_qualification_date: (rangeSessObj && (rangeSessObj.dateFormatted || rangeSessObj.date)) || (prevRec && prevRec.range_qualification_date) || '',
+                armed_completed_modules: Math.max(Number(completedCount || 0), Number((prevRec && prevRec.armed_completed_modules) || 0)),
+                completed_modules: Math.max(Number(completedCount || 0), Number((prevRec && prevRec.completed_modules) || 0)),
                 armed_total_modules: LESSONS_DATA.length,
-                armed_exam_attempts: this.examAttempts || (this.examCompleted ? 1 : 0),
-                armed_best_score: this.examPercentage || null,
-                armed_latest_score: this.examPercentage || null,
-                armed_has_passed: this.examPassed || false,
-                armed_cert_id: this.issuedCertId || null,
-                armed_is_cert_locked: Boolean(this.isCertLocked),
+                total_modules: LESSONS_DATA.length,
+                armed_exam_attempts: Math.max(Number(this.examAttempts || (this.examCompleted ? 1 : 0)), Number((prevRec && prevRec.armed_exam_attempts) || 0)),
+                armed_best_score: bestArmedScore,
+                armed_latest_score: this.examPercentage !== null && this.examPercentage !== undefined ? this.examPercentage : ((prevRec && prevRec.armed_latest_score) ?? null),
+                armed_has_passed: Boolean(this.examPassed || (prevRec && prevRec.armed_has_passed)),
+                armed_cert_id: this.issuedCertId || (prevRec && prevRec.armed_cert_id) || null,
+                armed_is_cert_locked: Boolean(this.isCertLocked || (prevRec && prevRec.armed_is_cert_locked)),
                 armed_course_completed: Boolean(
                     (cleanEmail && localStorage.getItem('platforms_armed_course_completed_' + cleanEmail) === 'true') ||
-                    (this.isCertLocked && this.getSavedRangeDateRecord(cleanEmail))
+                    (this.isCertLocked && rangeSessObj) ||
+                    (prevRec && prevRec.armed_course_completed)
                 ),
-                armed_cert_data: savedCertIntake || (existingIdx >= 0 ? registry[existingIdx].armed_cert_data : null) || {
+                armed_cert_data: savedCertIntake || (prevRec ? prevRec.armed_cert_data : null) || {
                     ...this.studentCertData,
                     email: this.studentEmail || this.studentCertData.email || '',
                     written_exam_score: this.examPercentage || null,
                     trainee_submitted: Boolean(this.isCertLocked)
                 },
-                mfa_verified: localStorage.getItem('platforms_mfa_verified_' + this.studentEmail) === 'true',
-                mfa_verified_at: localStorage.getItem('platforms_mfa_verified_at_' + this.studentEmail) || null,
-                created_at: (existingIdx >= 0 && registry[existingIdx].created_at) || nowStr,
+                mfa_verified: Boolean(localStorage.getItem('platforms_mfa_verified_' + this.studentEmail) === 'true' || (prevRec && prevRec.mfa_verified)),
+                mfa_verified_at: localStorage.getItem('platforms_mfa_verified_at_' + this.studentEmail) || (prevRec && prevRec.mfa_verified_at) || null,
+                created_at: (prevRec && prevRec.created_at) || nowStr,
                 last_active: nowStr,
-                armed_attempts: this.examHistory && this.examHistory.length > 0 ? this.examHistory : []
+                armed_attempts: curArmedAttempts.length >= prevArmedAttempts.length ? curArmedAttempts : prevArmedAttempts
             };
 
             if (existingIdx >= 0) {
-                registry[existingIdx] = { ...registry[existingIdx], ...armedPatch };
+                registry[existingIdx] = armedPatch;
             } else {
                 registry.push(armedPatch);
             }
 
             localStorage.setItem('platforms_student_registry', JSON.stringify(registry));
 
-            // Sync permanently to Google Sheets database (immediate on milestones, debounced on rapid edits)
+            // Sync permanently to Google Sheets ONLY for paid students, deep-merging with cloud row so progress/certs/range dates can NEVER be clobbered
             const gwUrl = (window.PLATFORMS_CONFIG && window.PLATFORMS_CONFIG.gmailWebhook && window.PLATFORMS_CONFIG.gmailWebhook.url)
                 || localStorage.getItem('platforms_gmail_webhook_url') || '';
             const gwSecret = (window.PLATFORMS_CONFIG && window.PLATFORMS_CONFIG.gmailWebhook && window.PLATFORMS_CONFIG.gmailWebhook.secret)
                 || localStorage.getItem('platforms_gmail_webhook_secret') || '';
-            if (gwUrl) {
-                const mergedRec = { ...(existingIdx >= 0 ? registry[existingIdx] : armedPatch) };
-                // CRITICAL ANTI-CLOBBER GUARD: Never overwrite a cloud-verified paid status with false from an un-synced browser!
-                if (!this.isPaid && !this.temporaryPaywallDisabled) {
-                    delete mergedRec.armed_is_paid;
-                    delete mergedRec.armed_payment_verified;
-                    delete mergedRec.is_paid;
-                    delete mergedRec.payment_verified;
-                }
-                const flushToSheets = () => {
+            if (gwUrl && armedPatch.is_paid && cleanEmail) {
+                const flushToSheets = async () => {
+                    let payloadRec = { ...armedPatch };
+                    try {
+                        const gsRes = await fetch(`${gwUrl}?action=students&secret=${encodeURIComponent(gwSecret)}&_t=${Date.now()}`, { cache: 'no-store' });
+                        if (gsRes.ok) {
+                            const gsJson = await gsRes.json();
+                            const cloudMatch = (gsJson && Array.isArray(gsJson.students))
+                                ? gsJson.students.find(r => String(r.email || r.id || '').trim().toLowerCase().replace(/^[a-z0-9-]+::/, '') === cleanEmail)
+                                : null;
+                            if (cloudMatch) {
+                                const cloudMods = Number(cloudMatch.armed_completed_modules ?? (cloudMatch.course_type === 'armed' ? cloudMatch.completed_modules : 0) ?? 0);
+                                const localMods = Number(payloadRec.armed_completed_modules ?? payloadRec.completed_modules ?? 0);
+                                const maxMods = Math.max(localMods, cloudMods);
+                                const cloudBest = Number(cloudMatch.armed_best_score ?? (cloudMatch.course_type === 'armed' ? cloudMatch.best_score : 0) ?? 0);
+                                const localBest = Number(payloadRec.armed_best_score ?? 0);
+                                const unarmedCertPreserved = cloudMatch.unarmed_cert_id || (String(cloudMatch.cert_id || '').startsWith('PTA-IL-202') ? cloudMatch.cert_id : null);
+                                payloadRec = {
+                                    ...cloudMatch,
+                                    ...payloadRec,
+                                    id: armedCanonicalId,
+                                    name: (payloadRec.name && payloadRec.name !== 'Student Officer') ? payloadRec.name : (cloudMatch.name || payloadRec.name),
+                                    is_paid: true,
+                                    payment_verified: true,
+                                    armed_is_paid: true,
+                                    armed_payment_verified: true,
+                                    ...(cloudMatch.unarmed_is_paid || unarmedCertPreserved ? {
+                                        unarmed_is_paid: true,
+                                        unarmed_cert_id: unarmedCertPreserved,
+                                        unarmed_completed_modules: cloudMatch.unarmed_completed_modules || (unarmedCertPreserved ? 10 : cloudMatch.completed_modules || 0),
+                                        unarmed_best_score: cloudMatch.unarmed_best_score || cloudMatch.best_score || null,
+                                        unarmed_attempts: cloudMatch.unarmed_attempts || cloudMatch.attempts || []
+                                    } : {}),
+                                    phone: payloadRec.phone || cloudMatch.phone || '',
+                                    armed_range_session: payloadRec.armed_range_session || cloudMatch.armed_range_session || null,
+                                    range_qualification_date: payloadRec.range_qualification_date || cloudMatch.range_qualification_date || '',
+                                    armed_completed_modules: maxMods,
+                                    completed_modules: cloudMatch.unarmed_is_paid ? (cloudMatch.unarmed_completed_modules || cloudMatch.completed_modules || 10) : maxMods,
+                                    armed_exam_attempts: Math.max(Number(payloadRec.armed_exam_attempts || 0), Number(cloudMatch.armed_exam_attempts || 0)),
+                                    armed_best_score: (localBest || cloudBest) ? Math.max(localBest, cloudBest) : null,
+                                    armed_has_passed: Boolean(payloadRec.armed_has_passed || cloudMatch.armed_has_passed),
+                                    armed_cert_id: payloadRec.armed_cert_id || cloudMatch.armed_cert_id || null,
+                                    cert_id: unarmedCertPreserved || payloadRec.armed_cert_id || cloudMatch.cert_id || null,
+                                    armed_is_cert_locked: Boolean(payloadRec.armed_is_cert_locked || cloudMatch.armed_is_cert_locked),
+                                    armed_cert_data: (payloadRec.armed_cert_data && payloadRec.armed_cert_data.trainee_submitted)
+                                        ? payloadRec.armed_cert_data
+                                        : (cloudMatch.armed_cert_data || payloadRec.armed_cert_data || null),
+                                    armed_attempts: (Array.isArray(payloadRec.armed_attempts) && payloadRec.armed_attempts.length >= ((cloudMatch.armed_attempts && cloudMatch.armed_attempts.length) || 0))
+                                        ? payloadRec.armed_attempts
+                                        : (cloudMatch.armed_attempts || [])
+                                };
+                            }
+                        }
+                    } catch (e) {}
                     fetch(gwUrl, {
                         method: 'POST',
                         mode: 'no-cors',
                         keepalive: true,
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({ action: 'upsert_student', secret: gwSecret, student: mergedRec })
+                        body: JSON.stringify({ action: 'upsert_student', secret: gwSecret, student: payloadRec })
                     }).catch(() => {});
                 };
                 clearTimeout(this._gsheetSyncTimer);
@@ -1727,14 +1791,20 @@ class SecurityCourseApp {
             localStorage.setItem('platforms_armed_payment_receipt_' + cleanEmail, JSON.stringify(receipt));
             try {
                 let reg = JSON.parse(localStorage.getItem('platforms_student_registry') || '[]');
-                const idx = reg.findIndex(s => (s.email || '').toLowerCase() === cleanEmail || (s.id || '').toLowerCase() === cleanEmail);
+                const idx = reg.findIndex(s =>
+                    (((s.email || '').toLowerCase() === cleanEmail) || String(s.id || '').toLowerCase().replace(/^armed::/, '') === cleanEmail) &&
+                    s.course_type === 'armed'
+                );
                 if (idx >= 0) {
+                    reg[idx].is_paid = true;
+                    reg[idx].payment_verified = true;
                     reg[idx].armed_is_paid = true;
                     reg[idx].armed_payment_verified = true;
                     reg[idx].armed_confirmation_id = confirmationId;
                     reg[idx].confirmation_id = confirmationId;
                     reg[idx].armed_payment_token = token;
                     reg[idx].armed_payment_source = sessionIdOrSource;
+                    reg[idx].payment_status = 'Paid $200.00 - Online Armed Security (28-Hr Tan Card)';
                     localStorage.setItem('platforms_student_registry', JSON.stringify(reg));
                 }
             } catch (e) {}
@@ -1745,39 +1815,10 @@ class SecurityCourseApp {
         const studentPhoneVal = (savedRange && savedRange.studentPhone) || '';
         const rangeDateStr = (savedRange && (savedRange.dateFormatted || savedRange.date)) || '';
 
-        // Persist paid status directly to Google Sheets immediately so any device unlocks automatically
-        try {
-            const gwUrl = (window.PLATFORMS_CONFIG && window.PLATFORMS_CONFIG.gmailWebhook && window.PLATFORMS_CONFIG.gmailWebhook.url)
-                || localStorage.getItem('platforms_gmail_webhook_url') || '';
-            const gwSecret = (window.PLATFORMS_CONFIG && window.PLATFORMS_CONFIG.gmailWebhook && window.PLATFORMS_CONFIG.gmailWebhook.secret)
-                || localStorage.getItem('platforms_gmail_webhook_secret') || '';
-            if (gwUrl && cleanEmail && !this.isInstructorOrTestIdentity(cleanEmail, studentNameVal)) {
-                fetch(gwUrl, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    keepalive: true,
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({
-                        action: 'upsert_student',
-                        secret: gwSecret,
-                        student: {
-                            id: cleanEmail,
-                            name: studentNameVal || 'Student Officer',
-                            email: cleanEmail,
-                            course_type: 'armed',
-                            armed_is_paid: true,
-                            armed_payment_verified: true,
-                            is_paid: true,
-                            payment_verified: true,
-                            amount_paid_display: '$200',
-                            payment_status: 'Paid $200.00 - Online Armed Security (28-Hr Tan Card)',
-                            armed_confirmation_id: confirmationId,
-                            confirmation_id: confirmationId
-                        }
-                    })
-                }).catch(() => {});
-            }
-        } catch (e) {}
+        // Persist full non-clobbering Armed record to Google Sheets via syncToLocalRegistry(true)
+        if (cleanEmail && !this.isInstructorOrTestIdentity(cleanEmail, studentNameVal)) {
+            this.syncToLocalRegistry(true);
+        }
 
         this.apiCall('/api/payment/checkout', 'POST', {
             student_id: armedId,
@@ -4655,40 +4696,11 @@ class SecurityCourseApp {
             }
         } catch (e) {}
 
-        // Sync confirmed range date & phone directly to Google Sheets Students & Reservations
-        try {
-            const gwUrl = (window.PLATFORMS_CONFIG && window.PLATFORMS_CONFIG.gmailWebhook && window.PLATFORMS_CONFIG.gmailWebhook.url)
-                || localStorage.getItem('platforms_gmail_webhook_url') || '';
-            const gwSecret = (window.PLATFORMS_CONFIG && window.PLATFORMS_CONFIG.gmailWebhook && window.PLATFORMS_CONFIG.gmailWebhook.secret)
-                || localStorage.getItem('platforms_gmail_webhook_secret') || '';
-            if (gwUrl && cleanEmail && !this.isInstructorOrTestIdentity(cleanEmail, rangeRecord.studentName)) {
-                await fetch(gwUrl, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    keepalive: true,
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({
-                        action: 'upsert_student',
-                        secret: gwSecret,
-                        student: {
-                            id: cleanEmail,
-                            name: rangeRecord.studentName || 'Student Officer',
-                            email: cleanEmail,
-                            phone: phoneVal,
-                            studentPhone: phoneVal,
-                            course_type: 'armed',
-                            armed_range_session: rangeRecord,
-                            range_qualification_date: rangeRecord.dateFormatted || rangeRecord.date
-                        }
-                    })
-                });
-            }
-        } catch (e) {}
-
         this.saveState();
         if (cleanEmail && this.isCertLocked && !this.isAdminMode) {
             localStorage.setItem('platforms_armed_course_completed_' + cleanEmail, 'true');
         }
+        // Sync full non-clobbering Armed record (including confirmed range date & phone) to Google Sheets
         this.syncToLocalRegistry(true);
         this.updatePaymentGateActionUI();
         this.updateConfirmedRangeDateDisplays();

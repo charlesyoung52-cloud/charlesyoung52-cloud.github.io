@@ -398,75 +398,117 @@ class SecurityCourseApp {
             const completedCount = this.getCompletedLessonsCount();
             const nowStr = this.getFormattedTodayDate() + ' ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-            const existingIdx = registry.findIndex(s => s.id === studentId || s.email === this.studentEmail);
+            const existingIdx = registry.findIndex(s =>
+                ((s.email || '').toLowerCase() === cleanEmail || (s.id || '').toLowerCase() === String(studentId || '').toLowerCase()) &&
+                (!s.course_type || s.course_type === 'unarmed')
+            );
+            const prevRec = existingIdx >= 0 ? registry[existingIdx] : null;
             const savedUnarmedConfId = (cleanEmail ? localStorage.getItem('platforms_confirmation_id_' + cleanEmail) : '')
-                || (existingIdx >= 0 ? registry[existingIdx].confirmation_id : '')
+                || (prevRec ? prevRec.confirmation_id : '')
                 || null;
 
+            const curAttempts = this.examHistory && this.examHistory.length > 0 ? this.examHistory : (this.examCompleted ? [{
+                attempt_number: 1,
+                score: `${this.examScore}/50`,
+                percentage: this.examPercentage,
+                passed: this.examPassed,
+                date: nowStr
+            }] : []);
+            const prevAttempts = (prevRec && Array.isArray(prevRec.attempts)) ? prevRec.attempts : [];
+            const bestMergedScore = (this.examPercentage || (prevRec && prevRec.best_score))
+                ? Math.max(Number(this.examPercentage || 0), Number((prevRec && prevRec.best_score) || 0))
+                : null;
+
             const studentRecord = {
-                id: studentId,
-                name: this.studentCertData.name || 'Student Officer',
-                email: this.studentEmail,
-                agency: this.studentAgency,
+                ...(prevRec || {}),
+                id: cleanEmail || studentId,
+                name: (this.studentCertData.name && this.studentCertData.name !== 'Student Officer') ? this.studentCertData.name : ((prevRec && prevRec.name) || 'Student Officer'),
+                email: cleanEmail || this.studentEmail,
+                agency: this.studentAgency || (prevRec && prevRec.agency) || 'Platforms Security Services',
                 course_type: 'unarmed',
                 course_title: '20-Hour Online Unarmed Security Course',
-                amount_paid_display: '$50',
-                is_paid: this.temporaryPaywallDisabled ? true : Boolean(this.isPaid),
-                payment_verified: this.temporaryPaywallDisabled ? true : Boolean(this.isPaid),
+                amount_paid_display: (prevRec && prevRec.amount_paid_display) || '$50',
+                is_paid: Boolean(this.temporaryPaywallDisabled || this.isPaid || (prevRec && prevRec.is_paid)),
+                unarmed_is_paid: Boolean(this.temporaryPaywallDisabled || this.isPaid || (prevRec && (prevRec.unarmed_is_paid || prevRec.is_paid))),
+                payment_verified: Boolean(this.temporaryPaywallDisabled || this.isPaid || (prevRec && prevRec.payment_verified)),
                 confirmation_id: savedUnarmedConfId,
-                completed_modules: completedCount,
+                completed_modules: Math.max(Number(completedCount || 0), Number((prevRec && prevRec.completed_modules) || 0)),
                 total_modules: 10,
-                exam_attempts: this.examAttempts || (this.examCompleted ? 1 : 0),
-                best_score: this.examPercentage || null,
-                latest_score: this.examPercentage || null,
-                latest_passed: this.examPassed || false,
-                has_passed: this.examPassed || false,
-                cert_id: this.issuedCertId || null,
-                is_cert_locked: Boolean(this.isCertLocked),
-                course_completed: Boolean(this.isCertLocked),
-                unarmed_cert_data: {
+                exam_attempts: Math.max(Number(this.examAttempts || (this.examCompleted ? 1 : 0)), Number((prevRec && prevRec.exam_attempts) || 0)),
+                best_score: bestMergedScore,
+                latest_score: this.examPercentage !== null && this.examPercentage !== undefined ? this.examPercentage : ((prevRec && prevRec.latest_score) ?? null),
+                latest_passed: Boolean(this.examPassed || (prevRec && prevRec.latest_passed)),
+                has_passed: Boolean(this.examPassed || (prevRec && prevRec.has_passed)),
+                cert_id: this.issuedCertId || (prevRec && prevRec.cert_id) || null,
+                is_cert_locked: Boolean(this.isCertLocked || (prevRec && prevRec.is_cert_locked)),
+                course_completed: Boolean(this.isCertLocked || (prevRec && prevRec.course_completed)),
+                unarmed_cert_data: (this.studentCertData && this.studentCertData.name) ? {
+                    ...((prevRec && prevRec.unarmed_cert_data) || {}),
                     ...this.studentCertData,
-                    email: this.studentEmail || ''
-                },
-                mfa_verified: localStorage.getItem('platforms_mfa_verified_' + this.studentEmail) === 'true',
-                mfa_verified_at: localStorage.getItem('platforms_mfa_verified_at_' + this.studentEmail) || null,
-                created_at: (existingIdx >= 0 && registry[existingIdx].created_at) || nowStr,
+                    email: cleanEmail || this.studentEmail || ''
+                } : ((prevRec && prevRec.unarmed_cert_data) || null),
+                mfa_verified: Boolean(localStorage.getItem('platforms_mfa_verified_' + this.studentEmail) === 'true' || (prevRec && prevRec.mfa_verified)),
+                mfa_verified_at: localStorage.getItem('platforms_mfa_verified_at_' + this.studentEmail) || (prevRec && prevRec.mfa_verified_at) || null,
+                created_at: (prevRec && prevRec.created_at) || nowStr,
                 last_active: nowStr,
-                attempts: this.examHistory && this.examHistory.length > 0 ? this.examHistory : (this.examCompleted ? [{
-                    attempt_number: 1,
-                    score: `${this.examScore}/50`,
-                    percentage: this.examPercentage,
-                    passed: this.examPassed,
-                    date: nowStr
-                }] : [])
+                attempts: curAttempts.length >= prevAttempts.length ? curAttempts : prevAttempts
             };
 
             if (existingIdx >= 0) {
-                registry[existingIdx] = { ...registry[existingIdx], ...studentRecord };
+                registry[existingIdx] = studentRecord;
             } else {
                 registry.push(studentRecord);
             }
 
             localStorage.setItem('platforms_student_registry', JSON.stringify(registry));
 
-            // Sync permanently to Google Sheets database (immediate on milestones, debounced on rapid edits)
+            // Sync permanently to Google Sheets ONLY for paid students, merging with existing cloud row so progress/certs can NEVER be clobbered
             const gwUrl = (window.PLATFORMS_CONFIG && window.PLATFORMS_CONFIG.gmailWebhook && window.PLATFORMS_CONFIG.gmailWebhook.url)
                 || localStorage.getItem('platforms_gmail_webhook_url') || '';
             const gwSecret = (window.PLATFORMS_CONFIG && window.PLATFORMS_CONFIG.gmailWebhook && window.PLATFORMS_CONFIG.gmailWebhook.secret)
                 || localStorage.getItem('platforms_gmail_webhook_secret') || '';
-            if (gwUrl) {
-                const mergedRec = { ...(existingIdx >= 0 ? registry[existingIdx] : studentRecord) };
-                if (!this.isPaid && !this.temporaryPaywallDisabled) {
-                    delete mergedRec.is_paid;
-                    delete mergedRec.payment_verified;
-                }
-                const flushToSheets = () => {
+            if (gwUrl && studentRecord.is_paid && cleanEmail) {
+                const flushToSheets = async () => {
+                    let payloadRec = { ...studentRecord };
+                    try {
+                        const gsRes = await fetch(`${gwUrl}?action=students&secret=${encodeURIComponent(gwSecret)}&_t=${Date.now()}`, { cache: 'no-store' });
+                        if (gsRes.ok) {
+                            const gsJson = await gsRes.json();
+                            const cloudMatch = (gsJson && Array.isArray(gsJson.students))
+                                ? gsJson.students.find(r => String(r.email || r.id || '').trim().toLowerCase().replace(/^[a-z0-9-]+::/, '') === cleanEmail)
+                                : null;
+                            if (cloudMatch) {
+                                const hasArmed = Boolean(cloudMatch.armed_is_paid || cloudMatch.armed_range_session || cloudMatch.armed_cert_data || cloudMatch.course_type === 'armed');
+                                payloadRec = {
+                                    ...cloudMatch,
+                                    ...payloadRec,
+                                    id: cloudMatch.id || cleanEmail,
+                                    course_type: hasArmed ? 'armed' : 'unarmed',
+                                    course_title: hasArmed ? (cloudMatch.course_title || '28-Hour Online Armed Security Course') : payloadRec.course_title,
+                                    amount_paid_display: hasArmed ? (cloudMatch.amount_paid_display || '$200') : payloadRec.amount_paid_display,
+                                    name: (payloadRec.name && payloadRec.name !== 'Student Officer') ? payloadRec.name : (cloudMatch.name || payloadRec.name),
+                                    is_paid: true,
+                                    unarmed_is_paid: true,
+                                    payment_verified: true,
+                                    completed_modules: Math.max(Number(payloadRec.completed_modules || 0), Number(cloudMatch.completed_modules || 0)),
+                                    exam_attempts: Math.max(Number(payloadRec.exam_attempts || 0), Number(cloudMatch.exam_attempts || 0)),
+                                    best_score: (payloadRec.best_score || cloudMatch.best_score) ? Math.max(Number(payloadRec.best_score || 0), Number(cloudMatch.best_score || 0)) : null,
+                                    has_passed: Boolean(payloadRec.has_passed || cloudMatch.has_passed),
+                                    latest_passed: Boolean(payloadRec.latest_passed || cloudMatch.latest_passed),
+                                    cert_id: payloadRec.cert_id || (String(cloudMatch.cert_id || '').startsWith('PTA-IL-202') ? cloudMatch.cert_id : null),
+                                    unarmed_cert_id: payloadRec.cert_id || cloudMatch.unarmed_cert_id || (String(cloudMatch.cert_id || '').startsWith('PTA-IL-202') ? cloudMatch.cert_id : null),
+                                    is_cert_locked: Boolean(payloadRec.is_cert_locked || cloudMatch.is_cert_locked),
+                                    attempts: (Array.isArray(payloadRec.attempts) && payloadRec.attempts.length >= ((cloudMatch.attempts && cloudMatch.attempts.length) || 0)) ? payloadRec.attempts : (cloudMatch.attempts || [])
+                                };
+                            }
+                        }
+                    } catch (e) {}
                     fetch(gwUrl, {
                         method: 'POST',
                         mode: 'no-cors',
                         keepalive: true,
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({ action: 'upsert_student', secret: gwSecret, student: mergedRec })
+                        body: JSON.stringify({ action: 'upsert_student', secret: gwSecret, student: payloadRec })
                     }).catch(() => {});
                 };
                 clearTimeout(this._gsheetSyncTimer);
@@ -1661,50 +1703,27 @@ class SecurityCourseApp {
             localStorage.setItem('platforms_payment_receipt_' + cleanEmail, JSON.stringify(receipt));
             try {
                 let reg = JSON.parse(localStorage.getItem('platforms_student_registry') || '[]');
-                const idx = reg.findIndex(s => (s.email || '').toLowerCase() === cleanEmail || (s.id || '').toLowerCase() === cleanEmail);
+                const idx = reg.findIndex(s =>
+                    ((s.email || '').toLowerCase() === cleanEmail || (s.id || '').toLowerCase() === cleanEmail) &&
+                    (!s.course_type || s.course_type === 'unarmed')
+                );
                 if (idx >= 0) {
                     reg[idx].is_paid = true;
+                    reg[idx].unarmed_is_paid = true;
                     reg[idx].payment_verified = true;
                     reg[idx].confirmation_id = confirmationId;
                     reg[idx].payment_token = token;
                     reg[idx].payment_source = sessionIdOrSource;
+                    reg[idx].payment_status = 'Paid $50.00 - Online Unarmed Security (20-Hr PERC)';
                     localStorage.setItem('platforms_student_registry', JSON.stringify(reg));
                 }
             } catch (e) {}
         }
         const payerName = (this.studentCertData && this.studentCertData.name) || this.pendingAuthName || '';
-        // Immediately sync Unarmed paid status to Google Sheets so Admin Portal and cross-device logins see it instantaneously
-        try {
-            const gwUrl = (window.PLATFORMS_CONFIG && window.PLATFORMS_CONFIG.gmailWebhook && window.PLATFORMS_CONFIG.gmailWebhook.url)
-                || localStorage.getItem('platforms_gmail_webhook_url') || '';
-            const gwSecret = (window.PLATFORMS_CONFIG && window.PLATFORMS_CONFIG.gmailWebhook && window.PLATFORMS_CONFIG.gmailWebhook.secret)
-                || localStorage.getItem('platforms_gmail_webhook_secret') || '';
-            if (gwUrl && cleanEmail && !this.isInstructorOrTestIdentity(cleanEmail, payerName)) {
-                fetch(gwUrl, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    keepalive: true,
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({
-                        action: 'upsert_student',
-                        secret: gwSecret,
-                        student: {
-                            id: cleanEmail,
-                            name: payerName || 'Student Officer',
-                            email: cleanEmail,
-                            course_type: 'unarmed',
-                            course_title: '20-Hour Online Unarmed Security Course',
-                            unarmed_is_paid: true,
-                            is_paid: true,
-                            payment_verified: true,
-                            amount_paid_display: '$50',
-                            payment_status: 'Paid $50.00 - Online Unarmed Security (20-Hr PERC)',
-                            confirmation_id: confirmationId
-                        }
-                    })
-                }).catch(() => {});
-            }
-        } catch (e) {}
+        // Sync full non-clobbering Unarmed record to Google Sheets via syncToLocalRegistry(true)
+        if (cleanEmail && !this.isInstructorOrTestIdentity(cleanEmail, payerName)) {
+            this.syncToLocalRegistry(true);
+        }
         this.apiCall('/api/payment/checkout', 'POST', {
             student_id: cleanEmail || payerName || 'student',
             email: cleanEmail,

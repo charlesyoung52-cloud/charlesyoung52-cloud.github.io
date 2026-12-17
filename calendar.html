@@ -947,27 +947,47 @@
                 const cTitle = String(opts.courseTitle || 'Scheduled Course').trim();
                 const priceStr = String(opts.price || '$200').trim();
                 const isArmedCourse = cId === 'armed-28' || cId === 'armed';
+                const targetCourseType = isArmedCourse ? 'armed' : cId;
+                const canonicalId = isArmedCourse ? ('armed::' + cleanStEmail) : (targetCourseType === 'unarmed' ? cleanStEmail : (targetCourseType + '::' + cleanStEmail));
+                let existingCloudRow = null;
+                try {
+                    const gsRes = await fetch(`${gmailUrl}?action=students&secret=${encodeURIComponent(gmailSecret)}&_t=${Date.now()}`, { cache: 'no-store' });
+                    if (gsRes.ok) {
+                        const gsJson = await gsRes.json();
+                        if (gsJson && Array.isArray(gsJson.students)) {
+                            existingCloudRow = gsJson.students.find(r =>
+                                String(r.email || r.id || '').trim().toLowerCase().replace(/^[a-z0-9-]+::/, '') === cleanStEmail &&
+                                String(r.course_type || '').toLowerCase() === targetCourseType
+                            ) || null;
+                        }
+                    }
+                } catch (e) {}
+                const mergedPaid = Boolean(isPaid || (existingCloudRow && (existingCloudRow.is_paid || existingCloudRow.armed_is_paid)));
                 const studentRec = {
-                    id: cleanStEmail,
-                    name: stName,
+                    ...(existingCloudRow || {}),
+                    id: (existingCloudRow && existingCloudRow.id) || canonicalId,
+                    name: (stName && stName !== 'Student Officer') ? stName : ((existingCloudRow && existingCloudRow.name) || 'Student Officer'),
                     email: cleanStEmail,
-                    phone: stPhone,
-                    studentPhone: stPhone,
+                    phone: (stPhone && stPhone !== 'Not provided') ? stPhone : ((existingCloudRow && existingCloudRow.phone) || ''),
+                    studentPhone: (stPhone && stPhone !== 'Not provided') ? stPhone : ((existingCloudRow && existingCloudRow.studentPhone) || ''),
                     agency: cTitle,
-                    course_type: isArmedCourse ? 'armed' : cId,
+                    course_type: targetCourseType,
                     course_title: cTitle,
                     amount_paid_display: priceStr.replace(/\s*\(.*\)/, ''),
-                    is_paid: isPaid,
-                    payment_verified: isPaid,
-                    ...(isArmedCourse && isPaid ? { armed_is_paid: true, armed_payment_verified: true } : {}),
-                    payment_status: isPaid ? `Paid ${priceStr} - ${cTitle}` : `Reserved - ${cTitle}`,
-                    confirmation_id: opts.reservationId || '',
-                    range_qualification_date: opts.date || 'Scheduled Session',
+                    is_paid: mergedPaid,
+                    payment_verified: mergedPaid,
+                    ...(isArmedCourse && mergedPaid ? { armed_is_paid: true, armed_payment_verified: true } : {}),
+                    payment_status: mergedPaid ? `Paid ${priceStr} - ${cTitle}` : `Reserved - ${cTitle}`,
+                    confirmation_id: opts.reservationId || (existingCloudRow && existingCloudRow.confirmation_id) || '',
+                    range_qualification_date: opts.date || (existingCloudRow && existingCloudRow.range_qualification_date) || 'Scheduled Session',
                     mfa_verified: true,
-                    confirmation_email_sent: isPaid,
-                    created_at: nowStr,
+                    confirmation_email_sent: mergedPaid,
+                    created_at: (existingCloudRow && existingCloudRow.created_at) || nowStr,
                     last_active: nowStr
                 };
+                if (!mergedPaid && !existingCloudRow) {
+                    return;
+                }
                 await fetch(gmailUrl, {
                     method: 'POST',
                     mode: 'no-cors',

@@ -26,9 +26,9 @@
             --green-glow: rgba(212, 175, 55, 0.20);
             --brand-blue: #b89225;
             --brand-blue-bright: #d4af37;
-            --text-main: #ffffff;
-            --text-muted: #ffffff;
-            --text-sub: #ffffff;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --text-sub: #94a3b8;
             --danger: #ef4444;
             --warning: #f59e0b;
             --info: #d4af37;
@@ -340,30 +340,43 @@
             border-bottom: 1px solid var(--border);
         }
         th {
-            padding: 9px 10px;
+            padding: 12px 14px;
             font-size: 0.74rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.7px;
             color: #94a3b8;
             white-space: nowrap;
         }
         td {
-            padding: 9px 10px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 14px 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
             vertical-align: middle;
         }
         tr:hover td {
-            background: rgba(255, 255, 255, 0.02);
+            background: rgba(255, 255, 255, 0.03);
         }
         tr.armed-pending-instructor-row {
-            background: rgba(248, 113, 113, 0.07);
+            background: rgba(248, 113, 113, 0.08);
             outline: 1.5px solid rgba(248, 113, 113, 0.65);
             outline-offset: -1.5px;
             box-shadow: inset 4px 0 0 #f87171;
         }
         tr.armed-pending-instructor-row:hover td {
-            background: rgba(248, 113, 113, 0.12);
+            background: rgba(248, 113, 113, 0.13);
+        }
+        .progress-bar-wrapper {
+            width: 130px;
+            height: 7px;
+            background: rgba(255, 255, 255, 0.10);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #d4af37, #4ade80);
+            border-radius: 999px;
         }
 
         /* Table Badges & Elements */
@@ -601,27 +614,27 @@
         <!-- Main Body -->
         <main class="admin-container">
             
-            <!-- Compact Statistics Strip -->
+            <!-- Compact Statistics Strip (Paid Enrollments Only) -->
             <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-label"><i class="fas fa-users"></i> Students</div>
+                <div class="stat-card" style="cursor:pointer;" onclick="setFilter('active')" title="Paid students currently active / not yet completed">
+                    <div class="stat-label"><i class="fas fa-bolt text-blue"></i> Active / Incomplete</div>
+                    <div class="stat-val" id="stat-active-students" style="color:var(--green-bright);">0</div>
+                </div>
+                <div class="stat-card" style="cursor:pointer;" onclick="setFilter('in_person')" title="Paid students scheduled for an upcoming in-person class or range qualification">
+                    <div class="stat-label"><i class="fas fa-calendar-day" style="color:#fca5a5;"></i> In-Person / Range</div>
+                    <div class="stat-val" id="stat-inperson-students" style="color:#fca5a5;">0</div>
+                </div>
+                <div class="stat-card" style="cursor:pointer;" onclick="setFilter('all')" title="Total verified paid course enrollments">
+                    <div class="stat-label"><i class="fas fa-users"></i> Total Paid</div>
                     <div class="stat-val" id="stat-total-students">0</div>
                 </div>
-                <div class="stat-card">
-                    <div class="stat-label"><i class="fas fa-graduation-cap"></i> Mastered</div>
-                    <div class="stat-val" id="stat-completed-modules">0</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-label"><i class="fas fa-file-signature"></i> Exam Tries</div>
-                    <div class="stat-val" id="stat-total-exams">0</div>
-                </div>
-                <div class="stat-card">
+                <div class="stat-card" title="Exam pass rate across paid online students">
                     <div class="stat-label"><i class="fas fa-bullseye"></i> Pass Rate</div>
                     <div class="stat-val" id="stat-pass-rate">0%</div>
                 </div>
-                <div class="stat-card">
-                    <div class="stat-label"><i class="fas fa-award"></i> Certified</div>
-                    <div class="stat-val" id="stat-certs-issued">0</div>
+                <div class="stat-card" style="cursor:pointer;" onclick="setFilter('completed')" title="Paid students who completed their course or earned a certificate">
+                    <div class="stat-label"><i class="fas fa-award" style="color:#4ade80;"></i> Completed</div>
+                    <div class="stat-val" id="stat-certs-issued" style="color:#4ade80;">0</div>
                 </div>
             </div>
 
@@ -654,42 +667,36 @@
             <div class="controls-card">
                 <div class="search-box">
                     <i class="fas fa-search"></i>
-                    <input type="text" id="search-input" placeholder="Search by name, email, agency, or certificate ID..." oninput="filterStudents()">
+                    <input type="text" id="search-input" placeholder="Search paid students by name, email, phone, or cert ID..." oninput="filterStudents()">
                 </div>
                 <div class="filter-tabs">
-                    <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">All (<span id="count-all">0</span>)</button>
+                    <button class="filter-btn active" data-filter="active" onclick="setFilter('active')"><i class="fas fa-bolt"></i> Active / Incomplete (<span id="count-active">0</span>)</button>
                     <button class="filter-btn" data-filter="in_person" onclick="setFilter('in_person')" style="border-color:rgba(248,113,113,0.45); color:#fca5a5;"><i class="fas fa-calendar-day"></i> In-Person / Range (<span id="count-inperson">0</span>)</button>
-                    <button class="filter-btn" data-filter="in_progress" onclick="setFilter('in_progress')">In Progress (<span id="count-progress">0</span>)</button>
-                    <button class="filter-btn" data-filter="passed" onclick="setFilter('passed')">Passed Exam (<span id="count-passed">0</span>)</button>
+                    <button class="filter-btn" data-filter="completed" onclick="setFilter('completed')" style="border-color:rgba(74,222,128,0.35); color:#86efac;"><i class="fas fa-check-circle"></i> Completed (<span id="count-completed">0</span>)</button>
                     <button class="filter-btn" data-filter="retake" onclick="setFilter('retake')">Needs Retake (<span id="count-retake">0</span>)</button>
-                    <button class="filter-btn" data-filter="certified" onclick="setFilter('certified')">Certified (<span id="count-certified">0</span>)</button>
-                    <button class="filter-btn" data-filter="paid" onclick="setFilter('paid')">Tuition Paid (<span id="count-paid">0</span>)</button>
+                    <button class="filter-btn" data-filter="all" onclick="setFilter('all')">All Paid (<span id="count-all">0</span>)</button>
                 </div>
             </div>
 
-            <!-- Students Table -->
+            <!-- Students Table (Clean 6-Column Layout — Paid Students Only) -->
             <div class="table-card">
                 <div class="table-responsive">
                     <table>
                         <thead>
                             <tr>
-                                <th style="min-width:180px;">Student Officer</th>
-                                <th style="min-width:200px;">Email &amp; Security</th>
-                                <th style="min-width:170px;">Tuition &amp; Auto-Emails</th>
-                                <th style="min-width:140px;">20-HR Modules</th>
-                                <th style="min-width:110px;">Exam Attempts</th>
-                                <th style="min-width:130px;">Latest Score</th>
-                                <th style="min-width:90px;">Best Score</th>
-                                <th style="min-width:160px;">State Certificate</th>
-                                <th style="min-width:130px;">Last Active</th>
-                                <th style="min-width:110px;">Actions</th>
+                                <th style="min-width:220px;">Student &amp; Contact</th>
+                                <th style="min-width:210px;">Course &amp; Schedule</th>
+                                <th style="min-width:130px;">Payment</th>
+                                <th style="min-width:180px;">Progress &amp; Exam</th>
+                                <th style="min-width:180px;">Completion / Cert</th>
+                                <th style="min-width:155px;">Actions</th>
                             </tr>
                         </thead>
                         <tbody id="students-table-body">
                             <tr>
-                                <td colspan="9" style="text-align: center; padding: 40px; color: var(--text-muted);">
-                                    <i class="fas fa-spinner fa-spin" style="font-size: 1.5rem; margin-bottom: 8px; display:block;"></i>
-                                    Loading student roster and examination records...
+                                <td colspan="6" style="text-align: center; padding: 36px; color: var(--text-sub);">
+                                    <i class="fas fa-spinner fa-spin" style="font-size: 1.4rem; margin-bottom: 8px; display:block;"></i>
+                                    Loading paid student roster...
                                 </td>
                             </tr>
                         </tbody>
@@ -1729,7 +1736,7 @@ function ptaVerifyAdminCredential(inputVal) {
         })();
 
         let allStudents = [];
-        let currentFilter = 'all';
+        let currentFilter = 'active';
         let isInternalAdminNav = false;
 
         // Check authentication on startup (persists across Admin Portal and both Courses until explicit logout)
@@ -1807,14 +1814,17 @@ function ptaVerifyAdminCredential(inputVal) {
             document.getElementById('pin-modal').style.display = 'none';
             document.getElementById('dashboard-content').style.display = 'block';
             fetchData();
-            loadEmailJsConfig();
-            loadSmtpConfig();
-            loadMongoDbConfig();
-            loadAdminCalendarData();
-            loadGoogleReviewUrl();
-            renderEmailStudioPreview();
             startAutoStudentRosterSync();
-            setTimeout(() => runAutoReminderCheck(true), 1200);
+            // Defer secondary settings fetches so the student roster renders immediately
+            setTimeout(() => {
+                loadAdminCalendarData();
+                loadEmailJsConfig();
+                loadSmtpConfig();
+                loadMongoDbConfig();
+                loadGoogleReviewUrl();
+                renderEmailStudioPreview();
+            }, 600);
+            setTimeout(() => runAutoReminderCheck(true), 2500);
             const initialTab = new URLSearchParams(window.location.search).get('tab');
             if (initialTab && ['roster', 'calendar', 'emails', 'mfa'].includes(initialTab)) {
                 switchDashboardTab(initialTab);
@@ -2425,13 +2435,39 @@ function ptaVerifyAdminCredential(inputVal) {
         function isRealStudentRecord(s) {
             if (!s || typeof s !== 'object') return false;
             const rawId = String(s.id || '').trim().toLowerCase();
-            const email = String(s.email || (rawId.startsWith('armed::') ? rawId.slice(7) : rawId)).trim().toLowerCase();
+            const email = String(s.email || rawId.replace(/^[a-z0-9-]+::/, '')).trim().toLowerCase();
             const name = String(s.name || '').trim().toLowerCase();
             if (!email || !email.includes('@')) return false;
             if (FAKE_STUDENT_EMAILS.has(rawId) || FAKE_STUDENT_EMAILS.has(email)) return false;
             if (email.endsWith('.test') || email.endsWith('@example.com') || email.includes('test@') || email.startsWith('cadet.test') || email.startsWith('marcus.test') || email.includes('charlesyoung')) return false;
-            if (!name || FAKE_STUDENT_NAMES.has(name)) return false;
+            if (name && FAKE_STUDENT_NAMES.has(name)) return false;
             return true;
+        }
+
+        function isStudentPaidForAdmin(s) {
+            if (!s || typeof s !== 'object') return false;
+            if (s.is_paid === true || s.payment_verified === true) return true;
+            if (isArmedStudentRow(s) && (s.armed_is_paid === true || s.armed_payment_verified === true)) return true;
+            if (s.unarmed_is_paid === true && !isArmedStudentRow(s)) return true;
+            const ps = String(s.payment_status || '').toLowerCase();
+            if (ps.includes('paid')) return true;
+            if (s.cert_id && !String(s.cert_id).startsWith('PTA-IL486-')) return true;
+            return false;
+        }
+
+        function isStudentCourseCompleted(s) {
+            if (!s) return false;
+            if (isStudentManuallyCompleted(s)) return true;
+            const isArmed = isArmedStudentRow(s);
+            const cInfo = inferCourseInfo(s.course_type, s.course_title || s.agency, s.id);
+            const isOnlineOnly = (s.is_online_course !== undefined ? Boolean(s.is_online_course) : cInfo.isOnline) && !isArmed;
+            if (isArmed) {
+                return Boolean(s.armed_cert_data && s.armed_cert_data.instructor_completed);
+            }
+            if (isOnlineOnly) {
+                return Boolean(s.cert_id || s.course_completed || s.is_cert_locked);
+            }
+            return false;
         }
 
         function purgeFakeLocalRecords() {
@@ -2461,21 +2497,23 @@ function ptaVerifyAdminCredential(inputVal) {
         }
 
         function recomputeMetricsFromRealStudents() {
-            const list = Array.isArray(allStudents) ? allStudents.filter(isRealStudentRecord) : [];
+            const list = Array.isArray(allStudents) ? allStudents.filter(s => isRealStudentRecord(s) && isStudentPaidForAdmin(s)) : [];
             const totalStudents = list.length;
-            const completedModules = list.filter(s => (s.completed_modules || 0) >= getStudentTotalModules(s)).length;
-            const totalExams = list.reduce((acc, s) => acc + (Number(s.exam_attempts) || 0), 0);
-            const passedStudents = list.filter(s => s.has_passed).length;
-            const passRate = totalStudents > 0 && totalExams > 0
-                ? Math.round((passedStudents / Math.max(1, list.filter(s => (s.exam_attempts || 0) > 0).length)) * 100)
+            const activeCount = list.filter(s => !isStudentCourseCompleted(s)).length;
+            const inPersonCount = list.filter(s => isInPersonStudentRow(s)).length;
+            const completedCount = list.filter(s => isStudentCourseCompleted(s)).length;
+            const attemptedOnline = list.filter(s => (Number(s.exam_attempts) || 0) > 0);
+            const passedStudents = attemptedOnline.filter(s => s.has_passed).length;
+            const passRate = attemptedOnline.length > 0
+                ? Math.round((passedStudents / attemptedOnline.length) * 100)
                 : 0;
-            const certsIssued = list.filter(s => !!s.cert_id).length;
 
-            document.getElementById('stat-total-students').textContent = totalStudents;
-            document.getElementById('stat-completed-modules').textContent = completedModules;
-            document.getElementById('stat-total-exams').textContent = totalExams;
-            document.getElementById('stat-pass-rate').textContent = passRate + '%';
-            document.getElementById('stat-certs-issued').textContent = certsIssued;
+            const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            setTxt('stat-active-students', activeCount);
+            setTxt('stat-inperson-students', inPersonCount);
+            setTxt('stat-total-students', totalStudents);
+            setTxt('stat-pass-rate', passRate + '%');
+            setTxt('stat-certs-issued', completedCount);
         }
 
         function applyMetrics(m) {
@@ -2545,10 +2583,14 @@ function ptaVerifyAdminCredential(inputVal) {
                 ? s.armed_attempts
                 : (Array.isArray(s.attempts) ? s.attempts : []);
 
+            const fallbackNameFromEmail = cleanEmail ? cleanEmail.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) : 'Student';
+            const rawNameClean = String(s.name || s.studentName || '').replace(/\s+/g, ' ').trim();
+            const displayName = (rawNameClean && !FAKE_STUDENT_NAMES.has(rawNameClean.toLowerCase())) ? rawNameClean : fallbackNameFromEmail;
+
             return {
                 ...s,
                 id: rawId || cleanEmail,
-                name: String(s.name || s.studentName || 'Student Officer').replace(/\s+/g, ' ').trim(),
+                name: displayName,
                 email: cleanEmail,
                 phone: phoneVal,
                 course_type: isArmed ? 'armed' : cInfo.code,
@@ -2681,6 +2723,65 @@ function ptaVerifyAdminCredential(inputVal) {
             }
         }
 
+        function expandDualCourseRecord(rawObj) {
+            if (!rawObj || typeof rawObj !== 'object') return [];
+            const hasArmed = Boolean(
+                rawObj.armed_is_paid || rawObj.armed_range_session || rawObj.armed_cert_data || rawObj.armed_cert_id ||
+                String(rawObj.course_type || '').toLowerCase() === 'armed'
+            );
+            const unarmedCertId = rawObj.unarmed_cert_id || (String(rawObj.cert_id || '').startsWith('PTA-IL-202') ? rawObj.cert_id : null);
+            const hasUnarmedAlso = hasArmed && Boolean(rawObj.unarmed_is_paid || unarmedCertId || rawObj.unarmed_cert_data);
+            if (!hasUnarmedAlso) return [rawObj];
+
+            const em = String(rawObj.email || rawObj.id || '').trim().toLowerCase().replace(/^[a-z0-9-]+::/, '');
+            const unarmedRec = {
+                ...rawObj,
+                id: em,
+                course_type: 'unarmed',
+                course_title: '20-Hour Online Unarmed Security Course',
+                amount_paid_display: '$50',
+                is_paid: true,
+                unarmed_is_paid: true,
+                armed_is_paid: false,
+                armed_payment_verified: false,
+                armed_range_session: null,
+                armed_cert_data: null,
+                armed_cert_id: null,
+                range_qualification_date: '',
+                in_person_completed: false,
+                completed_modules: Number(rawObj.unarmed_completed_modules || (unarmedCertId ? 10 : rawObj.completed_modules || 0)),
+                total_modules: 10,
+                exam_attempts: Number(rawObj.unarmed_exam_attempts || rawObj.exam_attempts || (unarmedCertId ? 1 : 0)),
+                best_score: rawObj.unarmed_best_score ?? rawObj.best_score ?? null,
+                latest_score: rawObj.unarmed_latest_score ?? rawObj.latest_score ?? null,
+                has_passed: Boolean(rawObj.unarmed_has_passed || rawObj.has_passed || unarmedCertId),
+                latest_passed: Boolean(rawObj.unarmed_has_passed || rawObj.latest_passed || unarmedCertId),
+                cert_id: unarmedCertId,
+                cert_issued_at: rawObj.unarmed_cert_issued_at || rawObj.cert_issued_at || null,
+                attempts: Array.isArray(rawObj.unarmed_attempts) && rawObj.unarmed_attempts.length ? rawObj.unarmed_attempts : (rawObj.attempts || [])
+            };
+            const armedRec = {
+                ...rawObj,
+                id: 'armed::' + em,
+                course_type: 'armed',
+                course_title: '28-Hour Online Armed Security Course',
+                amount_paid_display: '$200',
+                is_paid: Boolean(rawObj.armed_is_paid || rawObj.armed_payment_verified || rawObj.is_paid),
+                cert_id: rawObj.armed_cert_id || (rawObj.armed_cert_data && rawObj.armed_cert_data.cert_id) || null
+            };
+            return [armedRec, unarmedRec];
+        }
+
+        const ADMIN_ROSTER_CACHE_KEY = 'platforms_admin_roster_cache_v2';
+
+        function getAdminAuthHeaders() {
+            try {
+                const tok = sessionStorage.getItem('pta_admin_server_token') || localStorage.getItem('pta_admin_server_token') || '';
+                if (tok) return { 'X-Admin-Token': tok };
+            } catch (e) {}
+            return {};
+        }
+
         async function fetchData(silentBackground = false) {
             if (_fetchDataInFlight && silentBackground) return;
             _fetchDataInFlight = true;
@@ -2692,76 +2793,118 @@ function ptaVerifyAdminCredential(inputVal) {
             const byRosterKey = new Map();
 
             const addOrMergeStudent = (rawObj) => {
-                const norm = normalizeStudentRecordForAdmin(rawObj);
-                if (!isRealStudentRecord(norm)) return;
-                const key = studentRosterMergeKey(norm);
-                const prev = byRosterKey.get(key);
-                if (!prev) {
-                    byRosterKey.set(key, norm);
-                } else {
-                    byRosterKey.set(key, normalizeStudentRecordForAdmin({
-                        ...prev,
-                        ...norm,
-                        is_paid: Boolean(prev.is_paid || norm.is_paid),
-                        phone: norm.phone || prev.phone || '',
-                        completed_modules: Math.max(Number(prev.completed_modules || 0), Number(norm.completed_modules || 0)),
-                        exam_attempts: Math.max(Number(prev.exam_attempts || 0), Number(norm.exam_attempts || 0)),
-                        has_passed: Boolean(prev.has_passed || norm.has_passed),
-                        cert_id: norm.cert_id || prev.cert_id || null,
-                        armed_cert_data: norm.armed_cert_data || prev.armed_cert_data || null,
-                        armed_range_session: norm.armed_range_session || prev.armed_range_session || null,
-                        range_qualification_date: norm.range_qualification_date || prev.range_qualification_date || ''
-                    }));
+                expandDualCourseRecord(rawObj).forEach(expanded => {
+                    const norm = normalizeStudentRecordForAdmin(expanded);
+                    if (!isRealStudentRecord(norm)) return;
+                    const key = studentRosterMergeKey(norm);
+                    const prev = byRosterKey.get(key);
+                    if (!prev) {
+                        byRosterKey.set(key, norm);
+                    } else {
+                        const prevBest = prev.best_score !== null && prev.best_score !== undefined ? Number(prev.best_score) : null;
+                        const normBest = norm.best_score !== null && norm.best_score !== undefined ? Number(norm.best_score) : null;
+                        const mergedBest = (prevBest !== null || normBest !== null) ? Math.max(prevBest || 0, normBest || 0) : null;
+                        const prevAtts = Array.isArray(prev.attempts) ? prev.attempts : [];
+                        const normAtts = Array.isArray(norm.attempts) ? norm.attempts : [];
+                        byRosterKey.set(key, normalizeStudentRecordForAdmin({
+                            ...prev,
+                            ...norm,
+                            is_paid: Boolean(prev.is_paid || norm.is_paid),
+                            in_person_completed: Boolean(prev.in_person_completed || norm.in_person_completed),
+                            in_person_completed_at: norm.in_person_completed_at || prev.in_person_completed_at || '',
+                            phone: norm.phone || prev.phone || '',
+                            completed_modules: Math.max(Number(prev.completed_modules || 0), Number(norm.completed_modules || 0)),
+                            exam_attempts: Math.max(Number(prev.exam_attempts || 0), Number(norm.exam_attempts || 0)),
+                            best_score: mergedBest,
+                            latest_score: norm.latest_score !== null && norm.latest_score !== undefined ? norm.latest_score : prev.latest_score,
+                            has_passed: Boolean(prev.has_passed || norm.has_passed),
+                            latest_passed: Boolean(prev.latest_passed || norm.latest_passed),
+                            cert_id: norm.cert_id || prev.cert_id || null,
+                            cert_issued_at: norm.cert_issued_at || prev.cert_issued_at || null,
+                            armed_cert_data: (norm.armed_cert_data && norm.armed_cert_data.address) ? norm.armed_cert_data : (prev.armed_cert_data && prev.armed_cert_data.address ? { ...prev.armed_cert_data, ...(norm.armed_cert_data || {}) } : (norm.armed_cert_data || prev.armed_cert_data || null)),
+                            armed_range_session: norm.armed_range_session || prev.armed_range_session || null,
+                            range_qualification_date: norm.range_qualification_date || prev.range_qualification_date || '',
+                            attempts: normAtts.length >= prevAtts.length ? normAtts : prevAtts
+                        }));
+                    }
+                });
+            };
+
+            const commitAndRenderSnapshot = (statusLabel, badgeClass = 'badge-success', saveCache = false) => {
+                const mergedLocal = mergeLocalStudentsAndArmedCerts(Array.from(byRosterKey.values()));
+                byRosterKey.clear();
+                mergedLocal.forEach(addOrMergeStudent);
+                // Strictly show PAID students only — hide pending / unpaid signups
+                allStudents = Array.from(byRosterKey.values()).filter(s => isRealStudentRecord(s) && isStudentPaidForAdmin(s));
+                if (saveCache && allStudents.length > 0) {
+                    try { localStorage.setItem(ADMIN_ROSTER_CACHE_KEY, JSON.stringify(allStudents)); } catch (e) {}
+                }
+                recomputeMetricsFromRealStudents();
+                updateFilterCounts();
+                renderTable();
+                if (cloudBadge && statusLabel) {
+                    cloudBadge.className = 'badge ' + badgeClass;
+                    cloudBadge.innerHTML = statusLabel;
                 }
             };
+
+            // PHASE 1 (<50ms): Instant paint from local cache so dashboard opens immediately with zero wait
+            if (!silentBackground) {
+                try {
+                    const cachedRaw = localStorage.getItem(ADMIN_ROSTER_CACHE_KEY);
+                    if (cachedRaw) {
+                        const cachedList = JSON.parse(cachedRaw);
+                        if (Array.isArray(cachedList) && cachedList.length > 0) {
+                            cachedList.forEach(addOrMergeStudent);
+                            commitAndRenderSnapshot('<i class="fas fa-sync fa-spin"></i> Refreshing Live Roster...', 'badge-info', false);
+                        }
+                    }
+                } catch (e) {}
+            }
 
             const gwUrl = (window.PLATFORMS_CONFIG && window.PLATFORMS_CONFIG.gmailWebhook && window.PLATFORMS_CONFIG.gmailWebhook.url)
                 || localStorage.getItem('platforms_gmail_webhook_url') || '';
             const gwSecret = (window.PLATFORMS_CONFIG && window.PLATFORMS_CONFIG.gmailWebhook && window.PLATFORMS_CONFIG.gmailWebhook.secret)
                 || localStorage.getItem('platforms_gmail_webhook_secret') || '';
 
-            if (!silentBackground && cloudBadge) {
-                cloudBadge.className = 'badge badge-info';
-                cloudBadge.innerHTML = '<i class="fas fa-sync fa-spin"></i> Syncing All Students...';
-            }
-
             const cacheBust = Date.now();
-            // Fetch all sources in parallel with strict cache-busting (no custom headers on script.google.com)
-            const tasks = [
-                fetch('../data/students.json?_t=' + cacheBust, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
-                gwUrl ? fetch(`${gwUrl}?action=students&secret=${encodeURIComponent(gwSecret)}&_t=${cacheBust}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null),
-                gwUrl ? fetch(`${gwUrl}?action=reservations&secret=${encodeURIComponent(gwSecret)}&_t=${cacheBust}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null),
-                fetch((baseUrl || '') + '/api/students?_t=' + cacheBust, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
-            ];
 
-            const [mirrorData, gsStudentsData, gsReservationsData, apiStudentsData] = await Promise.all(tasks);
+            // PHASE 2 (~150ms): Fast static mirror (data/students.json)
+            const mirrorPromise = fetch('../data/students.json?_t=' + cacheBust, { cache: 'no-store' })
+                .then(r => r.ok ? r.json() : null)
+                .catch(() => null);
+            // PHASE 3 (~1s): Live Google Sheets Students + Reservations (parallel)
+            const gsStudentsPromise = gwUrl
+                ? fetch(`${gwUrl}?action=students&secret=${encodeURIComponent(gwSecret)}&_t=${cacheBust}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
+                : Promise.resolve(null);
+            const gsReservationsPromise = gwUrl
+                ? fetch(`${gwUrl}?action=reservations&secret=${encodeURIComponent(gwSecret)}&_t=${cacheBust}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
+                : Promise.resolve(null);
 
+            const mirrorData = await mirrorPromise;
             if (mirrorData && Array.isArray(mirrorData.students)) {
                 mirrorData.students.forEach(addOrMergeStudent);
+                if (!silentBackground) {
+                    commitAndRenderSnapshot('<i class="fas fa-sync fa-spin"></i> Syncing Google Sheets...', 'badge-info', false);
+                }
             }
-            if (apiStudentsData && Array.isArray(apiStudentsData.students)) {
-                apiStudentsData.students.forEach(addOrMergeStudent);
-                cloudServerOnline = true;
-            }
-            const gsStudentEmails = new Set();
+
+            const [gsStudentsData, gsReservationsData] = await Promise.all([gsStudentsPromise, gsReservationsPromise]);
+
             if (gsStudentsData && gsStudentsData.ok && Array.isArray(gsStudentsData.students)) {
-                gsStudentsData.students.forEach(s => {
-                    const em = String(s.email || s.id || '').trim().toLowerCase().replace(/^armed::/, '');
-                    if (em) gsStudentEmails.add(em);
-                    addOrMergeStudent(s);
-                });
+                gsStudentsData.students.forEach(s => addOrMergeStudent(s));
                 cloudServerOnline = true;
             }
 
-            // Also merge students from Google Sheets Reservations (e.g. Concealed Carry, Requal, Upgrade, Armed Range bookings)
             if (gsReservationsData && gsReservationsData.ok && Array.isArray(gsReservationsData.reservations)) {
                 const dedupedRes = deduplicateReservationsList(gsReservationsData.reservations);
                 adminCalendarData.reservations = dedupedRes;
                 renderAdminReservationsTable();
                 dedupedRes.forEach(r => {
+                    if (!r.isPaid) return; // Skip unpaid reservation leads
                     const cInfo = inferCourseInfo(r.courseId, r.courseTitle, r.id);
-                    const studentFromRes = {
-                        id: r.studentEmail || r.id,
+                    addOrMergeStudent({
+                        id: (cInfo.code === 'armed' ? 'armed::' : (cInfo.code === 'unarmed' ? '' : cInfo.code + '::')) + (r.studentEmail || r.id),
                         name: r.studentName,
                         email: r.studentEmail,
                         phone: r.studentPhone,
@@ -2769,64 +2912,52 @@ function ptaVerifyAdminCredential(inputVal) {
                         course_type: cInfo.code,
                         course_title: cInfo.title,
                         amount_paid_display: cInfo.price,
-                        is_paid: Boolean(r.isPaid),
-                        payment_status: r.isPaid ? `Paid ${cInfo.price} - ${cInfo.title}` : `Reserved - ${cInfo.title}`,
+                        is_paid: true,
+                        payment_verified: true,
+                        ...(cInfo.code === 'armed' ? { armed_is_paid: true, armed_payment_verified: true } : {}),
+                        payment_status: `Paid ${cInfo.price} - ${cInfo.title}`,
                         range_qualification_date: r.date || 'Scheduled Session',
                         completed_modules: 0,
                         total_modules: cInfo.isOnline ? 10 : 0,
                         exam_attempts: 0,
-                        best_score: null,
-                        latest_score: null,
-                        latest_passed: false,
-                        has_passed: false,
                         mfa_verified: true,
-                        confirmation_email_sent: Boolean(r.isPaid),
+                        confirmation_email_sent: true,
                         created_at: r.createdAt || 'Recent',
                         last_active: r.createdAt || 'Recent',
                         attempts: []
-                    };
-                    addOrMergeStudent(studentFromRes);
-
-                    // Automatically backfill any reservation-only student into the Google Sheets Students tab
-                    const cleanEm = String(r.studentEmail || '').trim().toLowerCase();
-                    if (gwUrl && cleanEm && !gsStudentEmails.has(cleanEm) && isRealStudentRecord(studentFromRes)) {
-                        gsStudentEmails.add(cleanEm);
-                        fetch(gwUrl, {
-                            method: 'POST',
-                            mode: 'no-cors',
-                            keepalive: true,
-                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                            body: JSON.stringify({ action: 'upsert_student', secret: gwSecret, student: normalizeStudentRecordForAdmin(studentFromRes) })
-                        }).catch(() => {});
-                    }
+                    });
                 });
                 cloudServerOnline = true;
             }
 
-            // Merge any real local browser student records
-            const mergedLocal = mergeLocalStudentsAndArmedCerts(Array.from(byRosterKey.values()));
-            byRosterKey.clear();
-            mergedLocal.forEach(addOrMergeStudent);
-            allStudents = Array.from(byRosterKey.values()).filter(isRealStudentRecord);
-            recomputeMetricsFromRealStudents();
-
-            const syncTimeStr = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' });
-            if (cloudServerOnline) {
-                if (cloudBadge) {
-                    cloudBadge.className = 'badge badge-success';
-                    cloudBadge.innerHTML = `<i class="fas fa-bolt"></i> Live Auto-Sync (${allStudents.length} Students &bull; ${syncTimeStr})`;
-                }
-            } else {
-                if (cloudBadge) {
-                    cloudBadge.className = 'badge badge-info';
-                    cloudBadge.innerHTML = `<i class="fas fa-database"></i> Cloud Mirror (${allStudents.length} Students &bull; ${syncTimeStr})`;
-                }
-            }
-
-            updateFilterCounts();
-            renderTable();
+            const syncTimeStr = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+            commitAndRenderSnapshot(
+                cloudServerOnline
+                    ? `<i class="fas fa-bolt"></i> Live Sync (${allStudents.length} Paid &bull; ${syncTimeStr})`
+                    : `<i class="fas fa-database"></i> Cloud Mirror (${allStudents.length} Paid &bull; ${syncTimeStr})`,
+                cloudServerOnline ? 'badge-success' : 'badge-info',
+                true
+            );
             loadInstructorCertificateDatabase();
             if (typeof renderAutomatedEmailStatusLog === 'function') renderAutomatedEmailStatusLog();
+
+            // PHASE 4 (Non-blocking background): Merge Render backend without ever delaying initial load
+            const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timer = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
+            fetch((baseUrl || '') + '/api/students?_t=' + cacheBust, {
+                cache: 'no-store',
+                headers: getAdminAuthHeaders(),
+                signal: ctrl ? ctrl.signal : undefined
+            }).then(r => r.ok ? r.json() : null).then(apiStudentsData => {
+                if (timer) clearTimeout(timer);
+                if (apiStudentsData && Array.isArray(apiStudentsData.students) && apiStudentsData.students.length > 0) {
+                    apiStudentsData.students.forEach(addOrMergeStudent);
+                    const t2 = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+                    commitAndRenderSnapshot(`<i class="fas fa-bolt"></i> Live Sync (${allStudents.length} Paid &bull; ${t2})`, 'badge-success', true);
+                }
+            }).catch(() => {
+                if (timer) clearTimeout(timer);
+            });
             } finally {
                 _fetchDataInFlight = false;
             }
@@ -3340,15 +3471,12 @@ function ptaVerifyAdminCredential(inputVal) {
         }
 
         function updateFilterCounts() {
-            document.getElementById('count-all').textContent = allStudents.length;
-            const inPersonEl = document.getElementById('count-inperson');
-            if (inPersonEl) inPersonEl.textContent = allStudents.filter(s => isInPersonStudentRow(s)).length;
-            document.getElementById('count-progress').textContent = allStudents.filter(s => s.completed_modules > 0 && s.completed_modules < getStudentTotalModules(s)).length;
-            document.getElementById('count-passed').textContent = allStudents.filter(s => s.has_passed).length;
-            document.getElementById('count-retake').textContent = allStudents.filter(s => s.exam_attempts > 0 && !s.has_passed).length;
-            document.getElementById('count-certified').textContent = allStudents.filter(s => s.cert_id).length;
-            const paidEl = document.getElementById('count-paid');
-            if (paidEl) paidEl.textContent = allStudents.filter(s => s.is_paid).length;
+            const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            setTxt('count-active', allStudents.filter(s => !isStudentCourseCompleted(s)).length);
+            setTxt('count-inperson', allStudents.filter(s => isInPersonStudentRow(s)).length);
+            setTxt('count-completed', allStudents.filter(s => isStudentCourseCompleted(s)).length);
+            setTxt('count-retake', allStudents.filter(s => s.exam_attempts > 0 && !s.has_passed).length);
+            setTxt('count-all', allStudents.length);
         }
 
         function setFilter(filter) {
@@ -3446,6 +3574,12 @@ function ptaVerifyAdminCredential(inputVal) {
             return rawDate;
         }
 
+        function parseStudentActivityTs(s) {
+            const raw = String((s && (s.last_active || s.created_at || s.payment_date)) || '').replace(/a\.m\./i, 'AM').replace(/p\.m\./i, 'PM').trim();
+            const parsed = Date.parse(raw);
+            return isNaN(parsed) ? 0 : parsed;
+        }
+
         function sortStudentsPendingArmedFirst(list) {
             return [...list].sort((a, b) => {
                 const aInPerson = isInPersonStudentRow(a) ? 0 : 1;
@@ -3454,7 +3588,7 @@ function ptaVerifyAdminCredential(inputVal) {
                 const aHasDate = getStudentInPersonClassDate(a) ? 0 : 1;
                 const bHasDate = getStudentInPersonClassDate(b) ? 0 : 1;
                 if (aInPerson === 0 && aHasDate !== bHasDate) return aHasDate - bHasDate;
-                return 0;
+                return parseStudentActivityTs(b) - parseStudentActivityTs(a);
             });
         }
 
@@ -3465,9 +3599,11 @@ function ptaVerifyAdminCredential(inputVal) {
             if (filtered.length === 0) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="10" style="text-align:center; padding:40px; color:var(--text-muted);">
-                            <i class="fas fa-user-slash" style="font-size:2rem; margin-bottom:10px; display:block; opacity:0.4;"></i>
-                            No students match the selected filter or search criteria.
+                        <td colspan="6" style="text-align:center; padding:44px; color:var(--text-sub); font-size:0.95rem;">
+                            <i class="fas fa-check-circle" style="font-size:2rem; margin-bottom:10px; display:block; color:var(--green-bright); opacity:0.65;"></i>
+                            ${currentFilter === 'active'
+                                ? 'All paid students have completed their courses! Switch to <strong>Completed</strong> or <strong>All Paid</strong> to view graduates.'
+                                : 'No paid students match the selected filter or search criteria.'}
                         </td>
                     </tr>
                 `;
@@ -3478,23 +3614,8 @@ function ptaVerifyAdminCredential(inputVal) {
             tbody.innerHTML = filtered.map((s, idx) => {
                 const totalMods = getStudentTotalModules(s);
                 const modulesDone = Math.min(s.completed_modules || 0, totalMods);
-                const pctModules = Math.min(100, Math.round((modulesDone / totalMods) * 100));
+                const pctModules = totalMods > 0 ? Math.min(100, Math.round((modulesDone / totalMods) * 100)) : 0;
                 const attemptsCount = s.exam_attempts || 0;
-                
-                // Score badges
-                let latestScoreBadge = `<span style="color:var(--text-sub); font-size:0.92rem;">Not Attempted</span>`;
-                if (s.latest_score !== null && s.latest_score !== undefined) {
-                    if (s.latest_passed) {
-                        latestScoreBadge = `<span class="badge badge-success"><i class="fas fa-check"></i> ${s.latest_score}% PASSED</span>`;
-                    } else {
-                        latestScoreBadge = `<span class="badge badge-danger"><i class="fas fa-times"></i> ${s.latest_score}% RETAKE</span>`;
-                    }
-                }
-
-                let bestScoreBadge = `<span style="color:var(--text-sub);">&mdash;</span>`;
-                if (s.best_score !== null && s.best_score !== undefined) {
-                    bestScoreBadge = `<strong style="color:${s.best_score >= 75 ? 'var(--green-bright)' : '#f87171'}; font-size:0.92rem;">${s.best_score}%</strong>`;
-                }
 
                 const isArmedRow = isArmedStudentRow(s);
                 const cInfo = inferCourseInfo(s.course_type, s.course_title || s.agency, s.id);
@@ -3502,163 +3623,143 @@ function ptaVerifyAdminCredential(inputVal) {
                 const isPendingInstructor = isArmedPendingInstructorCompletion(s);
                 const isInPersonRow = isInPersonStudentRow(s);
                 const chosenQualDate = getStudentInPersonClassDate(s);
+                const studentPhoneDisplay = s.phone || s.studentPhone || (s.armed_range_session && s.armed_range_session.studentPhone) || '';
+                const rangeNotes = (s.armed_range_session && s.armed_range_session.notes) ? String(s.armed_range_session.notes).trim() : '';
+
+                // 1. Course pill & schedule date
                 let courseTag = '';
                 if (isArmedRow) {
-                    courseTag = `<span class="badge badge-info" style="font-size:0.84rem; padding:1px 6px; margin-top:4px; display:inline-flex; align-items:center; gap:4px;"><i class="fas fa-crosshairs"></i> ARMED ($200 &bull; #102-000398)</span>`;
+                    courseTag = `<span class="badge badge-info" style="font-size:0.82rem; padding:3px 8px;"><i class="fas fa-crosshairs"></i> 28-HR ARMED</span>`;
                 } else if (!isOnlineCourseRow) {
-                    courseTag = `<span class="badge badge-gold" style="background:rgba(212,175,55,0.16); color:#fde68a; border:1px solid rgba(212,175,55,0.45); font-size:0.82rem; padding:1px 6px; margin-top:4px; display:inline-flex; align-items:center; gap:4px;"><i class="fas fa-bullseye"></i> ${s.course_tag_label || cInfo.shortTag}</span>`;
+                    courseTag = `<span class="badge badge-info" style="font-size:0.82rem; padding:3px 8px;"><i class="fas fa-bullseye"></i> ${s.course_tag_label || cInfo.shortTag}</span>`;
                 } else {
-                    courseTag = `<span class="badge" style="background:rgba(148,163,184,0.16); color:#e2e8f0; border:1px solid rgba(148,163,184,0.3); font-size:0.84rem; padding:1px 6px; margin-top:4px; display:inline-flex; align-items:center; gap:4px;"><i class="fas fa-shield-halved"></i> UNARMED ($50)</span>`;
+                    courseTag = `<span class="badge" style="background:rgba(148,163,184,0.18); color:#f1f5f9; border:1px solid rgba(148,163,184,0.35); font-size:0.82rem; padding:3px 8px;"><i class="fas fa-shield-halved"></i> 20-HR UNARMED</span>`;
                 }
+
                 const inPersonDateLabel = isArmedRow ? 'Range Date' : 'Class Date';
-                const rangeDateTag = isInPersonRow
+                const scheduleHtml = isInPersonRow
                     ? (chosenQualDate
-                        ? `<div style="margin-top:5px;"><span class="badge" style="background:rgba(248,113,113,0.18); color:#fecaca; border:1px solid rgba(248,113,113,0.55); font-size:0.78rem; padding:2px 7px;"><i class="fas fa-calendar-day"></i> ${inPersonDateLabel}: <strong style="color:#fff; margin-left:2px;">${chosenQualDate}</strong></span></div>`
-                        : `<div style="margin-top:5px;"><span class="badge" style="background:rgba(245,158,11,0.16); color:#fde68a; border:1px solid rgba(245,158,11,0.45); font-size:0.76rem; padding:2px 7px;"><i class="fas fa-calendar-xmark"></i> ${inPersonDateLabel}: Not Scheduled Yet</span></div>`)
+                        ? `<div style="margin-top:7px;"><span class="badge" style="background:rgba(248,113,113,0.18); color:#fecaca; border:1px solid rgba(248,113,113,0.55); font-size:0.82rem; padding:3px 9px;"><i class="fas fa-calendar-day"></i> ${inPersonDateLabel}: <strong style="color:#fff; margin-left:3px;">${chosenQualDate}</strong></span></div>`
+                        : `<div style="margin-top:7px;"><span class="badge badge-warning" style="font-size:0.78rem; padding:3px 8px;"><i class="fas fa-calendar-xmark"></i> ${inPersonDateLabel}: Not Scheduled Yet</span></div>`)
                     : (chosenQualDate
-                        ? `<div style="margin-top:4px;"><span class="badge" style="background:rgba(56,189,248,0.14); color:#bae6fd; border:1px solid rgba(56,189,248,0.35); font-size:0.75rem;"><i class="fas fa-calendar-check"></i> Session: ${chosenQualDate}</span></div>`
-                        : '');
+                        ? `<div style="margin-top:6px; font-size:0.82rem; color:var(--text-sub);"><i class="fas fa-calendar-check" style="color:var(--green-bright); margin-right:4px;"></i>${inPersonDateLabel}: <strong style="color:#e2e8f0;">${chosenQualDate}</strong></div>`
+                        : `<div style="margin-top:6px; font-size:0.82rem; color:var(--text-sub);"><i class="fas fa-laptop" style="margin-right:4px;"></i>Self-Paced Online</div>`);
 
-                const pendingInstructorTag = isPendingInstructor
-                    ? `<div style="margin-top:4px;"><span class="badge badge-danger" style="background:rgba(248,113,113,0.16); color:#fca5a5; border:1px solid rgba(248,113,113,0.55); font-size:0.72rem;"><i class="fas fa-circle-exclamation"></i> In-Person Range &bull; Pending Instructor Cert</span></div>`
-                    : (!isOnlineCourseRow
-                        ? `<div style="margin-top:4px;"><span class="badge badge-danger" style="background:rgba(248,113,113,0.16); color:#fca5a5; border:1px solid rgba(248,113,113,0.55); font-size:0.72rem;"><i class="fas fa-person-rifle"></i> In-Person Course</span></div>`
-                        : '');
+                const notesHtml = (rangeNotes && isInPersonRow)
+                    ? `<div style="margin-top:5px; font-size:0.78rem; color:#cbd5e1;"><i class="fas fa-gun" style="color:#fca5a5; margin-right:4px;"></i>${rangeNotes}</div>`
+                    : '';
 
-                // Cert Badge (lives inside the Student Profile — click to open prefilled certificate or download saved DB copy)
+                // 2. Payment pill (Paid-Only Roster)
+                const defaultPriceStr = s.amount_paid_display || cInfo.price || (isArmedRow ? '$200' : '$50');
+                const paymentHtml = `
+                    <span class="badge badge-success" style="font-size:0.84rem; padding:4px 9px;">
+                        <i class="fas fa-check-circle"></i> ${defaultPriceStr} PAID
+                    </span>
+                    <div style="font-size:0.78rem; color:var(--text-sub); margin-top:5px;">
+                        <i class="fas fa-envelope-circle-check" style="color:#4ade80; margin-right:4px;"></i>Confirm Sent
+                    </div>
+                `;
+
+                // 3. Progress & Exam combined column
+                let examSummaryHtml = `<div style="font-size:0.8rem; color:var(--text-sub); margin-top:6px;"><i class="fas fa-pen-to-square" style="margin-right:4px;"></i>Exam: Not taken yet</div>`;
+                if (s.best_score !== null && s.best_score !== undefined) {
+                    if (s.has_passed) {
+                        examSummaryHtml = `<div style="margin-top:6px;"><span class="badge badge-success" style="font-size:0.78rem; padding:2px 7px;"><i class="fas fa-check"></i> Exam Passed (${s.best_score}%)</span></div>`;
+                    } else {
+                        examSummaryHtml = `<div style="margin-top:6px;"><span class="badge badge-danger" style="font-size:0.78rem; padding:2px 7px;"><i class="fas fa-rotate-right"></i> Retake (${s.best_score}%)</span></div>`;
+                    }
+                }
+                const progressHtml = isOnlineCourseRow
+                    ? `
+                        <div style="display:flex; align-items:baseline; justify-content:space-between; max-width:165px;">
+                            <strong style="color:#f8fafc; font-size:0.9rem;">${modulesDone} / ${totalMods} Modules</strong>
+                            <span style="font-size:0.8rem; color:var(--green-bright); font-weight:700;">${pctModules}%</span>
+                        </div>
+                        <div class="progress-bar-wrapper" style="width:165px;">
+                            <div class="progress-bar-fill" style="width:${pctModules}%;"></div>
+                        </div>
+                        ${examSummaryHtml}
+                    `
+                    : `
+                        <div style="font-weight:700; color:#fde68a; font-size:0.9rem;"><i class="fas fa-chalkboard-user" style="margin-right:5px;"></i>In-Person Session</div>
+                        <div style="font-size:0.82rem; color:var(--text-sub); margin-top:4px;">Classroom &amp; Range Qual</div>
+                    `;
+
+                // 4. Completion / Cert Status
                 const manualCompletedRec = getManualCompletedRecord(s);
                 const isManuallyDone = isStudentManuallyCompleted(s);
                 const manualDoneDate = s.in_person_completed_at || (manualCompletedRec && manualCompletedRec.completed_at) || '';
-                let certBadge = `<span style="color:var(--text-sub); font-size:0.9rem;"><i class="fas fa-hourglass-half"></i> In Progress</span>`;
+                let certBadge = `
+                    <span style="color:#fbbf24; font-size:0.86rem; font-weight:600; display:inline-flex; align-items:center; gap:5px;">
+                        <i class="fas fa-hourglass-half"></i> In Progress
+                    </span>
+                `;
                 if (!isOnlineCourseRow) {
                     if (isManuallyDone) {
                         certBadge = `
-                            <span class="badge badge-success" style="display:inline-flex; align-items:center; gap:4px;">
+                            <span class="badge badge-success" style="font-size:0.8rem; padding:3px 8px;">
                                 <i class="fas fa-check-circle"></i> Completed${manualDoneDate ? ' (' + manualDoneDate + ')' : ''}
                             </span>
-                            <div style="font-size:0.76rem; color:#4ade80; margin-top:2px;">In-Person Class / Range Finished</div>
                         `;
                     } else {
-                        certBadge = `<span class="badge badge-info" style="font-size:0.8rem;"><i class="fas fa-id-card-clip"></i> In-Person Class / Range Cert</span>`;
+                        certBadge = `
+                            <span class="badge badge-danger" style="font-size:0.78rem; padding:3px 8px;">
+                                <i class="fas fa-person-rifle"></i> Pending In-Person Class
+                            </span>
+                        `;
                     }
                 } else if (isArmedRow) {
                     if ((s.armed_cert_data && s.armed_cert_data.instructor_completed) || isManuallyDone) {
                         certBadge = `
-                            <span class="badge badge-success" style="display:inline-flex; align-items:center; gap:4px;">
-                                <i class="fas fa-file-shield"></i> IL486-1138 Completed${manualDoneDate ? ' (' + manualDoneDate + ')' : ''}
+                            <span class="badge badge-success" style="font-size:0.8rem; padding:3px 8px;">
+                                <i class="fas fa-file-shield"></i> Completed${manualDoneDate ? ' (' + manualDoneDate + ')' : ''}
                             </span>
-                            <div style="font-size:0.78rem; color:#4ade80; margin-top:2px;">
-                                ${(s.armed_cert_data && s.armed_cert_data.emailed_to_student_and_idfpr) ? 'Saved in DB &amp; Sent (Student + IDFPR)' : 'Marked Complete by Instructor'}
+                            <div style="font-size:0.76rem; color:#4ade80; margin-top:4px;">
+                                ${(s.armed_cert_data && s.armed_cert_data.emailed_to_student_and_idfpr) ? 'IL486-1138 Sent (Student + IDFPR)' : 'Range Sign-Off Done'}
                             </div>
                         `;
-                    } else if (s.armed_cert_data || s.cert_id) {
+                    } else if ((s.armed_cert_data && s.armed_cert_data.trainee_submitted) || s.cert_id) {
                         certBadge = `
-                            <span class="badge badge-warning" style="display:inline-flex; align-items:center; gap:4px; background:rgba(248,113,113,0.16); border:1px solid rgba(248,113,113,0.55); color:#fecaca;">
-                                <i class="fas fa-file-signature"></i> Part 1 Saved (IL486-1138)
+                            <span class="badge" style="background:rgba(248,113,113,0.18); border:1px solid rgba(248,113,113,0.55); color:#fecaca; font-size:0.8rem; padding:3px 8px;">
+                                <i class="fas fa-file-signature"></i> Part 1 Ready
                             </span>
-                            <div style="font-size:0.76rem; color:#fca5a5; margin-top:3px;">
-                                Ready for Instructor Sign-Off
-                            </div>
+                            <div style="font-size:0.78rem; color:#fca5a5; margin-top:4px;">Awaiting Range Sign-Off</div>
                         `;
                     } else {
                         certBadge = `
-                            <span style="color:var(--text-sub); font-size:0.86rem; display:inline-flex; align-items:center; gap:5px;">
-                                <i class="fas fa-hourglass-half"></i> Awaiting Trainee Part 1
+                            <span style="color:#fbbf24; font-size:0.84rem; font-weight:600; display:inline-flex; align-items:center; gap:5px;">
+                                <i class="fas fa-hourglass-half"></i> Online Portion In Progress
                             </span>
                         `;
                     }
                 } else if (s.cert_id) {
                     certBadge = `
-                        <span class="badge badge-cert" title="Issued ${s.cert_issued_at || ''}" style="display:inline-flex; align-items:center; gap:4px;">
+                        <span class="badge badge-cert" style="font-size:0.8rem; padding:3px 8px;">
                             <i class="fas fa-award"></i> ${s.cert_id}
                         </span>
-                        <div style="font-size:0.78rem; color:var(--green-bright); margin-top:2px;">
-                            <i class="fas fa-database"></i> Saved in Cert DB (${s.cert_issued_at || s.latest_exam_date || 'Sealed'})
+                        <div style="font-size:0.78rem; color:#4ade80; margin-top:4px;">
+                            Graduated${s.cert_issued_at ? ' (' + s.cert_issued_at + ')' : ''}
                         </div>
                     `;
                 }
 
-                // Attempts pill
-                let attemptsPill = `<span class="badge badge-info">${attemptsCount} ${attemptsCount === 1 ? 'Attempt' : 'Attempts'}</span>`;
-                if (attemptsCount === 0) {
-                    attemptsPill = `<span style="color:var(--text-sub); font-size:0.92rem;">0 Attempts</span>`;
-                }
-
-                // Payment pill + Automated Email Sent indicators
-                const defaultPriceStr = s.amount_paid_display || cInfo.price || (isArmedRow ? '$200' : '$50');
-                const paidLabel = `${defaultPriceStr} PAID`;
-                let paymentPill = `
-                    <span class="badge badge-success" style="font-size:0.82rem; padding:2px 7px;">
-                        <i class="fas fa-check-circle"></i> ${paidLabel}
-                    </span>
-                `;
-                if (!s.is_paid) {
-                    paymentPill = `
-                        <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
-                            <span class="badge badge-warning" style="font-size:0.82rem; padding:2px 7px;">
-                                <i class="fas fa-clock"></i> Pending (${defaultPriceStr})
-                            </span>
-                            <button type="button" class="btn-action" style="padding:2px 7px; font-size:0.74rem; border-color:#10b981; color:#6ee7b7; background:rgba(16,185,129,0.14);" onclick="markStudentPaidAdmin(${idx})" title="Verify payment &amp; unlock course access for this student">
-                                <i class="fas fa-unlock"></i> Unlock / Mark Paid
-                            </button>
-                        </div>
-                    `;
-                }
-
-                const confSent = Boolean(s.confirmation_email_sent || s.is_paid);
-                const remSent = Boolean(s.reminder_email_sent);
-                const tySent = Boolean(s.thank_you_email_sent || s.cert_id || (s.armed_cert_data && s.armed_cert_data.instructor_completed));
-
-                const armedReminderBadge = isArmedRow
-                    ? (remSent
-                        ? `<span class="badge badge-success" style="font-size:0.7rem; padding:1px 6px;" title="In-Person Range Qualification Reminder Sent (${chosenQualDate || 'Scheduled Range Date'})"><i class="fas fa-check-circle"></i> Range Reminder Sent${chosenQualDate ? ' (' + chosenQualDate + ')' : ''}</span>`
-                        : `<span class="badge badge-info" style="font-size:0.7rem; padding:1px 6px;" title="Auto-sends 2 days before student's chosen in-person range qualification date"><i class="fas fa-clock"></i> Range Reminder: Auto 2d Prior${chosenQualDate ? ' (' + chosenQualDate + ')' : ''}</span>`)
-                    : '';
-
-                const autoEmailsIndicators = `
-                    <div style="display:flex; flex-direction:column; gap:3px; margin-top:5px; align-items:flex-start;">
-                        ${confSent
-                            ? `<span class="badge badge-success" style="font-size:0.7rem; padding:1px 6px;" title="Confirmation Email Auto-Sent"><i class="fas fa-check-circle"></i> Confirmation Sent</span>`
-                            : `<span class="badge badge-warning" style="font-size:0.7rem; padding:1px 6px;"><i class="fas fa-clock"></i> Confirm: Auto on Pay</span>`
-                        }
-                        ${armedReminderBadge}
-                        ${tySent
-                            ? `<span class="badge badge-success" style="font-size:0.7rem; padding:1px 6px;" title="Thank You & Google Review Email Auto-Sent"><i class="fas fa-check-circle"></i> Thank You Sent</span>`
-                            : `<span class="badge badge-info" style="font-size:0.7rem; padding:1px 6px;"><i class="fas fa-clock"></i> Thank You: Auto on Grad</span>`
-                        }
-                    </div>
-                `;
-
+                // 5. Actions
                 const profileCertActionBtn = isArmedRow
-                    ? `<button class="btn-action ${isPendingInstructor ? 'btn-primary' : ''}" style="padding:5px 8px; font-size:0.8rem; white-space:nowrap;" onclick="openArmedCertModal(${idx})" title="Open Student's Prefilled Form IL486-1138 — Complete Instructor Section, Save to DB &amp; Send to Student + IDFPR">
-                           <i class="fas fa-file-signature"></i> ${isPendingInstructor ? 'Complete Cert' : 'View / Send Cert'}
+                    ? `<button class="btn-action ${isPendingInstructor ? 'btn-primary' : ''}" style="padding:6px 10px; font-size:0.8rem;" onclick="openArmedCertModal(${idx})" title="Open Prefilled Form IL486-1138 — Complete Range Sign-Off &amp; Send">
+                           <i class="fas fa-file-signature"></i> ${isPendingInstructor ? 'Complete Cert' : 'View Cert'}
                        </button>`
                     : (s.cert_id
-                        ? `<button class="btn-action" style="padding:5px 8px; font-size:0.8rem; white-space:nowrap; border-color:var(--green); color:var(--green-bright);" onclick="downloadSavedStudentCert(${idx})" title="Download Saved Copy of Student's Unarmed Certificate (Form IL486-0486) from Database">
+                        ? `<button class="btn-action" style="padding:6px 10px; font-size:0.8rem; border-color:var(--green); color:var(--green-bright);" onclick="downloadSavedStudentCert(${idx})" title="Download Saved Unarmed Certificate">
                                <i class="fas fa-file-arrow-down"></i> Saved Cert
                            </button>`
                         : '');
 
-                const studentPhoneDisplay = s.phone || s.studentPhone || (s.armed_range_session && s.armed_range_session.studentPhone) || '';
-                const modulesColumnHtml = isOnlineCourseRow
-                    ? `
-                        <div style="font-weight:700; color:#fff; font-size:0.94rem;">${modulesDone} / ${totalMods} Modules</div>
-                        <div class="progress-bar-wrapper" style="margin-top:4px;">
-                            <div class="progress-bar-fill" style="width: ${pctModules}%;"></div>
-                        </div>
-                        <div style="font-size:0.84rem; color:var(--text-sub); margin-top:2px;">${pctModules}% Completed</div>
-                    `
-                    : `
-                        <div style="font-weight:700; color:#fde68a; font-size:0.9rem;"><i class="fas fa-chalkboard-user"></i> In-Person Class &amp; Range</div>
-                        <div style="font-size:0.82rem; color:var(--text-sub); margin-top:3px;">${chosenQualDate || 'Scheduled Session'}</div>
-                    `;
-
                 const manualCompleteBtn = isInPersonRow
-                    ? `<button class="btn-action" style="padding:5px 8px; font-size:0.8rem; white-space:nowrap; border-color:#10b981; color:#6ee7b7; background:rgba(16,185,129,0.16);" onclick="markInPersonStudentComplete(${idx}, false)" title="Manually mark this in-person class / range qualification as Completed">
+                    ? `<button class="btn-action" style="padding:6px 10px; font-size:0.8rem; border-color:#10b981; color:#6ee7b7; background:rgba(16,185,129,0.16);" onclick="markInPersonStudentComplete(${idx}, false)" title="Mark this in-person class / range qualification as Completed">
                            <i class="fas fa-check-double"></i> Mark Complete
                        </button>`
                     : ((!isOnlineCourseRow || isArmedRow) && isManuallyDone
-                        ? `<button class="btn-action" style="padding:4px 8px; font-size:0.76rem; white-space:nowrap; border-color:rgba(148,163,184,0.35); color:#94a3b8;" onclick="markInPersonStudentComplete(${idx}, true)" title="Undo manual completion and restore red in-person highlight">
+                        ? `<button class="btn-action" style="padding:5px 9px; font-size:0.78rem; border-color:rgba(148,163,184,0.35); color:#94a3b8;" onclick="markInPersonStudentComplete(${idx}, true)" title="Reopen as Active / Incomplete">
                                <i class="fas fa-rotate-left"></i> Reopen
                            </button>`
                         : '');
@@ -3666,67 +3767,45 @@ function ptaVerifyAdminCredential(inputVal) {
                 return `
                     <tr class="${isInPersonRow ? 'armed-pending-instructor-row' : ''}">
                         <td>
-                            <strong style="color:#fff; font-size:0.94rem; display:block;">${s.name}</strong>
+                            <strong style="color:#ffffff; font-size:0.98rem; display:block; letter-spacing:0.1px;">${s.name}</strong>
+                            <div style="color:#cbd5e1; font-size:0.84rem; margin-top:3px;">
+                                <i class="fas fa-envelope" style="color:var(--text-sub); margin-right:5px;"></i>${s.email || 'N/A'}
+                            </div>
+                            ${studentPhoneDisplay ? `<div style="margin-top:3px; font-size:0.84rem;"><i class="fas fa-phone" style="color:var(--green-bright); margin-right:5px;"></i><a href="tel:${studentPhoneDisplay}" style="color:var(--green-bright); text-decoration:none; font-weight:600;">${studentPhoneDisplay}</a></div>` : ''}
+                            <div style="font-size:0.76rem; color:var(--text-sub); margin-top:4px;">
+                                Enrolled: ${s.created_at || 'Recent'}
+                            </div>
+                        </td>
+                        <td>
                             ${courseTag}
-                            ${rangeDateTag}
-                            ${pendingInstructorTag}
-                            <div style="font-size:0.86rem; color:var(--text-sub); margin-top:3px;">
-                                <i class="fas fa-calendar-alt"></i> Enrolled: ${s.created_at || 'Recent'}
-                            </div>
+                            ${scheduleHtml}
+                            ${notesHtml}
                         </td>
                         <td>
-                            <div style="color:#e2e8f0; font-size:0.94rem;"><i class="fas fa-envelope" style="color:var(--text-sub); margin-right:4px;"></i>${s.email || 'N/A'}</div>
-                            ${studentPhoneDisplay ? `<div style="color:#e5c158; font-size:0.88rem; margin-top:2px;"><i class="fas fa-phone" style="margin-right:4px;"></i><a href="tel:${studentPhoneDisplay}" style="color:#e5c158; text-decoration:none; font-weight:600;">${studentPhoneDisplay}</a></div>` : ''}
-                            <div style="font-size:0.86rem; color:var(--text-sub); margin-top:2px;">${s.course_title || s.agency || 'Platforms Student'}</div>
-                            <div style="display:flex; align-items:center; gap:5px; margin-top:4px; flex-wrap:wrap;">
-                                ${s.mfa_verified ? `
-                                    <span class="badge badge-success" style="font-size:0.84rem; padding:1px 6px;" title="MFA Verified: ${s.mfa_verified_at || ''}">
-                                        <i class="fas fa-shield-alt"></i> MFA Verified
-                                    </span>
-                                ` : `
-                                    <span class="badge badge-warning" style="font-size:0.84rem; padding:1px 6px;">
-                                        <i class="fas fa-lock"></i> MFA Pending
-                                    </span>
-                                `}
-                                ${s.has_password ? '<span class="badge badge-info" style="font-size:0.84rem; padding:1px 6px;"><i class="fas fa-key"></i> Password</span>' : ''}
-                            </div>
+                            ${paymentHtml}
                         </td>
                         <td>
-                            ${paymentPill}
-                            ${autoEmailsIndicators}
-                        </td>
-                        <td>
-                            ${modulesColumnHtml}
-                        </td>
-                        <td>
-                            ${isOnlineCourseRow ? attemptsPill : '<span style="color:var(--text-sub); font-size:0.86rem;">In-Person Qual</span>'}
-                        </td>
-                        <td>
-                            ${isOnlineCourseRow ? latestScoreBadge : '<span style="color:var(--text-sub); font-size:0.86rem;">Range / Classroom</span>'}
-                        </td>
-                        <td>
-                            ${isOnlineCourseRow ? bestScoreBadge : '<span style="color:var(--text-sub);">&mdash;</span>'}
+                            ${progressHtml}
                         </td>
                         <td>
                             ${certBadge}
                         </td>
-                        <td style="color:var(--text-muted); font-size:0.9rem; white-space:nowrap;">
-                            ${s.last_active || 'Recent'}
-                        </td>
                         <td>
-                            <div style="display:flex; gap:5px; flex-direction:column;">
-                                <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap;">
-                                    ${manualCompleteBtn}
+                            <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-start;">
+                                <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
                                     ${profileCertActionBtn}
-                                    <button class="btn-action" style="padding:5px 7px; font-size:0.82rem; color:#f87171; border-color:rgba(239,68,68,0.35);" onclick="deleteStudentRecord(${idx})" title="Remove Student from Roster">
+                                    ${manualCompleteBtn}
+                                </div>
+                                <div style="display:flex; gap:5px; align-items:center;">
+                                    ${attemptsCount > 0 ? `
+                                        <button class="btn-action" style="padding:4px 8px; font-size:0.76rem; color:#cbd5e1;" onclick="viewAttempts(${idx})" title="View Exam History">
+                                            <i class="fas fa-history"></i> Exam (${attemptsCount})
+                                        </button>
+                                    ` : ''}
+                                    <button class="btn-action" style="padding:4px 8px; font-size:0.76rem; color:#f87171; border-color:rgba(239,68,68,0.35);" onclick="deleteStudentRecord(${idx})" title="Remove Enrollment">
                                         <i class="fas fa-trash"></i>
                                     </button>
                                 </div>
-                                ${attemptsCount > 0 ? `
-                                    <button class="btn-action" style="padding:4px 8px; font-size:0.82rem;" onclick="viewAttempts(${idx})" title="View Complete Exam History">
-                                        <i class="fas fa-history"></i> History (${attemptsCount})
-                                    </button>
-                                ` : ''}
                             </div>
                         </td>
                     </tr>
@@ -3796,13 +3875,30 @@ function ptaVerifyAdminCredential(inputVal) {
             updateFilterCounts();
             renderTable();
 
-            // 2. Sync to Google Sheets Webhook (persists across devices)
+            // 2. Sync FULL non-clobbering record to Google Sheets Webhook (persists across devices)
             const gwUrl = (window.PLATFORMS_CONFIG && window.PLATFORMS_CONFIG.gmailWebhook && window.PLATFORMS_CONFIG.gmailWebhook.url)
                 || localStorage.getItem('platforms_gmail_webhook_url') || '';
             const gwSecret = (window.PLATFORMS_CONFIG && window.PLATFORMS_CONFIG.gmailWebhook && window.PLATFORMS_CONFIG.gmailWebhook.secret)
                 || localStorage.getItem('platforms_gmail_webhook_secret') || '';
             if (gwUrl && cleanEmail) {
                 try {
+                    let fullCloudRow = { ...normalizeStudentRecordForAdmin(s) };
+                    try {
+                        const gsRes = await fetch(`${gwUrl}?action=students&secret=${encodeURIComponent(gwSecret)}&_t=${Date.now()}`, { cache: 'no-store' });
+                        if (gsRes.ok) {
+                            const gsJson = await gsRes.json();
+                            const match = (gsJson && Array.isArray(gsJson.students))
+                                ? gsJson.students.find(r => String(r.email || r.id || '').trim().toLowerCase().replace(/^[a-z0-9-]+::/, '') === cleanEmail)
+                                : null;
+                            if (match) fullCloudRow = { ...match, ...fullCloudRow };
+                        }
+                    } catch (e) {}
+                    fullCloudRow.is_paid = true;
+                    fullCloudRow.in_person_completed = !undo;
+                    fullCloudRow.in_person_completed_at = undo ? '' : todayStr;
+                    if (isArmed) {
+                        fullCloudRow.armed_cert_data = { ...(fullCloudRow.armed_cert_data || {}), instructor_completed: !undo, completed_at: undo ? '' : todayStr };
+                    }
                     await fetch(gwUrl, {
                         method: 'POST',
                         mode: 'no-cors',
@@ -3810,14 +3906,7 @@ function ptaVerifyAdminCredential(inputVal) {
                         body: JSON.stringify({
                             action: 'upsert_student',
                             secret: gwSecret,
-                            student: {
-                                id: cleanEmail,
-                                name: s.name,
-                                email: cleanEmail,
-                                course_type: isArmed ? 'armed' : cInfo.code,
-                                in_person_completed: !undo,
-                                in_person_completed_at: undo ? '' : todayStr
-                            }
+                            student: fullCloudRow
                         })
                     });
                 } catch (e) {}
@@ -3875,7 +3964,8 @@ function ptaVerifyAdminCredential(inputVal) {
                             action: 'upsert_student',
                             secret: gwSecret,
                             student: {
-                                id: cleanEmail,
+                                ...normalizeStudentRecordForAdmin(s),
+                                id: isArmed ? ('armed::' + cleanEmail) : cleanEmail,
                                 name: s.name,
                                 email: cleanEmail,
                                 course_type: isArmed ? 'armed' : cInfo.code,
@@ -3911,29 +4001,22 @@ function ptaVerifyAdminCredential(inputVal) {
             if (!s) return;
             if (!confirm(`Remove "${s.name}" (${s.email || s.id}) from the student roster?`)) return;
 
-            const sid = String(s.id || '').toLowerCase();
+            const targetKey = studentRosterMergeKey(s);
             const semail = String(s.email || '').toLowerCase();
 
-            allStudents = allStudents.filter(item => {
-                const iid = String(item.id || '').toLowerCase();
-                const iemail = String(item.email || '').toLowerCase();
-                return iid !== sid && (!semail || iemail !== semail);
-            });
+            allStudents = allStudents.filter(item => studentRosterMergeKey(item) !== targetKey);
+            try { localStorage.setItem(ADMIN_ROSTER_CACHE_KEY, JSON.stringify(allStudents)); } catch (e) {}
 
             try {
                 const regRaw = localStorage.getItem('platforms_student_registry');
                 if (regRaw) {
                     const parsed = JSON.parse(regRaw);
                     if (Array.isArray(parsed)) {
-                        const cleaned = parsed.filter(item => {
-                            const iid = String(item.id || '').toLowerCase();
-                            const iemail = String(item.email || '').toLowerCase();
-                            return iid !== sid && (!semail || iemail !== semail);
-                        });
+                        const cleaned = parsed.filter(item => studentRosterMergeKey(normalizeStudentRecordForAdmin(item)) !== targetKey);
                         localStorage.setItem('platforms_student_registry', JSON.stringify(cleaned));
                     }
                 }
-                if (semail) {
+                if (semail && isArmedStudentRow(s)) {
                     localStorage.removeItem('platforms_armed_cert_intake_' + semail);
                 }
             } catch (e) {}
@@ -3968,20 +4051,7 @@ function ptaVerifyAdminCredential(inputVal) {
         }
 
         function viewAttempts(studentIndex) {
-            const query = (document.getElementById('search-input').value || '').toLowerCase().trim();
-            let filtered = allStudents.filter(s => {
-                if (currentFilter === 'in_progress' && (s.completed_modules === 0 || s.completed_modules >= getStudentTotalModules(s))) return false;
-                if (currentFilter === 'passed' && !s.has_passed) return false;
-                if (currentFilter === 'retake' && (s.exam_attempts === 0 || s.has_passed)) return false;
-                if (currentFilter === 'certified' && !s.cert_id) return false;
-                if (query) {
-                    const match = (s.name && s.name.toLowerCase().includes(query)) ||
-                                  (s.email && s.email.toLowerCase().includes(query));
-                    if (!match) return false;
-                }
-                return true;
-            });
-
+            const filtered = getFilteredStudentsList();
             const student = filtered[studentIndex];
             if (!student) return;
 
@@ -4158,16 +4228,16 @@ function ptaVerifyAdminCredential(inputVal) {
         function getFilteredStudentsList() {
             const query = (document.getElementById('search-input').value || '').toLowerCase().trim();
             const filtered = allStudents.filter(s => {
+                if (!isStudentPaidForAdmin(s)) return false;
+                if (currentFilter === 'active' && isStudentCourseCompleted(s)) return false;
                 if (currentFilter === 'in_person' && !isInPersonStudentRow(s)) return false;
-                if (currentFilter === 'in_progress' && (s.completed_modules === 0 || s.completed_modules >= getStudentTotalModules(s))) return false;
-                if (currentFilter === 'passed' && !s.has_passed) return false;
+                if (currentFilter === 'completed' && !isStudentCourseCompleted(s)) return false;
                 if (currentFilter === 'retake' && (s.exam_attempts === 0 || s.has_passed)) return false;
-                if (currentFilter === 'certified' && !s.cert_id) return false;
-                if (currentFilter === 'paid' && !s.is_paid) return false;
                 if (query) {
                     const match = (s.name && s.name.toLowerCase().includes(query)) ||
                                   (s.email && s.email.toLowerCase().includes(query)) ||
-                                  (s.agency && s.agency.toLowerCase().includes(query)) ||
+                                  (s.phone && String(s.phone).toLowerCase().includes(query)) ||
+                                  (s.course_title && s.course_title.toLowerCase().includes(query)) ||
                                   (s.cert_id && s.cert_id.toLowerCase().includes(query));
                     if (!match) return false;
                 }

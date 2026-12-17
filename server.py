@@ -47,6 +47,39 @@ def load_env_vault():
 
 load_env_vault()
 
+def _canonical_student_id_for_course(raw_email, raw_course_type, raw_id=''):
+    em = str(raw_email or raw_id or '').strip().lower()
+    for pfx in ('armed::', 'ccl-16::', 'ccl-8::', 'ccl-military::', 'ccl-refresher::', 'firearm-requal::', 'firearm-upgrade::'):
+        if em.startswith(pfx):
+            em = em[len(pfx):]
+    ct = str(raw_course_type or '').strip().lower()
+    rid_low = str(raw_id or '').strip().lower()
+    if ct in ('armed', 'armed-28') or rid_low.startswith('armed::'):
+        return f"armed::{em}", 'armed'
+    if ct in ('ccl-16', 'ccl-8', 'ccl-military', 'ccl-refresher', 'firearm-requal', 'firearm-upgrade'):
+        return f"{ct}::{em}", ct
+    for pfx in ('ccl-16', 'ccl-8', 'ccl-military', 'ccl-refresher', 'firearm-requal', 'firearm-upgrade'):
+        if rid_low.startswith(f"{pfx}::"):
+            return f"{pfx}::{em}", pfx
+    return em, 'unarmed'
+
+def _course_payment_label(ctype, is_paid, fallback_status=''):
+    if not is_paid:
+        return 'Pending Payment'
+    if fallback_status and 'paid' in str(fallback_status).lower():
+        return str(fallback_status)
+    labels = {
+        'armed': 'Paid $200 - Online Armed Security (28-Hr Tan Card)',
+        'ccl-16': 'Paid $200 - 16-Hour IL Concealed Carry Course',
+        'ccl-8': 'Paid $150 - 8-Hour IL Concealed Carry Course',
+        'ccl-military': 'Paid $125 - 8-Hour IL CCL (Military / LEO)',
+        'ccl-refresher': 'Paid $125 - 3-Hour IL CCL Refresher Course',
+        'firearm-requal': 'Paid $125 - Security Firearm Requalification',
+        'firearm-upgrade': 'Paid $75 - Security Firearm Upgrade Qualification',
+        'unarmed': 'Paid $50 - Online Unarmed Security (PERC)',
+    }
+    return labels.get(str(ctype or 'unarmed').lower(), 'Paid $50 - Online Unarmed Security (PERC)')
+
 def seed_from_cloud_json():
     try:
         if not os.path.exists(STUDENTS_JSON_PATH):
@@ -62,45 +95,65 @@ def seed_from_cloud_json():
         for s in students:
             raw_sid = str(s.get('id') or s.get('email') or '').strip()
             raw_em = str(s.get('email') or raw_sid).strip().lower()
-            is_armed_seed = (str(s.get('course_type') or '').lower() == 'armed') or bool(s.get('armed_range_session')) or raw_sid.lower().startswith('armed::')
-            sid = (f"armed::{raw_em}" if not raw_sid.lower().startswith('armed::') else raw_sid) if is_armed_seed else raw_sid
-            if is_armed_seed and raw_em:
-                cur.execute('DELETE FROM students WHERE LOWER(id) = LOWER(?)', (raw_em,))
+            raw_ct = str(s.get('course_type') or ('armed' if s.get('armed_range_session') else 'unarmed')).strip().lower()
+            sid, norm_ct = _canonical_student_id_for_course(raw_em, raw_ct, raw_sid)
+            is_armed_seed = (norm_ct == 'armed')
+            r_sess = s.get('armed_range_session') if isinstance(s.get('armed_range_session'), dict) else {}
+            r_date = str(s.get('range_qualification_date') or r_sess.get('dateFormatted') or r_sess.get('date') or '').strip()
+            phone_val = str(s.get('phone') or s.get('studentPhone') or r_sess.get('studentPhone') or '').strip()
+            in_person_done = 1 if (s.get('in_person_completed') or (isinstance(s.get('armed_cert_data'), dict) and s['armed_cert_data'].get('instructor_completed'))) else 0
+            in_person_done_at = str(s.get('in_person_completed_at') or '').strip()
+
             cur.execute('SELECT id FROM students WHERE LOWER(id) = LOWER(?)', (sid,))
             if not cur.fetchone():
                 cur.execute('''
                     INSERT INTO students (
-                        id, name, email, student_id, agency, is_paid, mfa_verified, mfa_verified_at,
+                        id, name, email, student_id, agency, course_type, phone,
+                        is_paid, mfa_verified, mfa_verified_at,
                         confirmation_email_sent, confirmation_email_sent_at,
                         reminder_email_sent, thank_you_email_sent,
+                        range_qualification_date, in_person_completed, in_person_completed_at,
                         created_at, last_active
                     )
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ''', (
                     sid,
                     s.get('name', 'Trainee Officer'),
-                    s.get('email', sid),
+                    raw_em or s.get('email', sid),
                     sid,
-                    s.get('agency', 'Platforms Security Services'),
-                    1 if s.get('is_paid') else 0,
+                    s.get('course_title') or s.get('agency', 'Platforms Security Services'),
+                    norm_ct,
+                    phone_val,
+                    1 if (s.get('is_paid') or s.get('armed_is_paid') or s.get('payment_verified')) else 0,
                     1 if s.get('mfa_verified') else 0,
                     s.get('mfa_verified_at'),
                     1 if (s.get('confirmation_email_sent') or s.get('is_paid')) else 0,
                     s.get('confirmation_email_sent_at') or s.get('created_at'),
                     1 if s.get('reminder_email_sent') else 0,
                     1 if (s.get('thank_you_email_sent') or s.get('cert_id') or s.get('armed_cert_id')) else 0,
+                    r_date,
+                    in_person_done,
+                    in_person_done_at,
                     s.get('created_at'),
                     s.get('last_active')
                 ))
-            if s.get('is_paid'):
+            if s.get('is_paid') or s.get('armed_is_paid'):
                 cur.execute("SELECT id FROM analytics_events WHERE event_type = 'payment_received' AND LOWER(student_id) = LOWER(?)", (sid,))
                 if not cur.fetchone():
                     cur.execute(
                         "INSERT INTO analytics_events (event_type, student_id, details, timestamp) VALUES ('payment_received', ?, ?, ?)",
                         (sid, s.get('payment_status') or 'Verified Stripe Payment', s.get('payment_date') or s.get('created_at') or '')
                     )
+            # Restore completed module count into progress rows so module bar stays accurate
+            mods_done = int(s.get('armed_completed_modules' if is_armed_seed and s.get('armed_completed_modules') is not None else 'completed_modules') or 0)
+            for lid in range(1, min(mods_done, 10) + 1):
+                cur.execute(
+                    'INSERT OR IGNORE INTO progress (student_id, lesson_id, study_done, scenario_done, quiz_done, updated_at) VALUES (?, ?, 1, 1, 1, ?)',
+                    (sid, lid, s.get('last_active') or s.get('created_at') or '')
+                )
             # Restore exam attempts
-            for a in s.get('attempts', []):
+            att_source = (s.get('armed_attempts') if is_armed_seed and s.get('armed_attempts') else s.get('attempts')) or []
+            for a in att_source:
                 cur.execute('SELECT id FROM exam_results WHERE student_id = ? AND attempt_number = ?', (sid, a.get('attempt_number', 1)))
                 if not cur.fetchone():
                     score_num = int(str(a.get('score', '0')).split('/')[0]) if '/' in str(a.get('score', '')) else int(a.get('score', 0))
@@ -116,27 +169,39 @@ def seed_from_cloud_json():
                         a.get('time_taken_seconds', 0),
                         a.get('date')
                     ))
-            # Restore issued certificates only (never fabricate a graduate certificate from an unsubmitted armed_cert_data draft)
-            acd = s.get('armed_cert_data') if isinstance(s.get('armed_cert_data'), dict) else {}
-            real_cid = str(s.get('cert_id') or s.get('armed_cert_id') or acd.get('cert_id') or '').strip()
+            # Restore issued certificates (encrypting any cert_data_json before storage)
+            acd = s.get('armed_cert_data') if (is_armed_seed and isinstance(s.get('armed_cert_data'), dict)) else (
+                s.get('unarmed_cert_data') if isinstance(s.get('unarmed_cert_data'), dict) else {}
+            )
+            real_cid = str(
+                (s.get('armed_cert_id') if is_armed_seed else s.get('cert_id'))
+                or s.get('cert_id')
+                or acd.get('cert_id')
+                or ''
+            ).strip()
             has_submitted_cert = bool(real_cid) and not real_cid.startswith('PTA-IL486-')
             if has_submitted_cert:
-                cert_json_str = json.dumps(acd) if acd else None
+                safe_acd = dict(acd) if acd else {}
+                cert_json_enc = encrypt_sensitive(json.dumps(safe_acd)) if safe_acd else None
+                instr_done_flag = 1 if (not is_armed_seed or safe_acd.get('instructor_completed') or in_person_done) else 0
                 cur.execute('SELECT id FROM certificates WHERE id = ? OR student_id = ?', (real_cid, sid))
                 if not cur.fetchone():
                     cur.execute('''
-                        INSERT INTO certificates (id, student_id, trainee_name, date_completed, issued_at, cert_data_json)
-                        VALUES (?, ?, ?, ?, ?, ?)
+                        INSERT INTO certificates (id, student_id, trainee_name, course_type, student_email, date_completed, issued_at, instructor_completed, cert_data_json)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                     ''', (
                         real_cid,
                         sid,
                         s.get('name', 'Trainee Officer'),
-                        s.get('cert_issued_at'),
-                        s.get('cert_issued_at'),
-                        cert_json_str
+                        norm_ct,
+                        raw_em,
+                        s.get('cert_issued_at') or safe_acd.get('date_completed') or safe_acd.get('trainee_date'),
+                        s.get('cert_issued_at') or safe_acd.get('submitted_at') or s.get('last_active'),
+                        instr_done_flag,
+                        cert_json_enc
                     ))
-                elif cert_json_str:
-                    cur.execute('UPDATE certificates SET cert_data_json = ? WHERE student_id = ?', (cert_json_str, sid))
+                elif cert_json_enc:
+                    cur.execute('UPDATE certificates SET cert_data_json = ?, instructor_completed = MAX(COALESCE(instructor_completed, 0), ?) WHERE student_id = ?', (cert_json_enc, instr_done_flag, sid))
         conn.commit()
         conn.close()
         print(f"[CLOUD SYNC] Seeded {len(students)} students from cloud data mirror.")
@@ -169,22 +234,22 @@ def sync_to_cloud_json():
             cert = cur.execute('SELECT * FROM certificates WHERE student_id = ?', (sid,)).fetchone()
             
             is_armed_row = str(sid or '').lower().startswith('armed::')
-            default_total_mods = 10
+            row_ct = (r['course_type'] if ('course_type' in r.keys() and r['course_type']) else ('armed' if is_armed_row else 'unarmed'))
+            is_online_ct = row_ct in ('armed', 'unarmed')
+            default_total_mods = 10 if is_online_ct else 0
             # Count modules
             mod_count = cur.execute('SELECT COUNT(*) as cnt FROM progress WHERE student_id = ? AND study_done = 1 AND scenario_done = 1 AND quiz_done = 1', (sid,)).fetchone()
-            completed_modules = mod_count['cnt'] if mod_count else (default_total_mods if cert else 0)
+            completed_modules = (mod_count['cnt'] if (mod_count and mod_count['cnt'] > 0) else (default_total_mods if cert and is_online_ct else 0)) if is_online_ct else 0
 
             students_list.append({
                 'id': r['id'],
                 'name': r['name'],
                 'email': r['email'],
+                'phone': r['phone'] if ('phone' in r.keys() and r['phone']) else None,
                 'agency': r['agency'],
-                'course_type': 'armed' if is_armed_row else 'unarmed',
+                'course_type': row_ct,
                 'is_paid': bool(r['is_paid']),
-                'payment_status': (
-                    'Paid $200 - Online Armed Security (28-Hr Tan Card)' if is_armed_row
-                    else 'Paid $50 - Online Unarmed Security (PERC)'
-                ) if r['is_paid'] else 'Pending Payment',
+                'payment_status': _course_payment_label(row_ct, bool(r['is_paid'])),
                 'payment_date': r['created_at'],
                 'completed_modules': completed_modules,
                 'total_modules': default_total_mods,
@@ -200,6 +265,9 @@ def sync_to_cloud_json():
                 'cert_id': cert['id'] if cert else None,
                 'cert_issued_at': cert['issued_at'] if cert else None,
                 'has_saved_cert_pdf': bool(cert and (('pdf_base64' in cert.keys() and cert['pdf_base64']) or ('cert_data_json' in cert.keys() and cert['cert_data_json']) or cert['trainee_name'])),
+                'range_qualification_date': r['range_qualification_date'] if ('range_qualification_date' in r.keys() and r['range_qualification_date']) else None,
+                'in_person_completed': bool(r['in_person_completed']) if ('in_person_completed' in r.keys() and r['in_person_completed']) else False,
+                'in_person_completed_at': r['in_person_completed_at'] if ('in_person_completed_at' in r.keys() and r['in_person_completed_at']) else None,
                 'created_at': r['created_at'],
                 'last_active': r['last_active'],
                 'confirmation_email_sent': bool(r['confirmation_email_sent']) if 'confirmation_email_sent' in r.keys() else False,
@@ -470,24 +538,75 @@ def sync_roster_from_google_sheets(force=False):
         conn.row_factory = sqlite3.Row
         cur = conn.cursor()
 
-        # 1. Fetch Students sheet
+        # 1. Fetch Students sheet (expanding dual-course Unarmed + Armed student rows into two distinct course records)
         with urllib.request.urlopen(f"{gw_url}?action=students&secret={gw_sec}", timeout=10) as resp:
             s_data = json.loads(resp.read().decode('utf-8'))
-        for s in (s_data.get('students') or []):
-            em = str(s.get('email') or s.get('id') or '').strip().lower()
+        expanded_gs_rows = []
+        for raw_s in (s_data.get('students') or []):
+            has_armed_data = bool(
+                raw_s.get('armed_is_paid') or raw_s.get('armed_range_session')
+                or raw_s.get('armed_cert_data') or raw_s.get('armed_cert_id')
+                or str(raw_s.get('course_type') or '').lower() == 'armed'
+            )
+            unarmed_cid = raw_s.get('unarmed_cert_id') or (raw_s.get('cert_id') if str(raw_s.get('cert_id') or '').startswith('PTA-IL-202') else None)
+            has_unarmed_also = has_armed_data and bool(raw_s.get('unarmed_is_paid') or unarmed_cid or raw_s.get('unarmed_cert_data'))
+            if has_unarmed_also:
+                unarmed_copy = dict(raw_s)
+                unarmed_copy['id'] = str(raw_s.get('email') or '').strip().lower()
+                unarmed_copy['course_type'] = 'unarmed'
+                unarmed_copy['course_title'] = '20-Hour Online Unarmed Security Course'
+                unarmed_copy['is_paid'] = True
+                unarmed_copy['armed_is_paid'] = False
+                unarmed_copy['armed_range_session'] = None
+                unarmed_copy['armed_cert_data'] = None
+                unarmed_copy['armed_cert_id'] = None
+                unarmed_copy['range_qualification_date'] = ''
+                unarmed_copy['cert_id'] = unarmed_cid
+                unarmed_copy['completed_modules'] = int(raw_s.get('unarmed_completed_modules') or (10 if unarmed_cid else raw_s.get('completed_modules') or 0))
+                unarmed_copy['attempts'] = raw_s.get('unarmed_attempts') or raw_s.get('attempts') or []
+                expanded_gs_rows.append(unarmed_copy)
+
+                armed_copy = dict(raw_s)
+                armed_copy['course_type'] = 'armed'
+                armed_copy['course_title'] = '28-Hour Online Armed Security Course'
+                armed_copy['cert_id'] = raw_s.get('armed_cert_id') or (raw_s.get('armed_cert_data') or {}).get('cert_id')
+                expanded_gs_rows.append(armed_copy)
+            else:
+                expanded_gs_rows.append(raw_s)
+
+        for s in expanded_gs_rows:
+            raw_sid = str(s.get('id') or '').strip()
+            em = str(s.get('email') or raw_sid or '').strip().lower()
+            for pfx in ('armed::', 'ccl-16::', 'ccl-8::', 'ccl-military::', 'ccl-refresher::', 'firearm-requal::', 'firearm-upgrade::'):
+                if em.startswith(pfx):
+                    em = em[len(pfx):]
             nm = str(s.get('name') or '').replace('  ', ' ').strip()
             if not em or '@' not in em or is_fake_or_test_identity(em, nm):
                 continue
-            ctype = str(s.get('course_type') or 'unarmed').strip().lower()
-            is_armed_s = (ctype == 'armed') or bool(s.get('armed_range_session')) or str(s.get('id') or '').lower().startswith('armed::')
-            sid = f"armed::{em}" if is_armed_s else em
-            is_paid_val = 1 if (s.get('armed_is_paid') or s.get('is_paid') or s.get('payment_verified')) else 0
+            # Skip partial email-flag-only stub rows that lack both name and course_type
+            if not nm and not s.get('course_type'):
+                continue
+            raw_ct = str(s.get('course_type') or ('armed' if s.get('armed_range_session') else 'unarmed')).strip().lower()
+            sid, ctype = _canonical_student_id_for_course(em, raw_ct, raw_sid)
+            is_armed_s = (ctype == 'armed')
+            is_paid_val = 1 if (s.get('armed_is_paid') or s.get('is_paid') or s.get('payment_verified') or 'paid' in str(s.get('payment_status') or '').lower()) else 0
             r_sess = s.get('armed_range_session') if isinstance(s.get('armed_range_session'), dict) else {}
-            r_date = str(s.get('range_qualification_date') or r_sess.get('date') or r_sess.get('dateFormatted') or '').strip()
+            r_date = str(s.get('range_qualification_date') or r_sess.get('dateFormatted') or r_sess.get('date') or '').strip()
+            phone_val = str(s.get('phone') or s.get('studentPhone') or r_sess.get('studentPhone') or '').strip()
+            in_person_done = 1 if (s.get('in_person_completed') or (isinstance(s.get('armed_cert_data'), dict) and s['armed_cert_data'].get('instructor_completed'))) else 0
+            in_person_done_at = str(s.get('in_person_completed_at') or '').strip()
             agency_val = str(s.get('course_title') or s.get('agency') or 'Platforms Training Academy').strip()
             conf_sent_val = 1 if (s.get('confirmation_email_sent') or is_paid_val) else 0
             rem_sent_val = 1 if s.get('reminder_email_sent') else 0
             ty_sent_val = 1 if s.get('thank_you_email_sent') else 0
+
+            # Clean up legacy mis-keyed unarmed row if this student only enrolled in an in-person CCL/Requal course
+            if ctype not in ('unarmed', 'armed'):
+                cur.execute(
+                    "DELETE FROM students WHERE LOWER(id) = LOWER(?) AND COALESCE(course_type, 'unarmed') = 'unarmed' AND NOT EXISTS (SELECT 1 FROM certificates c WHERE LOWER(c.student_id) = LOWER(?))",
+                    (em, em)
+                )
+
             existing = cur.execute('SELECT id, is_paid, range_qualification_date FROM students WHERE LOWER(id) = LOWER(?)', (sid,)).fetchone()
             if existing:
                 cur.execute('''
@@ -495,31 +614,67 @@ def sync_roster_from_google_sheets(force=False):
                     SET name = COALESCE(NULLIF(?, ''), name),
                         email = ?,
                         agency = COALESCE(NULLIF(?, ''), agency),
+                        course_type = COALESCE(NULLIF(?, ''), course_type),
+                        phone = COALESCE(NULLIF(?, ''), phone),
                         is_paid = CASE WHEN is_paid = 1 OR ? = 1 THEN 1 ELSE 0 END,
                         confirmation_email_sent = CASE WHEN confirmation_email_sent = 1 OR ? = 1 THEN 1 ELSE 0 END,
                         reminder_email_sent = CASE WHEN reminder_email_sent = 1 OR ? = 1 THEN 1 ELSE 0 END,
                         thank_you_email_sent = CASE WHEN thank_you_email_sent = 1 OR ? = 1 THEN 1 ELSE 0 END,
                         range_qualification_date = COALESCE(NULLIF(?, ''), range_qualification_date),
+                        in_person_completed = CASE WHEN in_person_completed = 1 OR ? = 1 THEN 1 ELSE 0 END,
+                        in_person_completed_at = COALESCE(NULLIF(?, ''), in_person_completed_at),
                         last_active = COALESCE(NULLIF(?, ''), last_active)
                     WHERE LOWER(id) = LOWER(?)
-                ''', (nm, em, agency_val, is_paid_val, conf_sent_val, rem_sent_val, ty_sent_val, r_date, s.get('last_active') or now_str, sid))
+                ''', (nm, em, agency_val, ctype, phone_val, is_paid_val, conf_sent_val, rem_sent_val, ty_sent_val, r_date, in_person_done, in_person_done_at, s.get('last_active') or now_str, sid))
             else:
                 cur.execute('''
                     INSERT INTO students (
-                        id, name, email, student_id, agency, is_paid, is_admin,
+                        id, name, email, student_id, agency, course_type, phone, is_paid, is_admin,
                         mfa_verified, confirmation_email_sent, reminder_email_sent, thank_you_email_sent,
-                        range_qualification_date, created_at, last_active
-                    ) VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?)
+                        range_qualification_date, in_person_completed, in_person_completed_at, created_at, last_active
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ''', (
-                    sid, nm or 'Student Officer', em, sid, agency_val, is_paid_val,
+                    sid, nm or em.split('@')[0], em, sid, agency_val, ctype, phone_val, is_paid_val,
                     1 if s.get('mfa_verified') else 0,
                     conf_sent_val,
                     rem_sent_val,
                     ty_sent_val,
                     r_date,
+                    in_person_done,
+                    in_person_done_at,
                     s.get('created_at') or now_str,
                     s.get('last_active') or now_str
                 ))
+
+            # Sync completed online modules, exam attempts, and certificates from Google Sheets into SQLite
+            if ctype in ('unarmed', 'armed'):
+                mods_done = int(s.get('armed_completed_modules' if is_armed_s and s.get('armed_completed_modules') is not None else 'completed_modules') or 0)
+                for lid in range(1, min(mods_done, 10) + 1):
+                    cur.execute(
+                        'INSERT OR IGNORE INTO progress (student_id, lesson_id, study_done, scenario_done, quiz_done, updated_at) VALUES (?, ?, 1, 1, 1, ?)',
+                        (sid, lid, s.get('last_active') or now_str)
+                    )
+                att_list = (s.get('armed_attempts') if is_armed_s and s.get('armed_attempts') else s.get('attempts')) or []
+                for a in att_list:
+                    att_num = int(a.get('attempt_number') or 1)
+                    if not cur.execute('SELECT id FROM exam_results WHERE student_id = ? AND attempt_number = ?', (sid, att_num)).fetchone():
+                        sc_num = int(str(a.get('score', '0')).split('/')[0]) if '/' in str(a.get('score', '')) else int(a.get('score') or 0)
+                        cur.execute(
+                            'INSERT INTO exam_results (student_id, attempt_number, score, total_questions, percentage, passed, time_taken_seconds, completed_at) VALUES (?, ?, ?, 50, ?, ?, ?, ?)',
+                            (sid, att_num, sc_num, int(a.get('percentage') or 0), 1 if a.get('passed') else 0, int(a.get('time_taken_seconds') or 0), a.get('date') or now_str)
+                        )
+                acd = s.get('armed_cert_data') if (is_armed_s and isinstance(s.get('armed_cert_data'), dict)) else (
+                    s.get('unarmed_cert_data') if isinstance(s.get('unarmed_cert_data'), dict) else {}
+                )
+                real_cid = str((s.get('armed_cert_id') if is_armed_s else s.get('cert_id')) or s.get('cert_id') or acd.get('cert_id') or '').strip()
+                if real_cid and not real_cid.startswith('PTA-IL486-'):
+                    cert_json_enc = encrypt_sensitive(json.dumps(acd)) if acd else None
+                    instr_done_flag = 1 if (not is_armed_s or acd.get('instructor_completed') or in_person_done) else 0
+                    if not cur.execute('SELECT id FROM certificates WHERE id = ? OR student_id = ?', (real_cid, sid)).fetchone():
+                        cur.execute(
+                            'INSERT INTO certificates (id, student_id, trainee_name, course_type, student_email, date_completed, issued_at, instructor_completed, cert_data_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                            (real_cid, sid, nm or em, ctype, em, s.get('cert_issued_at') or acd.get('date_completed') or acd.get('trainee_date') or '', s.get('cert_issued_at') or acd.get('submitted_at') or now_str, instr_done_flag, cert_json_enc)
+                        )
             if is_paid_val:
                 pay_chk = cur.execute("SELECT id FROM analytics_events WHERE event_type = 'payment_received' AND LOWER(student_id) = LOWER(?) LIMIT 1", (sid,)).fetchone()
                 if not pay_chk:
@@ -735,7 +890,7 @@ def filter_outbound_recipients(to_emails, subject):
     return allowed, skipped_reasons
 
 def push_student_email_flags_to_google_sheets(email_addr, flags_dict):
-    """Persist automated email flags directly to Google Sheets so Render cold-starts never re-attempt them."""
+    """Persist automated email flags to Google Sheets WITHOUT clobbering existing student fields."""
     nk = normalize_email_address(email_addr)
     if not nk or '@' not in nk or not flags_dict:
         return
@@ -744,23 +899,32 @@ def push_student_email_flags_to_google_sheets(email_addr, flags_dict):
         return
     try:
         import urllib.request
-        payload = {
-            'action': 'upsert_student',
-            'secret': cfg['secret'],
-            'student': {
-                'id': nk,
-                'email': nk,
-                **flags_dict
+        with urllib.request.urlopen(f"{cfg['url']}?action=students&secret={cfg['secret']}", timeout=8) as resp:
+            s_data = json.loads(resp.read().decode('utf-8'))
+        matched_rows = []
+        for row in (s_data.get('students') or []):
+            rem = normalize_email_address(row.get('email') or row.get('id') or '')
+            for pfx in ('armed::', 'ccl-16::', 'ccl-8::', 'ccl-military::', 'ccl-refresher::', 'firearm-requal::', 'firearm-upgrade::'):
+                if rem.startswith(pfx):
+                    rem = rem[len(pfx):]
+            if rem == nk and row.get('name') and row.get('course_type'):
+                matched_rows.append(row)
+        # Never send a bare partial stub if no complete student record exists in Google Sheets
+        for existing_row in matched_rows:
+            merged_student = {**existing_row, **flags_dict}
+            payload = {
+                'action': 'upsert_student',
+                'secret': cfg['secret'],
+                'student': merged_student
             }
-        }
-        req = urllib.request.Request(
-            cfg['url'],
-            data=json.dumps(payload).encode('utf-8'),
-            headers={'Content-Type': 'application/json'},
-            method='POST'
-        )
-        with urllib.request.urlopen(req, timeout=10) as _:
-            pass
+            req = urllib.request.Request(
+                cfg['url'],
+                data=json.dumps(payload).encode('utf-8'),
+                headers={'Content-Type': 'application/json'},
+                method='POST'
+            )
+            with urllib.request.urlopen(req, timeout=10) as _:
+                pass
     except Exception as e:
         print(f"[GSHEETS EMAIL FLAG SYNC NOTE] {e}")
 
@@ -1995,8 +2159,10 @@ def ensure_mongodb_indexes(mdb):
     except Exception:
         pass
 
+_MONGO_LAST_FAIL_TS = 0.0
+
 def get_mongo_db(force_reconnect=False):
-    global _MONGO_CLIENT, _MONGO_URI_CACHED, _MONGO_LAST_ERROR
+    global _MONGO_CLIENT, _MONGO_URI_CACHED, _MONGO_LAST_ERROR, _MONGO_LAST_FAIL_TS
     if not PYMONGO_AVAILABLE:
         _MONGO_LAST_ERROR = 'pymongo driver not installed'
         return None, _MONGO_LAST_ERROR
@@ -2006,6 +2172,10 @@ def get_mongo_db(force_reconnect=False):
     if not uri:
         _MONGO_LAST_ERROR = 'MONGODB_URI not configured yet'
         return None, _MONGO_LAST_ERROR
+    import time
+    now_ts = time.time()
+    if not force_reconnect and _MONGO_CLIENT is None and (now_ts - _MONGO_LAST_FAIL_TS) < 60.0:
+        return None, _MONGO_LAST_ERROR or 'MongoDB temporarily unreachable (cooldown)'
     try:
         if force_reconnect or _MONGO_CLIENT is None or _MONGO_URI_CACHED != uri:
             if _MONGO_CLIENT is not None:
@@ -2013,13 +2183,18 @@ def get_mongo_db(force_reconnect=False):
                     _MONGO_CLIENT.close()
                 except Exception:
                     pass
-            _MONGO_CLIENT = MongoClient(uri, serverSelectionTimeoutMS=4500, connectTimeoutMS=4500)
-            _MONGO_CLIENT.admin.command('ping')
+                _MONGO_CLIENT = None
+            candidate = MongoClient(uri, serverSelectionTimeoutMS=2500, connectTimeoutMS=2500)
+            candidate.admin.command('ping')
+            _MONGO_CLIENT = candidate
             _MONGO_URI_CACHED = uri
+            _MONGO_LAST_FAIL_TS = 0.0
             ensure_mongodb_indexes(_MONGO_CLIENT[db_name])
         _MONGO_LAST_ERROR = None
         return _MONGO_CLIENT[db_name], None
     except Exception as e:
+        _MONGO_CLIENT = None
+        _MONGO_LAST_FAIL_TS = now_ts
         _MONGO_LAST_ERROR = str(e)
         return None, str(e)
 
@@ -2441,6 +2616,10 @@ def init_db():
         pass
 
     for col_def in [
+        "course_type TEXT DEFAULT 'unarmed'",
+        'phone TEXT',
+        'in_person_completed INTEGER DEFAULT 0',
+        'in_person_completed_at TEXT',
         'confirmation_email_sent INTEGER DEFAULT 0',
         'confirmation_email_sent_at TEXT',
         'reminder_email_sent INTEGER DEFAULT 0',
@@ -3429,6 +3608,7 @@ def test_smtp_route():
 
 # 3. List All Students (for Admin Dashboard)
 @app.route('/api/students', methods=['GET'])
+@app.route('/api/admin/students', methods=['GET'])
 def list_students():
     sync_roster_from_google_sheets()
     db = get_db()
@@ -3491,22 +3671,29 @@ def list_students():
             (r['cert_instructor_completed'] if 'cert_instructor_completed' in r.keys() else 0)
             or (armed_cert_obj and armed_cert_obj.get('instructor_completed'))
         )
-        armed_pending_instructor = bool(is_armed_row and not instructor_done)
+        row_ct = (r['course_type'] if ('course_type' in r.keys() and r['course_type']) else ('armed' if is_armed_row else 'unarmed'))
+        is_online_ct = row_ct in ('armed', 'unarmed')
+        in_person_done_val = bool(
+            (r['in_person_completed'] if ('in_person_completed' in r.keys() and r['in_person_completed']) else 0)
+            or instructor_done
+        )
+        armed_pending_instructor = bool((is_armed_row or not is_online_ct) and not in_person_done_val)
 
         students.append({
             'id': r['id'],
             'name': r['name'],
             'email': r['email'],
+            'phone': r['phone'] if ('phone' in r.keys() and r['phone']) else None,
             'agency': r['agency'],
-            'course_type': 'armed' if is_armed_row else 'unarmed',
+            'course_type': row_ct,
+            'is_online_course': is_online_ct,
             'armed_pending_instructor': armed_pending_instructor,
-            'payment_status': (
-                'Paid $200 - Online Armed Security (28-Hr Tan Card)' if is_armed_row
-                else 'Paid $50 - Online Unarmed Security (PERC)'
-            ) if r['is_paid'] else 'Pending Payment',
+            'in_person_completed': in_person_done_val,
+            'in_person_completed_at': r['in_person_completed_at'] if ('in_person_completed_at' in r.keys() and r['in_person_completed_at']) else None,
+            'payment_status': _course_payment_label(row_ct, bool(r['is_paid'])),
             'is_paid': True if TEMPORARY_PAYWALL_DISABLED else bool(r['is_paid']),
-            'completed_modules': r['completed_modules'],
-            'total_modules': 10,
+            'completed_modules': r['completed_modules'] if is_online_ct else 0,
+            'total_modules': 10 if is_online_ct else 0,
             'exam_attempts': len(exams),
             'best_score': best_score,
             'latest_score': latest_exam['percentage'] if latest_exam else None,
@@ -3580,6 +3767,13 @@ def admin_mark_student_complete():
     else:
         comp_map.pop(key, None)
     cur.execute("INSERT OR REPLACE INTO app_settings (key, value) VALUES ('in_person_completed_map', ?)", (json.dumps(comp_map),))
+    canonical_sid, _ = _canonical_student_id_for_course(email, course_type, student_id)
+    cur.execute(
+        '''UPDATE students
+           SET in_person_completed = ?, in_person_completed_at = ?
+           WHERE LOWER(id) = LOWER(?) OR LOWER(id) = LOWER(?)''',
+        (1 if completed else 0, completed_at, canonical_sid, student_id or canonical_sid)
+    )
     db.commit()
 
     # Also update matching calendar reservation if present
