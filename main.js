@@ -80,7 +80,7 @@ const COURSE_DATABASE = {
         title: "SECURITY FIREARM UPGRADE QUALIFICATION",
         category: "Armed Security Extra Weapon Endorsement ($75 / Extra Weapon)",
         price: "$75.00 / extra weapon",
-        stripeUrl: "https://buy.stripe.com/cNidR9gVm5E71Mo8ik9oc03",
+        stripeUrl: "https://buy.stripe.com/6oU8wP7kMgiL62E9mo9oc09",
         duration: "Range Qualification Session (Limited Instruction)",
         location: "Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)",
         rangeNote: "$75 per extra weapon — ammo, targets, and range fees are included. Primarily a range qualification with limited instruction; students are expected to have taken the Armed Security course or already be able to safely operate the platform being added.",

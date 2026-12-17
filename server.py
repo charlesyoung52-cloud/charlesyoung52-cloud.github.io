@@ -1135,7 +1135,7 @@ COURSE_CATALOG_META = {
         'short_price': '$75',
         'online': False,
         'location': 'Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)',
-        'stripe_link': 'cNidR9gVm5E71Mo8ik9oc03',
+        'stripe_link': '6oU8wP7kMgiL62E9mo9oc09',
     },
     'ccl-16': {
         'id': 'ccl-16',
