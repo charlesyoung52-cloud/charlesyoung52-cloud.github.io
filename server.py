@@ -1136,6 +1136,7 @@ COURSE_CATALOG_META = {
         'online': False,
         'location': 'Eagle Sports Range (5900 W 159th St, Oak Forest, IL 60452)',
         'stripe_link': '6oU8wP7kMgiL62E9mo9oc09',
+        'stripe_links': ['6oU8wP7kMgiL62E9mo9oc09', '5kQeVd6gI5E7bmYaqs9oc0a', '28E14n6gI9Un76IfKM9oc0b', '00w8wP8oQfeH0IkgOQ9oc0c'],
     },
     'ccl-16': {
         'id': 'ccl-16',
@@ -1202,7 +1203,8 @@ def resolve_course_meta(course_key="", student_id="", payment_token=""):
     if ck in alias_map:
         return COURSE_CATALOG_META[alias_map[ck]]
     for meta in COURSE_CATALOG_META.values():
-        if meta['stripe_link'].lower() in ck or meta['title'].lower() == ck:
+        all_links = [meta['stripe_link']] + list(meta.get('stripe_links') or [])
+        if any(lnk.lower() in ck for lnk in all_links) or meta['title'].lower() == ck:
             return meta
     if 'requal' in ck:
         return COURSE_CATALOG_META['firearm-requal']
@@ -4361,7 +4363,8 @@ def stripe_checkout_webhook():
 
     matched_meta = None
     for cid_key, c_meta in COURSE_CATALOG_META.items():
-        if cid_key in hint or c_meta['stripe_link'].lower() in hint:
+        all_links = [c_meta['stripe_link']] + list(c_meta.get('stripe_links') or [])
+        if cid_key in hint or any(lnk.lower() in hint for lnk in all_links):
             matched_meta = c_meta
             break
     if not matched_meta:

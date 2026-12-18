@@ -803,6 +803,48 @@
                     </label>
                     <input type="text" id="book-armed-voucher-id" class="booking-form-input" placeholder="Online Certificate / Voucher ID (e.g. PTA-IL-ARMED-...) — optional if same email" oninput="syncArmedBookingPaymentUI()" style="font-size:0.92rem; padding:8px 10px;">
                 </div>
+                <div class="booking-form-group" id="upgrade-weapons-group" style="display:none; background:rgba(212,175,55,0.08); border:1px solid rgba(212,175,55,0.4); border-radius:8px; padding:12px 14px;">
+                    <label style="display:block; font-size:0.9rem; font-weight:700; color:#e5c158; margin-bottom:4px;">
+                        <i class="fas fa-crosshairs"></i> Select Weapon Platform(s) to Upgrade ($75 Each) *
+                    </label>
+                    <p style="font-size:0.8rem; color:#cbd5e1; margin:0 0 10px 0;">
+                        Check all platforms you are qualifying on. Total updates automatically at $75 per weapon (ammo, targets &amp; range fees included).
+                    </p>
+                    <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px;">
+                        <label style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 11px; background:#0d1016; border:1px solid rgba(255,255,255,0.14); border-radius:6px; cursor:pointer; font-size:0.9rem; color:#fff; font-weight:600; margin:0;">
+                            <span style="display:flex; align-items:center; gap:8px;">
+                                <input type="checkbox" class="upgrade-weapon-chk" value="Revolver" onchange="syncUpgradeWeaponsUI()" style="width:16px; height:16px; accent-color:#d4af37;">
+                                Revolver
+                            </span>
+                            <span style="color:#d4af37; font-size:0.82rem; font-weight:700;">$75</span>
+                        </label>
+                        <label style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 11px; background:#0d1016; border:1px solid rgba(255,255,255,0.14); border-radius:6px; cursor:pointer; font-size:0.9rem; color:#fff; font-weight:600; margin:0;">
+                            <span style="display:flex; align-items:center; gap:8px;">
+                                <input type="checkbox" class="upgrade-weapon-chk" value="Semi" onchange="syncUpgradeWeaponsUI()" style="width:16px; height:16px; accent-color:#d4af37;">
+                                Semi
+                            </span>
+                            <span style="color:#d4af37; font-size:0.82rem; font-weight:700;">$75</span>
+                        </label>
+                        <label style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 11px; background:#0d1016; border:1px solid rgba(255,255,255,0.14); border-radius:6px; cursor:pointer; font-size:0.9rem; color:#fff; font-weight:600; margin:0;">
+                            <span style="display:flex; align-items:center; gap:8px;">
+                                <input type="checkbox" class="upgrade-weapon-chk" value="Rifle" onchange="syncUpgradeWeaponsUI()" style="width:16px; height:16px; accent-color:#d4af37;">
+                                Rifle
+                            </span>
+                            <span style="color:#d4af37; font-size:0.82rem; font-weight:700;">$75</span>
+                        </label>
+                        <label style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 11px; background:#0d1016; border:1px solid rgba(255,255,255,0.14); border-radius:6px; cursor:pointer; font-size:0.9rem; color:#fff; font-weight:600; margin:0;">
+                            <span style="display:flex; align-items:center; gap:8px;">
+                                <input type="checkbox" class="upgrade-weapon-chk" value="Shotgun" onchange="syncUpgradeWeaponsUI()" style="width:16px; height:16px; accent-color:#d4af37;">
+                                Shotgun
+                            </span>
+                            <span style="color:#d4af37; font-size:0.82rem; font-weight:700;">$75</span>
+                        </label>
+                    </div>
+                    <div id="upgrade-weapons-total-bar" style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; padding-top:9px; border-top:1px solid rgba(212,175,55,0.28); font-size:0.92rem;">
+                        <span id="upgrade-weapons-selected-label" style="color:#cbd5e1;">Select at least 1 weapon platform</span>
+                        <strong id="upgrade-weapons-total-price" style="color:#e5c158; font-size:1.08rem;">Total: $0</strong>
+                    </div>
+                </div>
                 <div class="booking-form-group">
                     <label for="book-student-notes">Notes (Optional)</label>
                     <input type="text" id="book-student-notes" class="booking-form-input" placeholder="Handgun platform preference (Semi-Auto / Revolver) or notes">
@@ -887,9 +929,54 @@
             "ccl-refresher": "https://buy.stripe.com/cNicN58oQd6z3Uw9mo9oc07"
         };
 
-        function getCourseStripeUrl(courseId) {
+        const FIREARM_UPGRADE_STRIPE_LINKS = {
+            1: "https://buy.stripe.com/6oU8wP7kMgiL62E9mo9oc09",
+            2: "https://buy.stripe.com/5kQeVd6gI5E7bmYaqs9oc0a",
+            3: "https://buy.stripe.com/28E14n6gI9Un76IfKM9oc0b",
+            4: "https://buy.stripe.com/00w8wP8oQfeH0IkgOQ9oc0c"
+        };
+
+        function getCourseStripeUrl(courseId, weaponQty) {
+            if (courseId === 'firearm-upgrade') {
+                const q = Math.min(4, Math.max(1, Number(weaponQty) || 1));
+                return FIREARM_UPGRADE_STRIPE_LINKS[q] || STRIPE_PAYMENT_LINKS['firearm-upgrade'];
+            }
             const c = (calendarData.courses && calendarData.courses[courseId]) || {};
             return c.stripeUrl || STRIPE_PAYMENT_LINKS[courseId] || '#';
+        }
+
+        function getSelectedUpgradeWeapons() {
+            return Array.from(document.querySelectorAll('.upgrade-weapon-chk:checked')).map(el => el.value);
+        }
+
+        function syncUpgradeWeaponsUI() {
+            const sessionId = document.getElementById('book-session-id').value;
+            const session = (calendarData.sessions || []).find(s => s.id === sessionId);
+            if (!session || session.courseId !== 'firearm-upgrade') return;
+            const selected = getSelectedUpgradeWeapons();
+            const count = selected.length;
+            const total = count * 75;
+            const labelEl = document.getElementById('upgrade-weapons-selected-label');
+            const totalEl = document.getElementById('upgrade-weapons-total-price');
+            const summaryPriceEl = document.getElementById('booking-modal-summary-price');
+            const submitBtn = document.getElementById('book-submit-btn');
+
+            if (labelEl) {
+                labelEl.innerHTML = count > 0
+                    ? `Selected (${count}): <strong style="color:#fff;">${selected.join(', ')}</strong>`
+                    : `<span style="color:#fca5a5;">Select at least 1 weapon platform</span>`;
+            }
+            if (totalEl) {
+                totalEl.textContent = count > 0 ? `Total: $${total}` : 'Total: $0';
+            }
+            if (summaryPriceEl) {
+                summaryPriceEl.textContent = count > 0 ? `$${total} (${count} × $75)` : '$75 / Weapon';
+            }
+            if (submitBtn) {
+                submitBtn.innerHTML = count > 0
+                    ? `<i class="fas fa-credit-card"></i> Continue to Payment ($${total})`
+                    : `<i class="fas fa-credit-card"></i> Select Weapon(s) to Continue`;
+            }
         }
 
         let calendarData = { courses: {}, sessions: [] };
@@ -1182,13 +1269,18 @@
                         const clsDate = (savedBk && savedBk.date) || '';
                         const clsLoc = (savedBk && savedBk.location) || cPaid.location || '';
 
+                        const paidQty = Math.min(4, Math.max(1, Number(params.get('qty') || (savedBk && savedBk.weaponQty) || 1)));
+                        const resolvedPaidPrice = (paidCourseId === 'firearm-upgrade')
+                            ? (`$${paidQty * 75}` + (savedBk && savedBk.selectedWeapons && savedBk.selectedWeapons.length ? ` (${savedBk.selectedWeapons.join(', ')})` : ''))
+                            : ((savedBk && savedBk.price) || cPaid.price || '$200');
+
                         await syncCalendarStudentToGoogleSheets({
                             studentName: stName,
                             studentEmail: stEmail,
                             studentPhone: stPhone,
                             courseId: paidCourseId,
                             courseTitle: cPaid.title || (savedBk && savedBk.courseTitle) || paidCourseId,
-                            price: cPaid.price || (savedBk && savedBk.price) || '$200',
+                            price: resolvedPaidPrice,
                             date: clsDate || 'Next Scheduled Session',
                             reservationId: resId || stripeRef,
                             isPaid: true
@@ -1653,6 +1745,10 @@ Location: ${clsLoc}`
             const submitBtn = document.getElementById('book-submit-btn');
             if (!submitBtn) return;
 
+            if (session.courseId === 'firearm-upgrade') {
+                syncUpgradeWeaponsUI();
+                return;
+            }
             if (session.courseId === 'armed-28' && ((chk && chk.checked) || voucherVal.startsWith('PTA-IL-ARMED') || voucherVal.startsWith('PTA-ARMED-'))) {
                 submitBtn.innerHTML = `<i class="fas fa-check-circle"></i> Reserve Included Range Seat ($0 Due)`;
             } else {
@@ -1672,13 +1768,23 @@ Location: ${clsLoc}`
             summary.innerHTML = `
                 <div style="display:flex; justify-content:space-between; align-items:baseline; gap:10px;">
                     <strong style="color:#fff; font-size:1.05rem;">${session.title}</strong>
-                    <strong style="color:#d4af37; font-size:1.15rem;">${session.courseId === 'armed-28' ? priceDisplay + ' (Included w/ Online Course)' : priceDisplay}</strong>
+                    <strong id="booking-modal-summary-price" style="color:#d4af37; font-size:1.15rem;">${session.courseId === 'armed-28' ? priceDisplay + ' (Included w/ Online Course)' : priceDisplay}</strong>
                 </div>
                 <div style="margin-top:6px; font-size:0.92rem; color:#ffffff; line-height:1.5;">
                     <div><i class="fas fa-calendar-day" style="color:#d4af37; margin-right:6px;"></i> <strong>${formatDateSpan(session.date, session.endDate)}</strong> &bull; ${session.time}</div>
                     <div><i class="fas fa-location-dot" style="color:#d4af37; margin-right:6px;"></i> ${session.location}</div>
                 </div>
             `;
+
+            const upgradeGroup = document.getElementById('upgrade-weapons-group');
+            if (upgradeGroup) {
+                if (session.courseId === 'firearm-upgrade') {
+                    upgradeGroup.style.display = 'block';
+                    document.querySelectorAll('.upgrade-weapon-chk').forEach(c => { c.checked = false; });
+                } else {
+                    upgradeGroup.style.display = 'none';
+                }
+            }
 
             const armedGroup = document.getElementById('armed-paid-voucher-group');
             const armedChk = document.getElementById('book-armed-already-paid');
@@ -1734,7 +1840,26 @@ Location: ${clsLoc}`
 
             const session = (calendarData.sessions || []).find(s => s.id === sessionId);
             if (!session) return;
-            const stripeUrl = getCourseStripeUrl(session.courseId);
+
+            let selectedUpgradeWeapons = [];
+            let upgradeQty = 1;
+            let upgradeTotalStr = '';
+            if (session.courseId === 'firearm-upgrade') {
+                selectedUpgradeWeapons = getSelectedUpgradeWeapons();
+                if (selectedUpgradeWeapons.length === 0) {
+                    if (fb) {
+                        fb.style.display = 'block';
+                        fb.style.background = 'rgba(239, 68, 68, 0.14)';
+                        fb.style.border = '1px solid #ef4444';
+                        fb.style.color = '#fecaca';
+                        fb.innerHTML = '<strong><i class="fas fa-exclamation-triangle"></i> Please select at least one weapon platform</strong> (Revolver, Semi, Rifle, or Shotgun) at $75 each.';
+                    }
+                    return;
+                }
+                upgradeQty = selectedUpgradeWeapons.length;
+                upgradeTotalStr = `$${upgradeQty * 75} (${upgradeQty} ${upgradeQty === 1 ? 'Weapon' : 'Weapons'}: ${selectedUpgradeWeapons.join(', ')})`;
+            }
+            const stripeUrl = getCourseStripeUrl(session.courseId, upgradeQty);
 
             const armedChk = document.getElementById('book-armed-already-paid');
             const armedVoucher = ((document.getElementById('book-armed-voucher-id') || {}).value || '').trim();
@@ -1759,7 +1884,9 @@ Location: ${clsLoc}`
 
             const combinedNotes = isPaidOnlineArmed
                 ? `[ONLINE ARMED PAID${armedVoucher ? ' • Voucher: ' + armedVoucher : ''}] ${notes}`.trim()
-                : notes;
+                : (session.courseId === 'firearm-upgrade'
+                    ? `[UPGRADE WEAPONS (${upgradeQty}): ${selectedUpgradeWeapons.join(', ')} — $${upgradeQty * 75}] ${notes}`.trim()
+                    : notes);
 
             const courseObj = (calendarData.courses && calendarData.courses[session.courseId]) || {};
             const resolvedLocation = session.location || courseObj.location || (
@@ -1776,7 +1903,7 @@ Location: ${clsLoc}`
                 endDate: session.endDate,
                 time: session.time,
                 location: resolvedLocation,
-                price: isPaidOnlineArmed ? 'Included ($200 Paid Online)' : session.price,
+                price: isPaidOnlineArmed ? 'Included ($200 Paid Online)' : (upgradeTotalStr || session.price),
                 alreadyPaid: Boolean(isPaidOnlineArmed),
                 studentName: name,
                 studentPhone: phone,
@@ -1800,6 +1927,8 @@ Location: ${clsLoc}`
                 time: session.time,
                 location: resolvedLocation,
                 price: reservation.price,
+                weaponQty: upgradeQty,
+                selectedWeapons: selectedUpgradeWeapons,
                 studentName: name,
                 studentPhone: phone,
                 studentEmail: email
