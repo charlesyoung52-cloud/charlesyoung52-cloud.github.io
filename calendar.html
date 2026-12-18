@@ -1092,10 +1092,15 @@
         async function dispatchCalendarInstructorEmailJsFallback(dedupKey, opts) {
             try {
                 const cleanStEmail = String((opts && opts.studentEmail) || '').trim().toLowerCase();
-                const stName = String((opts && opts.studentName) || 'Student Officer').trim();
-                const stPhone = String((opts && opts.studentPhone) || 'Not provided').trim();
+                const stName = String((opts && opts.studentName) || '').trim();
+                const stPhone = String((opts && opts.studentPhone) || '').trim();
                 const skipList = ['student@platformstraining.com', 'test@platformstraining.com', 'charlesyoung52@gmail.com', 'charlesyoung@platformstraining.com'];
                 if (cleanStEmail && (skipList.includes(cleanStEmail) || cleanStEmail.endsWith('.test') || cleanStEmail.endsWith('@example.com') || cleanStEmail.includes('test@'))) {
+                    return;
+                }
+                // Never send a blank placeholder email ("Enrolled Student" with no email & no phone)
+                const isPlaceholderName = !stName || ['enrolled student', 'student officer', 'student'].includes(stName.toLowerCase());
+                if (isPlaceholderName && !cleanStEmail && !stPhone) {
                     return;
                 }
                 if (dedupKey && localStorage.getItem(dedupKey) === '1') return;
@@ -1108,26 +1113,45 @@
                 if (!gmailUrl) return;
                 const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
                 const submittedAt = new Date().toLocaleString([], { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+                const displayName = stName || 'Student Officer';
+                const displayPhone = stPhone || 'Not provided';
+                const amtMatch = String(opts.courseTitle || opts.headline || opts.message || '').match(/\$\d+(?:\.\d{2})?/);
+                const paidAmtStr = amtMatch ? amtMatch[0] : '';
                 const htmlBody = `
-    <div style="font-family:'Segoe UI',Arial,sans-serif; max-width:640px; margin:0 auto; background:#0a0b0d; color:#f8fafc; border-radius:12px; overflow:hidden; border:1px solid #262c3a;">
-        <div style="background:linear-gradient(135deg,#161a22 0%,#0a0b0d 100%); padding:22px 26px; border-bottom:2px solid #d4af37; text-align:center;">
-            <div style="display:inline-block; background:rgba(212,175,55,0.16); color:#e5c158; border:1px solid #d4af37; padding:4px 12px; border-radius:999px; font-size:11.5px; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; margin-bottom:8px;">
-                ${esc(opts.headline || 'New Course Signup')}
+    <div style="font-family:'Segoe UI',Arial,sans-serif; max-width:640px; margin:0 auto; background:#0a0b0d; color:#f8fafc; border-radius:12px; overflow:hidden; border:1px solid rgba(34,197,94,0.45);">
+        <div style="background:linear-gradient(135deg,#064e3b 0%,#022c22 100%); padding:24px 24px 18px 24px; border-bottom:3px solid #22c55e; text-align:center;">
+            <div style="margin-bottom:12px;">
+                <a href="https://platformstraining.com" target="_blank" style="text-decoration:none;">
+                    <img src="https://platformstraining.com/assets/logo_full_color.png" alt="Platforms Training Academy" width="180" style="display:inline-block; max-width:180px; width:100%; height:auto; border:0; outline:none;" />
+                </a>
             </div>
-            <h1 style="color:#ffffff; font-size:21px; margin:4px 0 0 0; letter-spacing:0.5px;">PLATFORMS TRAINING ACADEMY</h1>
-            <p style="color:#cbd5e1; font-size:13px; margin:4px 0 0 0;">Automated Instructor Notification &bull; ${esc(submittedAt)}</p>
+            <div style="display:inline-block; background:rgba(34,197,94,0.22); color:#86efac; border:1px solid #22c55e; padding:5px 14px; border-radius:999px; font-size:12px; font-weight:800; letter-spacing:0.9px; text-transform:uppercase; margin-bottom:8px;">
+                PAYMENT RECEIVED${paidAmtStr ? ' &bull; ' + esc(paidAmtStr) : ''}
+            </div>
+            <h1 style="color:#ffffff; font-size:21px; font-weight:800; margin:4px 0 0 0; letter-spacing:0.5px; text-transform:uppercase;">NEW PAYMENT CONFIRMED${paidAmtStr ? ' - ' + esc(paidAmtStr) : ''}</h1>
+            <p style="color:#cbd5e1; font-size:12.5px; margin:4px 0 0 0;">Platforms Training Academy &bull; ${esc(submittedAt)}</p>
         </div>
         <div style="padding:24px 26px;">
-            <div style="background:#141821; border:1px solid rgba(212,175,55,0.4); border-left:4px solid #d4af37; border-radius:8px; padding:16px 18px; margin-bottom:18px;">
+            <div style="background:rgba(34,197,94,0.16); border:1px solid #22c55e; border-radius:8px; padding:14px 18px; margin-bottom:18px; text-align:center;">
+                <div style="font-size:11.5px; font-weight:800; color:#86efac; letter-spacing:1.1px; text-transform:uppercase;">Stripe Tuition Payment Verified</div>
+                <div style="font-size:26px; font-weight:900; color:#4ade80; margin-top:4px; letter-spacing:0.3px;">${esc(paidAmtStr || 'PAID IN FULL')}</div>
+                <div style="font-size:13px; color:#e2e8f0; margin-top:2px;">Paid by <strong>${esc(displayName)}</strong></div>
+            </div>
+            <div style="background:#141821; border:1px solid rgba(34,197,94,0.45); border-left:4px solid #22c55e; border-radius:8px; padding:16px 18px; margin-bottom:18px;">
                 <table style="width:100%; border-collapse:collapse; font-size:14px; color:#f8fafc;">
-                    <tr><td style="padding:6px 0; color:#94a3b8; width:36%;">Student Name:</td><td style="padding:6px 0; font-weight:700; color:#ffffff;">${esc(stName)}</td></tr>
-                    <tr><td style="padding:6px 0; color:#94a3b8;">Student Phone:</td><td style="padding:6px 0; font-weight:700;"><a href="tel:${esc(stPhone)}" style="color:#e5c158; text-decoration:none;">${esc(stPhone)}</a></td></tr>
-                    <tr><td style="padding:6px 0; color:#94a3b8;">Student Email:</td><td style="padding:6px 0; font-weight:700;"><a href="mailto:${esc(cleanStEmail)}" style="color:#e5c158; text-decoration:none;">${esc(cleanStEmail || 'Not provided')}</a></td></tr>
+                    <tr><td style="padding:6px 0; color:#94a3b8; width:38%;">Student Name:</td><td style="padding:6px 0; font-weight:700; color:#ffffff;">${esc(displayName)}</td></tr>
+                    <tr><td style="padding:6px 0; color:#94a3b8;">Student Phone:</td><td style="padding:6px 0; font-weight:700;">${stPhone ? `<a href="tel:${esc(stPhone)}" style="color:#e5c158; text-decoration:none;">${esc(stPhone)}</a>` : '<span style="color:#94a3b8;">Not provided</span>'}</td></tr>
+                    <tr><td style="padding:6px 0; color:#94a3b8;">Student Email:</td><td style="padding:6px 0; font-weight:700;">${cleanStEmail ? `<a href="mailto:${esc(cleanStEmail)}" style="color:#e5c158; text-decoration:none;">${esc(cleanStEmail)}</a>` : '<span style="color:#94a3b8;">Not provided</span>'}</td></tr>
                     <tr><td style="padding:6px 0; color:#94a3b8;">Course:</td><td style="padding:6px 0; font-weight:700; color:#4ade80;">${esc(opts.courseTitle || 'Scheduled Course')}</td></tr>
                 </table>
             </div>
-            <div style="background:#11141c; border:1px solid #262c3a; border-radius:8px; padding:14px 16px;">
+            <div style="background:#11141c; border:1px solid #262c3a; border-radius:8px; padding:14px 16px; margin-bottom:18px;">
+                <div style="font-size:12px; font-weight:700; color:#d4af37; text-transform:uppercase; letter-spacing:0.6px; margin-bottom:5px;">Enrollment Details:</div>
                 <div style="font-size:13.5px; color:#cbd5e1; line-height:1.6; white-space:pre-wrap;">${esc(opts.message || '')}</div>
+            </div>
+            <div style="text-align:center;">
+                ${cleanStEmail ? `<a href="mailto:${esc(cleanStEmail)}" style="display:inline-block; background:linear-gradient(135deg,#d4af37 0%,#b89225 100%); color:#07090e; font-weight:800; font-size:13.5px; text-decoration:none; padding:11px 20px; border-radius:6px; margin:4px 6px;">Reply to ${esc(displayName)}</a>` : ''}
+                <a href="https://platformstraining.com/course/admin.html" style="display:inline-block; background:#1e293b; color:#f8fafc; border:1px solid #475569; font-weight:700; font-size:13.5px; text-decoration:none; padding:11px 20px; border-radius:6px; margin:4px 6px;">Open Instructor Admin Portal</a>
             </div>
         </div>
         <div style="background:#060709; padding:12px 24px; text-align:center; font-size:11px; color:#64748b; border-top:1px solid #1e2430;">
@@ -1145,15 +1169,15 @@
                         reservation: {
                             id: dedupKey || ('res-' + Date.now()),
                             courseTitle: opts.courseTitle || 'Scheduled Course',
-                            headline: opts.headline || 'New Course Signup',
-                            studentName: stName,
-                            studentPhone: stPhone,
+                            headline: opts.headline || 'PAYMENT RECEIVED',
+                            studentName: displayName,
+                            studentPhone: displayPhone,
                             studentEmail: cleanStEmail,
                             message: opts.message || '',
                             createdAt: submittedAt
                         },
                         to: 'charlesyoung@platformstraining.com',
-                        subject: opts.subject || `New Course Signup: ${stName} — ${opts.courseTitle || 'Scheduled Course'}`,
+                        subject: opts.subject || `[PAYMENT RECEIVED${paidAmtStr ? ' (' + paidAmtStr + ')' : ''}] ${displayName} - ${opts.courseTitle || 'Scheduled Course'}`,
                         htmlBody: htmlBody,
                         textBody: opts.message || '',
                         replyTo: cleanStEmail || 'charlesyoung@platformstraining.com',
