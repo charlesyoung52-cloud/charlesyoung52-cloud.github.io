@@ -4508,9 +4508,87 @@ def stripe_checkout_webhook():
                 INSERT INTO analytics_events (event_type, student_id, details, timestamp)
                 VALUES ('payment_received', ?, ?, ?)
             ''', (target_id, details_str, now_str))
+        # Persist verified Stripe Checkout Session ID so /api/payment/verify-session can cryptographically verify redirects
+        if sess_id:
+            verified_sess_payload = {
+                'session_id': sess_id,
+                'email': st_email,
+                'name': st_name,
+                'phone': st_phone,
+                'course_id': cid,
+                'course_type': 'armed' if is_armed else ('unarmed' if is_unarmed else cid),
+                'amount_cents': amount_cents,
+                'verified_at': now_str
+            }
+            cur.execute(
+                'INSERT OR REPLACE INTO app_settings (key, value) VALUES (?, ?)',
+                (f"verified_stripe_session::{sess_id}", json.dumps(verified_sess_payload))
+            )
         db.commit()
     except Exception as wh_db_err:
         print("[STRIPE WEBHOOK DB NOTE]", wh_db_err)
+
+    # Also mirror verified Stripe payment & session_id to Google Sheets (merge-safe) so Render restarts never lose payment proof
+    if st_email and '@' in st_email and (is_armed or is_unarmed):
+        try:
+            cfg = get_gmail_webhook_config()
+            if cfg.get('url'):
+                import urllib.request
+                existing_cloud = None
+                try:
+                    with urllib.request.urlopen(f"{cfg['url']}?action=students&secret={cfg['secret']}", timeout=8) as resp:
+                        s_data = json.loads(resp.read().decode('utf-8'))
+                    for row in (s_data.get('students') or []):
+                        rem = normalize_email_address(row.get('email') or row.get('id') or '')
+                        for pfx in ('armed::', 'ccl-16::', 'ccl-8::', 'ccl-military::', 'ccl-refresher::', 'firearm-requal::', 'firearm-upgrade::'):
+                            if rem.startswith(pfx):
+                                rem = rem[len(pfx):]
+                        if rem == st_email:
+                            existing_cloud = row
+                            break
+                except Exception:
+                    existing_cloud = None
+
+                merged = dict(existing_cloud or {})
+                merged['id'] = merged.get('id') or (f"armed::{st_email}" if is_armed else st_email)
+                merged['email'] = st_email
+                if st_name and st_name != 'Student Officer':
+                    merged['name'] = merged.get('name') if (merged.get('name') and merged.get('name') not in ('Student Officer', 'Enrolled Student')) else st_name
+                elif not merged.get('name'):
+                    merged['name'] = st_name or 'Student Officer'
+                if st_phone and not merged.get('phone'):
+                    merged['phone'] = st_phone
+                merged['is_paid'] = True
+                merged['payment_verified'] = True
+                if is_armed:
+                    merged['course_type'] = 'armed'
+                    merged['course_title'] = merged.get('course_title') or '28-Hour Online Armed Security Course'
+                    merged['armed_is_paid'] = True
+                    merged['armed_payment_verified'] = True
+                    merged['amount_paid_display'] = amount_str or '$200'
+                    if sess_id:
+                        merged['armed_stripe_session_id'] = sess_id
+                        merged['stripe_session_id'] = sess_id
+                else:
+                    if merged.get('course_type') != 'armed':
+                        merged['course_type'] = 'unarmed'
+                        merged['course_title'] = merged.get('course_title') or '20-Hour Online Unarmed Security Course'
+                        merged['amount_paid_display'] = amount_str or '$50'
+                    merged['unarmed_is_paid'] = True
+                    if sess_id:
+                        merged['unarmed_stripe_session_id'] = sess_id
+                        merged['stripe_session_id'] = sess_id
+                merged['last_active'] = now_str
+                req_gs = urllib.request.Request(
+                    cfg['url'],
+                    data=json.dumps({'action': 'upsert_student', 'secret': cfg['secret'], 'student': merged}).encode('utf-8'),
+                    headers={'Content-Type': 'application/json'},
+                    method='POST'
+                )
+                with urllib.request.urlopen(req_gs, timeout=10) as _:
+                    pass
+        except Exception as gs_wh_err:
+            print("[STRIPE WEBHOOK GSHEETS SYNC NOTE]", gs_wh_err)
 
     # Send Student Confirmation Email if not already sent
     if st_email and '@' in st_email:
@@ -4633,6 +4711,144 @@ def stripe_checkout_webhook():
             cur.execute('UPDATE calendar_reservations SET instructor_booking_notified = 1 WHERE id = ?', (reservation_id,))
         db.commit()
     return jsonify({'received': True, 'fulfilled': True, 'course_id': cid, 'instructor_email_sent': sent})
+
+
+@app.route('/api/payment/verify-session', methods=['POST'])
+def verify_stripe_checkout_session():
+    """Server-side verification for Stripe Checkout Session IDs so URL tampering (?paid=true) cannot unlock courses."""
+    data = request.get_json(silent=True) or {}
+    session_id = str(data.get('session_id') or '').strip()
+    course_type = str(data.get('course_type') or 'unarmed').strip().lower()
+    req_email = normalize_email_address(data.get('email') or '')
+
+    if not session_id or not (session_id.startswith('cs_live_') or session_id.startswith('cs_test_')) or len(session_id) < 24:
+        return jsonify({
+            'verified': False,
+            'error': 'Missing or invalid Stripe Checkout Session ID.'
+        }), 403
+
+    verified_info = None
+
+    # 1. Direct Stripe API verification when STRIPE_SECRET_KEY is configured
+    stripe_sk = (os.environ.get('STRIPE_SECRET_KEY') or '').strip()
+    if stripe_sk:
+        try:
+            import urllib.request
+            req = urllib.request.Request(
+                f"https://api.stripe.com/v1/checkout/sessions/{session_id}",
+                headers={'Authorization': f"Bearer {stripe_sk}", 'User-Agent': 'PlatformsTraining/1.0'}
+            )
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                s_obj = json.loads(resp.read().decode('utf-8'))
+            p_stat = str(s_obj.get('payment_status') or '').lower()
+            if p_stat in ('paid', 'no_payment_required'):
+                amt = int(s_obj.get('amount_total') or 0)
+                cust = s_obj.get('customer_details') or {}
+                s_email = normalize_email_address(cust.get('email') or s_obj.get('customer_email') or '')
+                s_name = str(cust.get('name') or '').strip()
+                s_url = str(s_obj.get('success_url') or '').lower()
+                s_meta = s_obj.get('metadata') or {}
+                s_hint = f"{s_url} {str(s_meta.get('course_id') or '')} {str(s_obj.get('payment_link') or '')}".lower()
+                is_match = False
+                if course_type == 'armed':
+                    is_match = ('armed' in s_hint) or (amt >= 15000)
+                else:
+                    is_match = ('unarmed' in s_hint) or ('/course/' in s_hint) or (amt >= 4000)
+                if is_match:
+                    verified_info = {
+                        'session_id': session_id,
+                        'email': s_email or req_email,
+                        'name': s_name,
+                        'course_type': course_type,
+                        'amount_cents': amt,
+                        'source': 'stripe_api'
+                    }
+        except Exception as stripe_api_err:
+            print(f"[VERIFY SESSION STRIPE API NOTE] {stripe_api_err}")
+
+    # 2. Webhook-verified session lookup in SQLite (brief retry in case webhook arrives right after redirect)
+    if not verified_info:
+        db = get_db()
+        cur = db.cursor()
+        for attempt in range(4):
+            row = cur.execute(
+                'SELECT value FROM app_settings WHERE key = ?',
+                (f"verified_stripe_session::{session_id}",)
+            ).fetchone()
+            if row and row['value']:
+                try:
+                    v_obj = json.loads(row['value'])
+                    v_ct = str(v_obj.get('course_type') or '').lower()
+                    if (course_type == 'armed' and v_ct == 'armed') or (course_type == 'unarmed' and v_ct in ('unarmed', 'armed')):
+                        verified_info = {
+                            'session_id': session_id,
+                            'email': normalize_email_address(v_obj.get('email') or '') or req_email,
+                            'name': str(v_obj.get('name') or '').strip(),
+                            'course_type': course_type,
+                            'amount_cents': int(v_obj.get('amount_cents') or 0),
+                            'source': 'stripe_webhook'
+                        }
+                        break
+                except Exception:
+                    pass
+            if attempt < 3:
+                time.sleep(1.0)
+
+    # 3. Google Sheets cloud fallback (covers Render restarts right after webhook)
+    if not verified_info:
+        try:
+            cfg = get_gmail_webhook_config()
+            if cfg.get('url'):
+                import urllib.request
+                with urllib.request.urlopen(f"{cfg['url']}?action=students&secret={cfg['secret']}", timeout=10) as resp:
+                    s_data = json.loads(resp.read().decode('utf-8'))
+                for row in (s_data.get('students') or []):
+                    row_sids = {
+                        str(row.get('stripe_session_id') or '').strip(),
+                        str(row.get('unarmed_stripe_session_id') or '').strip(),
+                        str(row.get('armed_stripe_session_id') or '').strip(),
+                    }
+                    if session_id in row_sids:
+                        if course_type == 'armed' and not (row.get('armed_is_paid') or row.get('course_type') == 'armed'):
+                            continue
+                        verified_info = {
+                            'session_id': session_id,
+                            'email': normalize_email_address(row.get('email') or '') or req_email,
+                            'name': str(row.get('name') or '').strip(),
+                            'course_type': course_type,
+                            'source': 'google_sheets_webhook'
+                        }
+                        break
+        except Exception as gs_verify_err:
+            print(f"[VERIFY SESSION GSHEETS NOTE] {gs_verify_err}")
+
+    if not verified_info:
+        return jsonify({
+            'verified': False,
+            'error': 'Stripe payment session could not be verified. If you just paid, please wait a few seconds and refresh or contact charlesyoung@platformstraining.com.'
+        }), 403
+
+    # Persist verified flag in SQLite for the student
+    try:
+        db = get_db()
+        cur = db.cursor()
+        now_str = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+        v_email = verified_info.get('email') or req_email
+        if v_email:
+            target_id = f"armed::{v_email}" if course_type == 'armed' else v_email
+            cur.execute('UPDATE students SET is_paid = 1, last_active = ? WHERE LOWER(id) = LOWER(?)', (now_str, target_id))
+            db.commit()
+    except Exception:
+        pass
+
+    return jsonify({
+        'verified': True,
+        'session_id': session_id,
+        'email': verified_info.get('email') or req_email,
+        'name': verified_info.get('name') or '',
+        'course_type': course_type,
+        'source': verified_info.get('source', 'verified')
+    })
 
 
 @app.route('/api/admin/send-test-instructor-emails', methods=['POST'])

@@ -208,18 +208,8 @@ class SecurityCourseApp {
             window.history.replaceState({}, document.title, window.location.pathname + cleanQ + window.location.hash);
         }
         if (urlParams.get('payment_success') === 'true' || urlParams.get('paid') === 'true' || urlParams.get('orderId') || urlParams.get('session_id')) {
-            const stripeSessionId = urlParams.get('session_id') || urlParams.get('orderId') || ('stripe_live_' + Date.now());
-            const activeEmail = (this.studentEmail || localStorage.getItem('platforms_student_email') || '').trim().toLowerCase();
-            if (activeEmail) {
-                this.recordVerifiedPayment(activeEmail, stripeSessionId);
-                sessionStorage.setItem('platforms_officer_logged_in', 'true');
-                localStorage.setItem('platforms_officer_logged_in', 'true');
-            } else {
-                localStorage.setItem('platforms_pending_unarmed_stripe_session', stripeSessionId);
-                sessionStorage.setItem('platforms_pending_unarmed_stripe_session', stripeSessionId);
-            }
-            this.saveState();
-            // Clean payment query params without page reload
+            const rawSessionId = (urlParams.get('session_id') || '').trim();
+            // Clean payment query params immediately without page reload
             urlParams.delete('payment_success');
             urlParams.delete('paid');
             urlParams.delete('orderId');
@@ -227,10 +217,37 @@ class SecurityCourseApp {
             const cleanQuery = urlParams.toString() ? '?' + urlParams.toString() : '';
             const cleanUrl = window.location.pathname + cleanQuery + window.location.hash;
             window.history.replaceState({}, document.title, cleanUrl);
-            if (activeEmail) {
-                setTimeout(() => {
-                    this.manualSaveProgress("Course enrollment confirmed ($50.00)! Full 20-hour curriculum unlocked.");
-                }, 500);
+
+            if ((rawSessionId.startsWith('cs_live_') || rawSessionId.startsWith('cs_test_')) && rawSessionId.length >= 24) {
+                const activeEmail = (this.studentEmail || localStorage.getItem('platforms_student_email') || '').trim().toLowerCase();
+                this.apiCall('/api/payment/verify-session', 'POST', {
+                    session_id: rawSessionId,
+                    course_type: 'unarmed',
+                    email: activeEmail
+                }).then((vRes) => {
+                    if (vRes && vRes.verified) {
+                        const verifiedEmail = (vRes.email || activeEmail || '').trim().toLowerCase();
+                        if (verifiedEmail) {
+                            this.studentEmail = this.studentEmail || verifiedEmail;
+                            if (vRes.name && (!this.studentCertData.name || this.studentCertData.name === 'Student Officer')) {
+                                this.studentCertData.name = vRes.name.toUpperCase();
+                            }
+                            this.recordVerifiedPayment(verifiedEmail, rawSessionId);
+                            sessionStorage.setItem('platforms_officer_logged_in', 'true');
+                            localStorage.setItem('platforms_officer_logged_in', 'true');
+                            this.saveState();
+                            this.showView(this.isCourseCompletedLocked() ? 'course-completed' : 'overview');
+                            this.manualSaveProgress("Course enrollment verified ($50.00)! Full 20-hour curriculum unlocked.");
+                        } else {
+                            localStorage.setItem('platforms_pending_unarmed_stripe_session', rawSessionId);
+                            sessionStorage.setItem('platforms_pending_unarmed_stripe_session', rawSessionId);
+                        }
+                    } else {
+                        this.manualSaveProgress("Stripe payment could not be verified. Please complete checkout or sign in with your paid email.");
+                    }
+                }).catch(() => {
+                    this.manualSaveProgress("Unable to reach payment verification server. Please refresh in a moment or sign in.");
+                });
             }
         }
 
@@ -1843,12 +1860,14 @@ class SecurityCourseApp {
         let localVerifiedPaid = this.hasLocalVerifiedPayment(rawEmail);
         let backendVerifiedPaid = false;
 
-        const pendingUnarmedStripe = localStorage.getItem('platforms_pending_unarmed_stripe_session') || sessionStorage.getItem('platforms_pending_unarmed_stripe_session') || '';
+        const pendingUnarmedStripe = (localStorage.getItem('platforms_pending_unarmed_stripe_session') || sessionStorage.getItem('platforms_pending_unarmed_stripe_session') || '').trim();
         if (pendingUnarmedStripe) {
             localStorage.removeItem('platforms_pending_unarmed_stripe_session');
             sessionStorage.removeItem('platforms_pending_unarmed_stripe_session');
-            this.recordVerifiedPayment(rawEmail, pendingUnarmedStripe);
-            localVerifiedPaid = true;
+            if ((pendingUnarmedStripe.startsWith('cs_live_') || pendingUnarmedStripe.startsWith('cs_test_')) && pendingUnarmedStripe.length >= 24) {
+                this.recordVerifiedPayment(rawEmail, pendingUnarmedStripe);
+                localVerifiedPaid = true;
+            }
         }
 
         sessionStorage.setItem('platforms_officer_logged_in', 'true');
