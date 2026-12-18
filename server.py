@@ -1344,23 +1344,54 @@ def get_instructor_notification_emails():
 
 
 def build_instructor_notification_email(category, event_label, student_name, student_email, course_title, details_rows=None, highlight_badge="", action_note=""):
+    import re
     student_name = (student_name or "Student Officer").strip()
     student_email = (student_email or "Not provided").strip()
     course_title = (course_title or "Platforms Training Academy Course").strip()
     submitted_at = datetime.now().strftime('%B %d, %Y at %I:%M %p')
     is_completion = str(category).lower() == 'completion'
 
-    badge_text = highlight_badge or ("Online Course Completed" if is_completion else "Course Signup & Payment Confirmed")
-    badge_bg = "rgba(74,222,128,0.16)" if is_completion else "rgba(212,175,55,0.16)"
-    badge_border = "#4ade80" if is_completion else "#d4af37"
-    badge_color = "#4ade80" if is_completion else "#e5c158"
+    # Extract exact dollar amount for prominent display in payment alerts
+    amount_match = re.search(r'\$\d+(?:\.\d{2})?', course_title)
+    if not amount_match and details_rows:
+        for k, v in details_rows:
+            if any(tok in str(k).lower() for tok in ('tuition', 'payment', 'amount')):
+                amount_match = re.search(r'\$\d+(?:\.\d{2})?', str(v or ''))
+                if amount_match:
+                    break
+    paid_amt_str = amount_match.group(0) if amount_match else ""
 
     if is_completion:
-        subject = f"Online Course Completed: {student_name} — {course_title} | Platforms Training Academy"
-        header_title = "ONLINE COURSE COMPLETION ALERT"
+        badge_text = highlight_badge or "Student Progress & Completion"
+        badge_bg = "rgba(56,189,248,0.16)"
+        badge_border = "#38bdf8"
+        badge_color = "#7dd3fc"
+        header_bg = "linear-gradient(180deg,#121826 0%,#080a0d 100%)"
+        header_border = "#38bdf8"
+        card_border = "rgba(56,189,248,0.4)"
+        card_accent = "#38bdf8"
+        subject = f"📋 STUDENT PROGRESS: {student_name} — {course_title} | Platforms Training Academy"
+        header_title = "STUDENT PROGRESS / COMPLETION"
+        payment_hero_banner = ""
     else:
-        subject = f"Course Signup & Payment Confirmed: {student_name} — {course_title} | Platforms Training Academy"
-        header_title = "COURSE SIGNUP & PAYMENT CONFIRMATION"
+        badge_text = f"💵 PAYMENT RECEIVED{(' • ' + paid_amt_str) if paid_amt_str else ''}"
+        badge_bg = "rgba(34,197,94,0.22)"
+        badge_border = "#22c55e"
+        badge_color = "#86efac"
+        header_bg = "linear-gradient(135deg,#064e3b 0%,#022c22 100%)"
+        header_border = "#22c55e"
+        card_border = "rgba(34,197,94,0.45)"
+        card_accent = "#22c55e"
+        amt_tag = f" ({paid_amt_str})" if paid_amt_str else ""
+        subject = f"💰 PAYMENT RECEIVED{amt_tag}: {student_name} — {course_title}"
+        header_title = f"NEW PAYMENT CONFIRMED{(' — ' + paid_amt_str) if paid_amt_str else ''}"
+        payment_hero_banner = f"""
+            <div style="background:rgba(34,197,94,0.16); border:1px solid #22c55e; border-radius:8px; padding:14px 18px; margin-bottom:18px; text-align:center;">
+                <div style="font-size:11.5px; font-weight:800; color:#86efac; letter-spacing:1.1px; text-transform:uppercase;">Stripe Tuition Payment Verified</div>
+                <div style="font-size:26px; font-weight:900; color:#4ade80; margin-top:4px; letter-spacing:0.3px;">{paid_amt_str or 'PAID IN FULL'}</div>
+                <div style="font-size:13px; color:#e2e8f0; margin-top:2px;">Paid by <strong>{student_name}</strong></div>
+            </div>
+        """
 
     rows = [
         ("Notification Type", event_label),
@@ -1405,21 +1436,22 @@ def build_instructor_notification_email(category, event_label, student_name, stu
         reply_btn_html = f'<a href="mailto:{student_email}?subject=Platforms%20Training%20Academy%20-%20{course_title.replace(" ", "%20")}" style="display:inline-block; background:linear-gradient(135deg,#d4af37 0%,#b89225 100%); color:#07090e; font-weight:800; font-size:13.5px; text-decoration:none; padding:11px 20px; border-radius:6px; margin:4px 6px;">Reply to {student_name}</a>'
 
     html_body = f"""
-    <div style="font-family:'Segoe UI',Arial,sans-serif; max-width:640px; margin:0 auto; background:#0a0b0d; color:#f8fafc; border-radius:12px; overflow:hidden; border:1px solid #262c3a;">
-        <div style="background:linear-gradient(180deg,#121620 0%,#080a0d 100%); padding:24px 24px 18px 24px; border-bottom:2px solid #d4af37; text-align:center;">
+    <div style="font-family:'Segoe UI',Arial,sans-serif; max-width:640px; margin:0 auto; background:#0a0b0d; color:#f8fafc; border-radius:12px; overflow:hidden; border:1px solid {card_border};">
+        <div style="background:{header_bg}; padding:24px 24px 18px 24px; border-bottom:3px solid {header_border}; text-align:center;">
             <div style="margin-bottom:12px;">
                 <a href="https://platformstraining.com" target="_blank" style="text-decoration:none;">
                     <img src="https://platformstraining.com/assets/logo_full_color.png" alt="Platforms Training Academy" width="180" style="display:inline-block; max-width:180px; width:100%; height:auto; border:0; outline:none;" />
                 </a>
             </div>
-            <div style="display:inline-block; background:{badge_bg}; color:{badge_color}; border:1px solid {badge_border}; padding:4px 12px; border-radius:999px; font-size:11.5px; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; margin-bottom:8px;">
+            <div style="display:inline-block; background:{badge_bg}; color:{badge_color}; border:1px solid {badge_border}; padding:5px 14px; border-radius:999px; font-size:12px; font-weight:800; letter-spacing:0.9px; text-transform:uppercase; margin-bottom:8px;">
                 {badge_text}
             </div>
-            <h1 style="color:#ffffff; font-size:20px; font-weight:800; margin:4px 0 0 0; letter-spacing:0.5px; text-transform:uppercase;">{header_title}</h1>
+            <h1 style="color:#ffffff; font-size:21px; font-weight:800; margin:4px 0 0 0; letter-spacing:0.5px; text-transform:uppercase;">{header_title}</h1>
             <p style="color:#cbd5e1; font-size:12.5px; margin:4px 0 0 0;">Platforms Training Academy &bull; {submitted_at}</p>
         </div>
         <div style="padding:24px 26px;">
-            <div style="background:#141821; border:1px solid rgba(212,175,55,0.4); border-left:4px solid #d4af37; border-radius:8px; padding:16px 18px; margin-bottom:18px;">
+            {payment_hero_banner}
+            <div style="background:#141821; border:1px solid {card_border}; border-left:4px solid {card_accent}; border-radius:8px; padding:16px 18px; margin-bottom:18px;">
                 <table style="width:100%; border-collapse:collapse; font-size:14px; color:#f8fafc;">
                     {html_rows}
                 </table>
@@ -1437,7 +1469,7 @@ def build_instructor_notification_email(category, event_label, student_name, stu
     """
 
     text_body = (
-        f"PLATFORMS TRAINING ACADEMY — {badge_text.upper()}\n"
+        f"PLATFORMS TRAINING ACADEMY — {header_title}\n"
         + "\n".join(text_lines)
         + note_block_text
         + "\nAdmin Portal: https://platformstraining.com/course/admin.html\n"

@@ -1315,15 +1315,16 @@
                             const cTitleFull = cPaid.title || (savedBk && savedBk.courseTitle) || paidCourseId;
                             const cPriceStr = cPaid.price || (savedBk && savedBk.price) || 'Paid';
                             await dispatchCalendarInstructorEmailJsFallback(paidDedupKey, {
-                                headline: 'Course Signup & Payment Confirmed',
+                                headline: `💵 PAYMENT RECEIVED (${resolvedPaidPrice})`,
                                 studentName: stName,
                                 studentEmail: stEmail,
                                 studentPhone: stPhone,
-                                courseTitle: `${cTitleFull} (${cPriceStr} Paid)`,
-                                subject: `Course Signup & Payment Confirmed: ${stName} — ${cTitleFull} (${cPriceStr} Paid)`,
-                                summaryBanner: `SIGNUP & PAID ${cPriceStr} (${cTitleFull}): ${stName}${stPhone ? ' • ' + stPhone : ''}${stEmail ? ' • ' + stEmail : ''}`,
-                                message: `Course Signup & Tuition Payment Confirmed:
-Course: ${cTitleFull} (${cPriceStr} Paid)
+                                courseTitle: `${cTitleFull} (${resolvedPaidPrice} Paid)`,
+                                subject: `💰 PAYMENT RECEIVED (${resolvedPaidPrice}): ${stName} — ${cTitleFull}`,
+                                summaryBanner: `PAYMENT RECEIVED ${resolvedPaidPrice} (${cTitleFull}): ${stName}${stPhone ? ' • ' + stPhone : ''}${stEmail ? ' • ' + stEmail : ''}`,
+                                message: `PAYMENT RECEIVED — STRIPE TUITION VERIFIED:
+Amount Paid: ${resolvedPaidPrice}
+Course: ${cTitleFull}
 Student: ${stName}
 Email: ${stEmail || 'See Stripe receipt'}
 Phone: ${stPhone || 'Not provided'}
