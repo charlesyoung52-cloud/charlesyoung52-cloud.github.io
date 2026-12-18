@@ -1315,12 +1315,12 @@
                             const cTitleFull = cPaid.title || (savedBk && savedBk.courseTitle) || paidCourseId;
                             const cPriceStr = cPaid.price || (savedBk && savedBk.price) || 'Paid';
                             await dispatchCalendarInstructorEmailJsFallback(paidDedupKey, {
-                                headline: `💵 PAYMENT RECEIVED (${resolvedPaidPrice})`,
+                                headline: `PAYMENT RECEIVED (${resolvedPaidPrice})`,
                                 studentName: stName,
                                 studentEmail: stEmail,
                                 studentPhone: stPhone,
                                 courseTitle: `${cTitleFull} (${resolvedPaidPrice} Paid)`,
-                                subject: `💰 PAYMENT RECEIVED (${resolvedPaidPrice}): ${stName} — ${cTitleFull}`,
+                                subject: `[PAYMENT RECEIVED (${resolvedPaidPrice})] ${stName} - ${cTitleFull}`,
                                 summaryBanner: `PAYMENT RECEIVED ${resolvedPaidPrice} (${cTitleFull}): ${stName}${stPhone ? ' • ' + stPhone : ''}${stEmail ? ' • ' + stEmail : ''}`,
                                 message: `PAYMENT RECEIVED — STRIPE TUITION VERIFIED:
 Amount Paid: ${resolvedPaidPrice}

@@ -1370,11 +1370,11 @@ def build_instructor_notification_email(category, event_label, student_name, stu
         header_border = "#38bdf8"
         card_border = "rgba(56,189,248,0.4)"
         card_accent = "#38bdf8"
-        subject = f"📋 STUDENT PROGRESS: {student_name} — {course_title} | Platforms Training Academy"
+        subject = f"[STUDENT PROGRESS] {student_name} - {course_title} | Platforms Training Academy"
         header_title = "STUDENT PROGRESS / COMPLETION"
         payment_hero_banner = ""
     else:
-        badge_text = f"💵 PAYMENT RECEIVED{(' • ' + paid_amt_str) if paid_amt_str else ''}"
+        badge_text = f"PAYMENT RECEIVED{(' &bull; ' + paid_amt_str) if paid_amt_str else ''}"
         badge_bg = "rgba(34,197,94,0.22)"
         badge_border = "#22c55e"
         badge_color = "#86efac"
@@ -1383,8 +1383,8 @@ def build_instructor_notification_email(category, event_label, student_name, stu
         card_border = "rgba(34,197,94,0.45)"
         card_accent = "#22c55e"
         amt_tag = f" ({paid_amt_str})" if paid_amt_str else ""
-        subject = f"💰 PAYMENT RECEIVED{amt_tag}: {student_name} — {course_title}"
-        header_title = f"NEW PAYMENT CONFIRMED{(' — ' + paid_amt_str) if paid_amt_str else ''}"
+        subject = f"[PAYMENT RECEIVED{amt_tag}] {student_name} - {course_title}"
+        header_title = f"NEW PAYMENT CONFIRMED{(' - ' + paid_amt_str) if paid_amt_str else ''}"
         payment_hero_banner = f"""
             <div style="background:rgba(34,197,94,0.16); border:1px solid #22c55e; border-radius:8px; padding:14px 18px; margin-bottom:18px; text-align:center;">
                 <div style="font-size:11.5px; font-weight:800; color:#86efac; letter-spacing:1.1px; text-transform:uppercase;">Stripe Tuition Payment Verified</div>
