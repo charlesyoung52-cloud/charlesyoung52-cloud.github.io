@@ -477,81 +477,123 @@
                 grid-template-columns: repeat(3, minmax(0, 1fr));
             }
         }
+        .mobile-lite-roster {
+            display: none;
+        }
         @media (max-width: 768px) {
             .admin-header {
-                padding: 8px 10px;
+                padding: 8px 12px;
                 flex-direction: row;
-                flex-wrap: wrap;
+                flex-wrap: nowrap;
+                justify-content: space-between;
+                align-items: center;
                 gap: 8px;
             }
             .header-brand img {
-                height: 38px;
+                height: 34px;
                 width: auto;
-                max-width: 175px;
+                max-width: 155px;
                 object-fit: contain;
             }
-            .brand-title { font-size: 0.85rem; }
-            .brand-sub { display: none; }
+            .brand-title { font-size: 0.78rem; gap: 4px !important; }
+            .brand-sub, #cloud-status-badge { display: none !important; }
             .header-actions {
-                width: 100%;
-                justify-content: flex-start;
-                gap: 5px;
-                overflow-x: auto;
+                width: auto;
+                justify-content: flex-end;
+                gap: 6px;
+            }
+            .header-actions a[href="../index.html"],
+            .header-actions button[onclick="exportCSV()"] {
+                display: none !important;
             }
             .btn-action {
-                padding: 5px 8px;
-                font-size: 0.74rem;
+                padding: 6px 10px;
+                font-size: 0.78rem;
             }
             .admin-container {
-                padding: 8px 8px 28px 8px;
+                padding: 10px 10px 32px 10px;
             }
-            .stats-grid {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 5px;
+            /* Super-lite mobile view: hide desktop KPI strip, nav tabs, desktop filter bar, desktop table & cert archive */
+            .stats-grid,
+            .dashboard-nav-bar,
+            #view-roster .controls-card,
+            #view-roster .table-card,
+            #view-roster details.compact-collapse {
+                display: none !important;
+            }
+            .mobile-lite-roster {
+                display: block;
+            }
+            .mobile-lite-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 10px;
+                padding: 2px 2px;
+            }
+            .mobile-lite-title {
+                font-family: 'Chakra Petch', sans-serif;
+                font-size: 1rem;
+                font-weight: 700;
+                color: #fff;
+                display: flex;
+                align-items: center;
+                gap: 7px;
+            }
+            .mobile-lite-count {
+                background: rgba(212, 175, 55, 0.2);
+                color: var(--green-bright);
+                border: 1px solid rgba(212, 175, 55, 0.45);
+                border-radius: 999px;
+                padding: 1px 9px;
+                font-size: 0.8rem;
+                font-weight: 800;
+            }
+            .mobile-lite-card {
+                background: var(--bg-card);
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                padding: 14px;
+                margin-bottom: 10px;
+            }
+            .mobile-lite-card.in-person-card {
+                background: rgba(248, 113, 113, 0.08);
+                border: 1.5px solid rgba(248, 113, 113, 0.55);
+                box-shadow: inset 4px 0 0 #f87171;
+            }
+            .mobile-lite-row-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                gap: 8px;
                 margin-bottom: 8px;
             }
-            .stat-card {
-                padding: 7px 8px;
+            .mobile-lite-name {
+                font-size: 1.02rem;
+                font-weight: 700;
+                color: #fff;
+                line-height: 1.25;
             }
-            .stat-label {
-                font-size: 0.62rem;
-                letter-spacing: 0.2px;
-                gap: 3px;
-            }
-            .stat-val {
-                font-size: 1.05rem;
-            }
-            .dashboard-nav-bar {
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 5px;
-                margin-bottom: 8px;
-                padding-bottom: 8px;
-            }
-            .dash-nav-tab {
-                padding: 6px 8px;
-                font-size: 0.73rem;
-                justify-content: flex-start;
-                overflow: hidden;
-                text-overflow: ellipsis;
-            }
-            .controls-card {
-                padding: 8px;
+            .mobile-lite-meta {
+                display: flex;
+                flex-direction: column;
                 gap: 6px;
-                margin-bottom: 8px;
+                font-size: 0.86rem;
+                color: #cbd5e1;
+                margin-bottom: 12px;
             }
-            .search-box {
-                min-width: 100%;
-                max-width: 100%;
-                padding: 5px 8px;
+            .mobile-lite-actions {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+                padding-top: 10px;
+                border-top: 1px solid rgba(255, 255, 255, 0.07);
             }
-            .filter-btn {
-                padding: 4px 7px;
-                font-size: 0.72rem;
-            }
-            th, td {
-                padding: 6px 7px;
-                font-size: 0.76rem;
+            .mobile-lite-actions .btn-action {
+                flex: 1 1 auto;
+                justify-content: center;
+                padding: 9px 12px;
+                font-size: 0.84rem;
             }
         }
     </style>
@@ -662,6 +704,22 @@
 
             <!-- TAB 1: STUDENT ROSTER & EXAM ANALYTICS -->
             <div id="view-roster">
+
+            <!-- Super-Lite Mobile View: Pending (Incomplete) Paid Students Only -->
+            <div class="mobile-lite-roster" id="mobile-lite-roster">
+                <div class="mobile-lite-header">
+                    <div class="mobile-lite-title">
+                        <i class="fas fa-bolt text-blue"></i>
+                        <span>Pending Students</span>
+                        <span class="mobile-lite-count" id="mobile-lite-count">0</span>
+                    </div>
+                </div>
+                <div id="mobile-lite-list">
+                    <div class="mobile-lite-card" style="text-align:center; color:#94a3b8; padding:28px;">
+                        <i class="fas fa-spinner fa-spin" style="margin-right:6px;"></i> Loading pending students...
+                    </div>
+                </div>
+            </div>
 
             <!-- Controls: Search & Filter Tabs -->
             <div class="controls-card">
@@ -3608,6 +3666,7 @@ function ptaVerifyAdminCredential(inputVal) {
                     </tr>
                 `;
                 loadInstructorCertificateDatabase();
+                renderMobileLiteRoster();
                 return;
             }
 
@@ -3813,6 +3872,109 @@ function ptaVerifyAdminCredential(inputVal) {
             }).join('');
 
             loadInstructorCertificateDatabase();
+            renderMobileLiteRoster();
+        }
+
+        function renderMobileLiteRoster() {
+            const listEl = document.getElementById('mobile-lite-list');
+            const countEl = document.getElementById('mobile-lite-count');
+            if (!listEl) return;
+
+            const pending = sortStudentsPendingArmedFirst(
+                allStudents.filter(s => isStudentPaidForAdmin(s) && !isStudentCourseCompleted(s))
+            );
+            if (countEl) countEl.textContent = pending.length;
+
+            if (pending.length === 0) {
+                listEl.innerHTML = `
+                    <div class="mobile-lite-card" style="text-align:center; padding:32px 16px; color:#94a3b8;">
+                        <i class="fas fa-check-circle" style="font-size:1.8rem; color:#4ade80; display:block; margin-bottom:8px;"></i>
+                        All paid students are completed!
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = pending.map((s) => {
+                const key = studentRosterMergeKey(s).replace(/'/g, "\\'");
+                const isArmed = isArmedStudentRow(s);
+                const isInPerson = isInPersonStudentRow(s);
+                const cInfo = inferCourseInfo(s.course_type, s.course_title || s.agency, s.id);
+                const isOnline = s.is_online_course !== undefined ? Boolean(s.is_online_course) : (cInfo.isOnline || isArmed);
+                const qualDate = getStudentInPersonClassDate(s);
+                const phone = s.phone || s.studentPhone || (s.armed_range_session && s.armed_range_session.studentPhone) || '';
+                const totalMods = getStudentTotalModules(s);
+                const modsDone = Math.min(s.completed_modules || 0, totalMods);
+                const pct = totalMods > 0 ? Math.min(100, Math.round((modsDone / totalMods) * 100)) : 0;
+
+                const courseBadge = isArmed
+                    ? `<span class="badge badge-info" style="font-size:0.78rem; padding:3px 8px;"><i class="fas fa-crosshairs"></i> 28-HR ARMED</span>`
+                    : (!isOnline
+                        ? `<span class="badge badge-info" style="font-size:0.78rem; padding:3px 8px;"><i class="fas fa-bullseye"></i> ${s.course_tag_label || cInfo.shortTag}</span>`
+                        : `<span class="badge" style="background:rgba(148,163,184,0.18); color:#f1f5f9; border:1px solid rgba(148,163,184,0.35); font-size:0.78rem; padding:3px 8px;"><i class="fas fa-shield-halved"></i> 20-HR UNARMED</span>`);
+
+                const dateLine = isInPerson
+                    ? `<div><i class="fas fa-calendar-day" style="color:#fca5a5; width:16px;"></i> ${isArmed ? 'Range Date' : 'Class Date'}: <strong style="color:#fff;">${qualDate || 'Not Scheduled Yet'}</strong></div>`
+                    : `<div><i class="fas fa-bars-progress" style="color:var(--green-bright); width:16px;"></i> Progress: <strong style="color:#fff;">${modsDone}/${totalMods} Modules (${pct}%)</strong></div>`;
+
+                const armedProgressLine = isArmed
+                    ? `<div><i class="fas fa-graduation-cap" style="color:var(--green-bright); width:16px;"></i> Online: <strong style="color:#fff;">${modsDone}/${totalMods}</strong>${s.best_score !== null && s.best_score !== undefined ? ` &bull; Exam <strong style="color:#4ade80;">${s.best_score}%</strong>` : ''}</div>`
+                    : '';
+
+                const certBtn = isArmed
+                    ? `<button class="btn-action btn-primary" onclick="openArmedCertModalByKey('${key}')"><i class="fas fa-file-signature"></i> Cert (IL486-1138)</button>`
+                    : (s.cert_id
+                        ? `<button class="btn-action" style="border-color:var(--green); color:var(--green-bright);" onclick="downloadSavedCertByKey('${key}')"><i class="fas fa-file-arrow-down"></i> Saved Cert</button>`
+                        : '');
+
+                const completeBtn = isInPerson
+                    ? `<button class="btn-action" style="border-color:#10b981; color:#6ee7b7; background:rgba(16,185,129,0.16);" onclick="markInPersonCompleteByKey('${key}')"><i class="fas fa-check-double"></i> Mark Complete</button>`
+                    : '';
+
+                const actionsHtml = (certBtn || completeBtn)
+                    ? `<div class="mobile-lite-actions">${certBtn}${completeBtn}</div>`
+                    : '';
+
+                return `
+                    <div class="mobile-lite-card ${isInPerson ? 'in-person-card' : ''}">
+                        <div class="mobile-lite-row-top">
+                            <div class="mobile-lite-name">${s.name}</div>
+                            ${courseBadge}
+                        </div>
+                        <div class="mobile-lite-meta">
+                            ${dateLine}
+                            ${armedProgressLine}
+                            ${phone ? `<div><i class="fas fa-phone" style="color:var(--green-bright); width:16px;"></i> <a href="tel:${phone}" style="color:var(--green-bright); text-decoration:none; font-weight:600;">${phone}</a></div>` : ''}
+                        </div>
+                        ${actionsHtml}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function _findFilteredIdxByKey(rosterKey) {
+            const filtered = getFilteredStudentsList();
+            let idx = filtered.findIndex(item => studentRosterMergeKey(item) === rosterKey);
+            if (idx === -1) {
+                setFilter('active');
+                idx = getFilteredStudentsList().findIndex(item => studentRosterMergeKey(item) === rosterKey);
+            }
+            return idx;
+        }
+
+        function openArmedCertModalByKey(rosterKey) {
+            const idx = _findFilteredIdxByKey(rosterKey);
+            if (idx >= 0) openArmedCertModal(idx);
+        }
+
+        function downloadSavedCertByKey(rosterKey) {
+            const idx = _findFilteredIdxByKey(rosterKey);
+            if (idx >= 0) downloadSavedStudentCert(idx);
+        }
+
+        function markInPersonCompleteByKey(rosterKey) {
+            const idx = _findFilteredIdxByKey(rosterKey);
+            if (idx >= 0) markInPersonStudentComplete(idx, false);
         }
 
 
