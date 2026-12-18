@@ -599,6 +599,7 @@ def sync_roster_from_google_sheets(force=False):
             conf_sent_val = 1 if (s.get('confirmation_email_sent') or is_paid_val) else 0
             rem_sent_val = 1 if s.get('reminder_email_sent') else 0
             ty_sent_val = 1 if s.get('thank_you_email_sent') else 0
+            instr_paid_notified_val = 1 if (s.get('instructor_paid_notified') or is_paid_val) else 0
 
             # Clean up legacy mis-keyed unarmed row if this student only enrolled in an in-person CCL/Requal course
             if ctype not in ('unarmed', 'armed'):
@@ -620,25 +621,27 @@ def sync_roster_from_google_sheets(force=False):
                         confirmation_email_sent = CASE WHEN confirmation_email_sent = 1 OR ? = 1 THEN 1 ELSE 0 END,
                         reminder_email_sent = CASE WHEN reminder_email_sent = 1 OR ? = 1 THEN 1 ELSE 0 END,
                         thank_you_email_sent = CASE WHEN thank_you_email_sent = 1 OR ? = 1 THEN 1 ELSE 0 END,
+                        instructor_paid_notified = CASE WHEN instructor_paid_notified = 1 OR ? = 1 THEN 1 ELSE 0 END,
                         range_qualification_date = COALESCE(NULLIF(?, ''), range_qualification_date),
                         in_person_completed = CASE WHEN in_person_completed = 1 OR ? = 1 THEN 1 ELSE 0 END,
                         in_person_completed_at = COALESCE(NULLIF(?, ''), in_person_completed_at),
                         last_active = COALESCE(NULLIF(?, ''), last_active)
                     WHERE LOWER(id) = LOWER(?)
-                ''', (nm, em, agency_val, ctype, phone_val, is_paid_val, conf_sent_val, rem_sent_val, ty_sent_val, r_date, in_person_done, in_person_done_at, s.get('last_active') or now_str, sid))
+                ''', (nm, em, agency_val, ctype, phone_val, is_paid_val, conf_sent_val, rem_sent_val, ty_sent_val, instr_paid_notified_val, r_date, in_person_done, in_person_done_at, s.get('last_active') or now_str, sid))
             else:
                 cur.execute('''
                     INSERT INTO students (
                         id, name, email, student_id, agency, course_type, phone, is_paid, is_admin,
                         mfa_verified, confirmation_email_sent, reminder_email_sent, thank_you_email_sent,
-                        range_qualification_date, in_person_completed, in_person_completed_at, created_at, last_active
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        instructor_paid_notified, range_qualification_date, in_person_completed, in_person_completed_at, created_at, last_active
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ''', (
                     sid, nm or em.split('@')[0], em, sid, agency_val, ctype, phone_val, is_paid_val,
                     1 if s.get('mfa_verified') else 0,
                     conf_sent_val,
                     rem_sent_val,
                     ty_sent_val,
+                    instr_paid_notified_val,
                     r_date,
                     in_person_done,
                     in_person_done_at,
@@ -1322,6 +1325,8 @@ def send_email_via_emailjs(to_email, subject, headline, student_name, student_em
         return False, str(e)
 
 
+BLOCKED_INSTRUCTOR_ALERT_EMAILS = {'charlesyoung52@gmail.com'}
+
 def get_instructor_notification_emails():
     raw = os.environ.get('INSTRUCTOR_EMAIL', DEFAULT_INSTRUCTOR_EMAIL)
     try:
@@ -1331,7 +1336,10 @@ def get_instructor_notification_emails():
             raw = row['value']
     except Exception:
         pass
-    emails = [e.strip() for e in str(raw or '').split(',') if e.strip() and '@' in e]
+    emails = [
+        e.strip() for e in str(raw or '').split(',')
+        if e.strip() and '@' in e and e.strip().lower() not in BLOCKED_INSTRUCTOR_ALERT_EMAILS
+    ]
     return emails or [DEFAULT_INSTRUCTOR_EMAIL]
 
 
@@ -4249,6 +4257,13 @@ def process_payment():
         r_notes_info = (data.get('notes') or matched_res_obj.get('notes') or '').strip()
         ref_display = matched_res_id or session_id
 
+        sid_low = str(session_id or '').strip().lower()
+        is_returning_sync_call = any(tok in sid_low for tok in (
+            'backend_sync_verified', 'gsheets_sync', 'cloud_sync_verified', 'already_paid_sync', 'admin_verified_paid'
+        ))
+        if is_returning_sync_call:
+            already_paid_notified = True
+
         if not already_paid_notified:
             c_title_paid = f"{meta['title']} ({meta['price']} Paid)"
             p_details = [
@@ -4287,6 +4302,8 @@ def process_payment():
                 if matched_res_id:
                     cur.execute('UPDATE calendar_reservations SET instructor_booking_notified = 1 WHERE id = ?', (matched_res_id,))
                 db.commit()
+                if st_email_val:
+                    push_student_email_flags_to_google_sheets(st_email_val, {'instructor_paid_notified': True})
     except Exception as e:
         print("Instructor payment notification note:", e)
 
